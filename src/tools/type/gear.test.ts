@@ -118,4 +118,13 @@ describe('タイプ診断 × 用具適合レコメンド＆アプリ内商品紹
       expect(lineUrl.startsWith('https://line.me/R/share?text=')).toBe(true)
     }
   })
+
+  it('全7スタイルに YONEX・MIZUNO 両メーカーの現行ソフトテニスラケットが公平に登録されている', () => {
+    expect(gearDb.playstyles).toHaveLength(7)
+    for (const ps of gearDb.playstyles) {
+      const makers = new Set((ps.representative_rackets || []).map((r) => r.maker))
+      expect(makers.has('YONEX'), `${ps.style_id} missing YONEX`).toBe(true)
+      expect(makers.has('MIZUNO'), `${ps.style_id} missing MIZUNO`).toBe(true)
+    }
+  })
 })
