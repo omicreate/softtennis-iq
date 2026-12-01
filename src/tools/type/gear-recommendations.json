@@ -17,7 +17,7 @@
         "reason": "sport_scope=unknown / scope_conflict（MIZUNO P-120 は公式タグ一覧でテニス表示のため保留）"
       }
     ],
-    "db_coverage_note": "2026年12月時点で全7スタイルに YONEX・MIZUNO 両メーカーの現行ソフトテニスラケット各1本（本命＋別メーカー比較候補の2社公平構成）と、YONEX・MIZUNO・GOSEN 3社の現行ソフトテニスストリングを登録済み。硬式モデル・廃盤品は除外。"
+    "db_coverage_note": "2026年12月時点で全7スタイルに YONEX 19機種・MIZUNO 15機種の現行ソフトテニスラケット（上級・中上級主力・初中級・入門まで網羅）および YONEX・MIZUNO・GOSEN 3社の現行ソフトテニスストリングを登録済み。硬式モデル・廃盤品は除外。"
   },
   "config": {
     "affiliate_enabled": false,
@@ -177,10 +177,10 @@
           "maker": "YONEX",
           "model_name": "VOLTRAGE 7V",
           "model_code": "02VR7V",
-          "maker_category": "VOLLEY／前衛向け",
-          "size_lineup": "UL1・UL2・SL2（YONEX規格）",
-          "spec_summary": "90inch²、全長685mm（5mm SHORT）、サイズ展開 UL1/UL2/SL2、平均バランス UL270mm（SL265mm）、推奨張力 25〜35lbs",
-          "caution_note": "中上級・部活経験者向け。中学1年入門期や軽いラケットを探す場合はUXL/00X展開のある軽量モデルも店頭で比較してください。",
+          "maker_category": "中上級主力／前衛スピード系",
+          "size_lineup": "UL1・UL2・SL2",
+          "spec_summary": "90inch²・685mm（5mm SHORT）・先軽バランス。爽快な弾きとスピードボレーを求める中上級前衛の主力モデル。",
+          "caution_note": "中上級・部活経験者向け。軽量モデル希望なら VOLTRAGE 5V や 7V STEER も比較候補。",
           "db_verified": true,
           "official_url": "https://www.yonex.co.jp/soft_tennis/voltrage/",
           "affiliate": {
@@ -195,10 +195,82 @@
           "maker": "MIZUNO",
           "model_name": "ACROSPEED V-01",
           "model_code": "63JTN3A3",
-          "maker_category": "前衛向け／スピード系",
-          "size_lineup": "0U・0X（MIZUNO規格）",
-          "spec_summary": "弾きとスピードボールを追求した前衛主力モデル。素早い振り抜きと反発力でネット前の決定力を高める",
-          "caution_note": "中上級向け。軽さや扱いやすさを優先する場合は ACROSPEED V-05 も店頭で比較してください。",
+          "maker_category": "中上級主力／前衛スピード系",
+          "size_lineup": "0U・0X",
+          "spec_summary": "弾きとスピードボールを追求した前衛主力モデル。素早い振り抜きと反発力でネット前の決定力を高める。",
+          "caution_note": "YONEX VOLTRAGE 7V と並ぶスピード前衛の代表機。店頭比較に最適。",
+          "db_verified": true,
+          "official_url": "https://jpn.mizuno.com/softtennis/acrospeed",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-YNX-VR8V",
+          "maker": "YONEX",
+          "model_name": "VOLTRAGE 8V",
+          "model_code": "VR8V",
+          "maker_category": "上級／前衛ハードヒッター",
+          "size_lineup": "UL1・UL2・SL2",
+          "spec_summary": "シリーズ最速クラスの弾きを追求した上級前衛向けモデル。強いインパクトで一気に決め切る攻撃ポーチ型に最適。",
+          "caution_note": "上級・スイングスピードが速い選手向け。中級者は 7V / 5V から試すのが安全。",
+          "db_verified": true,
+          "official_url": "https://www.yonex.co.jp/soft_tennis/voltrage/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-MIZ-ACVP",
+          "maker": "MIZUNO",
+          "model_name": "ACROSPEED V-PRO",
+          "model_code": "63JTN4A1",
+          "maker_category": "上級／前衛スピード系",
+          "size_lineup": "0U・0X",
+          "spec_summary": "一瞬で相手の時間を奪う高反発・高操作性の上級前衛モデル。速い展開で仕留める攻撃前衛向け。",
+          "caution_note": "上級者向け。標準的な扱いやすさは ACROSPEED V-01 / V-05 を比較。",
+          "db_verified": true,
+          "official_url": "https://jpn.mizuno.com/softtennis/acrospeed",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-YNX-VR5V",
+          "maker": "YONEX",
+          "model_name": "VOLTRAGE 5V",
+          "model_code": "VR5V",
+          "maker_category": "初中級／前衛スピード系",
+          "size_lineup": "UXL0・UXL1・UL0・UL1",
+          "spec_summary": "扱いやすさと弾きの良さを両立した中級前衛モデル。中学生の2本目ラケットとしても人気が高い。",
+          "caution_note": "細め・軽め（UXL0/UL0）展開もあり、握りやすさで選びやすい。",
+          "db_verified": true,
+          "official_url": "https://www.yonex.co.jp/soft_tennis/voltrage/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-MIZ-ACV05",
+          "maker": "MIZUNO",
+          "model_name": "ACROSPEED V-05",
+          "model_code": "63JTN3A5",
+          "maker_category": "初中級／前衛スピード系",
+          "size_lineup": "00X・00U",
+          "spec_summary": "軽快な飛びと扱いやすさを重視した中級前衛向けスピードモデル。中学生の前衛にもフィットしやすい。",
+          "caution_note": "軽量・細め（00X）展開があり、操作性重視の選手に好相性。",
           "db_verified": true,
           "official_url": "https://jpn.mizuno.com/softtennis/acrospeed",
           "affiliate": {
@@ -303,14 +375,14 @@
       },
       "representative_rackets": [
         {
-          "gear_id": "GEAR-0055",
+          "gear_id": "GEAR-YNX-GB70V",
           "maker": "YONEX",
-          "model_name": "GEOBREAK 80V",
-          "model_code": "02GB80V",
-          "maker_category": "ボレー重視／前衛向け",
-          "size_lineup": "UL1・UL2・SL2（YONEX規格）",
-          "spec_summary": "90inch²、全長680mm（10mm SHORT）、サイズ展開 UL1/UL2/SL2、平均バランス UL265mm（SL260mm）、推奨張力 25〜35lbs",
-          "caution_note": "80シリーズはしなりと回転重視の上級〜中上級モデル。力がまだ少ない中学生は90inch²の軽量前衛・オールラウンド機（UXL / 00X帯）も選択肢に入れてください。",
+          "model_name": "GEOBREAK 70V",
+          "model_code": "02GB70V",
+          "maker_category": "中上級主力／前衛コントロール系",
+          "size_lineup": "UL1・UL2・SL2",
+          "spec_summary": "柔らかな打球感と確かな球持ちで、ブロックから決めボレーまで安定する中上級前衛の中核モデル。",
+          "caution_note": "VOLTRAGE 7V（弾き）と対になる球持ち定番機。店頭比較の基準に最適。",
           "db_verified": true,
           "official_url": "https://www.yonex.co.jp/soft_tennis/geobreak/",
           "affiliate": {
@@ -325,10 +397,100 @@
           "maker": "MIZUNO",
           "model_name": "D-FORCE V-10",
           "model_code": "63JTN443",
-          "maker_category": "前衛向け／パワー＆コントロール系",
-          "size_lineup": "0U・0X（MIZUNO規格）",
-          "spec_summary": "面安定性と球持ちの良さを両立した前衛中上級モデル。しっかりした打球感でボレー・ブロックを安定させやすい",
-          "caution_note": "打球感の好みは個人差があるため、店頭でYONEX GEOBREAK 80Vと振り比べるのがおすすめです。",
+          "maker_category": "中上級主力／前衛パワー＆制御",
+          "size_lineup": "0U・0X",
+          "spec_summary": "面安定性と球持ちの良さを両立した前衛中上級モデル。しっかりした打球感でボレー・ブロックを安定させやすい。",
+          "caution_note": "YONEX GEOBREAK 70V / 80V と店頭で振り比べるのがおすすめ。",
+          "db_verified": true,
+          "official_url": "https://jpn.mizuno.com/softtennis",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-0055",
+          "maker": "YONEX",
+          "model_name": "GEOBREAK 80V",
+          "model_code": "02GB80V",
+          "maker_category": "上級／前衛コントロール系",
+          "size_lineup": "UL1・UL2・SL2",
+          "spec_summary": "90inch²・680mm。圧倒的な球持ちと面安定性でローボレー・ストップボレーを正確に収める上級前衛モデル。",
+          "caution_note": "上級者向け。扱いやすさ重視なら GEOBREAK 70V / 50V も比較候補。",
+          "db_verified": true,
+          "official_url": "https://www.yonex.co.jp/soft_tennis/geobreak/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-MIZ-DFVT",
+          "maker": "MIZUNO",
+          "model_name": "D-FORCE V-TOUR",
+          "model_code": "63JTN441",
+          "maker_category": "上級／前衛ツアーモデル",
+          "size_lineup": "0U・0X",
+          "spec_summary": "しっかりとした打球感と面安定性でパワーを自在に操る上級前衛向けツアーモデル。",
+          "caution_note": "上級者向け。操作性バランス重視なら D-FORCE V-10 を比較。",
+          "db_verified": true,
+          "official_url": "https://jpn.mizuno.com/softtennis",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-YNX-NF8VR",
+          "maker": "YONEX",
+          "model_name": "NANOFORCE 8V REV",
+          "model_code": "NF8VR",
+          "maker_category": "中上級定番／前衛弾き＆操作性",
+          "size_lineup": "UXL1・UL1・UL2・SL2",
+          "spec_summary": "長年にわたり多くの前衛に愛されるレジェンド定番モデル。軽快な操作性と弾き返しの良さが光る。",
+          "caution_note": "現行販売中のロングセラー。VOLTRAGE 7V と振り比べると違いが分かりやすい。",
+          "db_verified": true,
+          "official_url": "https://www.yonex.co.jp/soft_tennis/products/?category_m=RACQUETS",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-YNX-GB50V",
+          "maker": "YONEX",
+          "model_name": "GEOBREAK 50V",
+          "model_code": "02GB50V",
+          "maker_category": "初中級／前衛コントロール系",
+          "size_lineup": "UXL0・UXL1・UL0・UL1",
+          "spec_summary": "柔らかい打感と飛びの良さを備えた初中級前衛向けモデル。ボレーの面作りを身につけやすい。",
+          "caution_note": "中学1〜2年の前衛デビューに合わせやすい設計。",
+          "db_verified": true,
+          "official_url": "https://www.yonex.co.jp/soft_tennis/geobreak/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-MIZ-DFV50",
+          "maker": "MIZUNO",
+          "model_name": "D-FORCE V-50",
+          "model_code": "63JTN356",
+          "maker_category": "初中級／前衛柔らか打感",
+          "size_lineup": "00X・0U",
+          "spec_summary": "柔らかな打球感と優れた飛び性能で、無理なくボレーを安定させやすい初中級前衛向けモデル。",
+          "caution_note": "力に自信がない入門〜中級期でも扱いやすい。",
           "db_verified": true,
           "official_url": "https://jpn.mizuno.com/softtennis",
           "affiliate": {
@@ -413,14 +575,14 @@
       },
       "representative_rackets": [
         {
-          "gear_id": "GEAR-0057",
+          "gear_id": "GEAR-YNX-VR7VS",
           "maker": "YONEX",
-          "model_name": "VOLTRAGE 7V",
-          "model_code": "02VR7V",
-          "maker_category": "VOLLEY／前衛向け",
-          "size_lineup": "UL1・UL2・SL2（YONEX規格）",
-          "spec_summary": "90inch²、全長685mm（5mm SHORT）、サイズ展開 UL1/UL2/SL2、平均バランス UL270mm ※5mm SHORT基準モデルとして参照",
-          "caution_note": "ストローク比率がさらに高い場合は、店頭で全長690mm（スタンダード長）・90inch²のオールラウンドモデルとも振り比べてください。",
+          "model_name": "VOLTRAGE 7VS",
+          "model_code": "02VR7VS",
+          "maker_category": "中上級主力／オールラウンド",
+          "size_lineup": "UXL0・UXL1・UL0・UL1",
+          "spec_summary": "前後衛どちらのショットも鋭く弾けるオールラウンド主力モデル。ポジション変更やダブルフォワードにも対応。",
+          "caution_note": "前後衛兼用の基準モデル。球持ち重視なら GEOBREAK 70VS と振り比べ推奨。",
           "db_verified": true,
           "official_url": "https://www.yonex.co.jp/soft_tennis/voltrage/",
           "affiliate": {
@@ -435,12 +597,66 @@
           "maker": "MIZUNO",
           "model_name": "ACROSPEED VS-05",
           "model_code": "63JTN367",
-          "maker_category": "オールラウンド／スピード系",
-          "size_lineup": "00X・00U（MIZUNO規格）",
-          "spec_summary": "前後衛どちらにも対応する操作性と弾きを両立したモデル。ポジションの流動性が高い選手に合わせやすい",
-          "caution_note": "入門〜中級でも扱いやすい設計。グリップ太さは店頭で握り比べて調整してください。",
+          "maker_category": "初中級／オールラウンド",
+          "size_lineup": "00X・00U",
+          "spec_summary": "前後衛どちらにも対応する操作性と弾きを両立したモデル。ポジションの流動性が高い選手に合わせやすい。",
+          "caution_note": "入門〜中級でも扱いやすい設計。グリップ太さは店頭で握り比べて調整。",
           "db_verified": true,
           "official_url": "https://jpn.mizuno.com/softtennis/acrospeed",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-YNX-GB70VS",
+          "maker": "YONEX",
+          "model_name": "GEOBREAK 70VS",
+          "model_code": "02GB70VS",
+          "maker_category": "中上級主力／オールラウンド",
+          "size_lineup": "UXL0・UXL1・UL0・UL1",
+          "spec_summary": "球持ちと回転性能を活かして前後衛どちらでも安定して戦える中上級オールラウンド主力モデル。",
+          "caution_note": "弾き重視の VOLTRAGE 7VS と好対照。打球感の好みで選べる。",
+          "db_verified": true,
+          "official_url": "https://www.yonex.co.jp/soft_tennis/geobreak/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-MIZ-DFVS50",
+          "maker": "MIZUNO",
+          "model_name": "D-FORCE VS-50",
+          "model_code": "63JTN457",
+          "maker_category": "初中級／前後衛兼用",
+          "size_lineup": "00Z・00X・0U",
+          "spec_summary": "柔らかな打球感と優れた飛び性能で、初中級者から幅広い層にフィットする前後衛兼用モデル。",
+          "caution_note": "超軽量 00Z / 軽量 00X / 標準 0U とサイズ展開が豊富。",
+          "db_verified": true,
+          "official_url": "https://jpn.mizuno.com/softtennis",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-0057",
+          "maker": "YONEX",
+          "model_name": "VOLTRAGE 7V",
+          "model_code": "02VR7V",
+          "maker_category": "中上級主力／前衛スピード系",
+          "size_lineup": "UL1・UL2・SL2",
+          "spec_summary": "90inch²・685mm（5mm SHORT）・先軽バランス。爽快な弾きとスピードボレーを求める中上級前衛の主力モデル。",
+          "caution_note": "中上級・部活経験者向け。軽量モデル希望なら VOLTRAGE 5V や 7V STEER も比較候補。",
+          "db_verified": true,
+          "official_url": "https://www.yonex.co.jp/soft_tennis/voltrage/",
           "affiliate": {
             "affiliate_enabled": false,
             "rakuten_url": null,
@@ -524,14 +740,14 @@
       },
       "representative_rackets": [
         {
-          "gear_id": "GEAR-0054",
+          "gear_id": "GEAR-YNX-GB80S",
           "maker": "YONEX",
-          "model_name": "GEOBREAK 80G",
-          "model_code": "02GB80G",
-          "maker_category": "ストローク専用／後衛専用",
-          "size_lineup": "UL0・UL1・SL1（YONEX規格）",
-          "spec_summary": "85inch²、全長695mm（5mm LONG）、サイズ展開 UL0/UL1/SL1、平均バランス290mm、推奨張力 25〜35lbs",
-          "caution_note": "フェイス85inch²は芯で捉える技術が求められる中上級・高校生以上向けです。中学生や芯を外しやすい時期は90inch²の後衛モデルが安全です。",
+          "model_name": "GEOBREAK 80S",
+          "model_code": "02GB80S",
+          "maker_category": "上級／後衛高回転ドライブ",
+          "size_lineup": "UL0・UL1・SL1",
+          "spec_summary": "圧倒的な回転量とパワーで相手後衛を押し込む上級後衛向け2本シャフトモデル。",
+          "caution_note": "しっかり振り切れる中上級〜上級後衛向け。",
           "db_verified": true,
           "official_url": "https://www.yonex.co.jp/soft_tennis/geobreak/",
           "affiliate": {
@@ -546,12 +762,102 @@
           "maker": "MIZUNO",
           "model_name": "D-FORCE S-10",
           "model_code": "63JTN444",
-          "maker_category": "後衛向け／パワー＆操作性",
-          "size_lineup": "0U・00X（MIZUNO規格）",
-          "spec_summary": "パワーと操作性のバランスに優れた後衛中上級モデル。強いドライブボールをコートへ収めやすい",
-          "caution_note": "よりハードヒット志向の上級者は D-FORCE S-TOUR も店頭比較候補になります。",
+          "maker_category": "中上級主力／後衛パワー＆操作性",
+          "size_lineup": "0U・00X",
+          "spec_summary": "パワーと操作性のバランスに優れた後衛中上級モデル。強いドライブボールをコートへ収めやすい。",
+          "caution_note": "中上級後衛の基準機。GEOBREAK 70S と振り比べると違いが明確。",
           "db_verified": true,
           "official_url": "https://jpn.mizuno.com/softtennis",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-YNX-VR8S",
+          "maker": "YONEX",
+          "model_name": "VOLTRAGE 8S",
+          "model_code": "VR8S",
+          "maker_category": "上級／後衛スピード強打",
+          "size_lineup": "UL0・UL1・SL1",
+          "spec_summary": "鋭い弾きで相手を押し切る上級後衛モデル。直線的で速いシュートボールを武器にするハードヒッター向け。",
+          "caution_note": "上級者向け。扱いやすさ・球持ちも欲しい場合は 7S や GEOBREAK 80S を比較。",
+          "db_verified": true,
+          "official_url": "https://www.yonex.co.jp/soft_tennis/voltrage/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-MIZ-ACSP",
+          "maker": "MIZUNO",
+          "model_name": "ACROSPEED S-PRO",
+          "model_code": "63JTN4A2",
+          "maker_category": "上級／後衛スピード強打",
+          "size_lineup": "0U・00X",
+          "spec_summary": "高反発フレームで相手の時間を奪うスピードボールを放つ上級後衛モデル。",
+          "caution_note": "上級ハードヒッター向け。中上級は ACROSPEED S-01 と比較推奨。",
+          "db_verified": true,
+          "official_url": "https://jpn.mizuno.com/softtennis/acrospeed",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-YNX-VR7S",
+          "maker": "YONEX",
+          "model_name": "VOLTRAGE 7S",
+          "model_code": "02VR7S",
+          "maker_category": "中上級主力／後衛スピード系",
+          "size_lineup": "UL0・UL1・SL1",
+          "spec_summary": "スピードボールと操作性を両立した中上級後衛の定番主力モデル。速いテンポのクロスラリーに強い。",
+          "caution_note": "球持ち・高回転重視なら GEOBREAK 70S と店頭で振り比べるのがおすすめ。",
+          "db_verified": true,
+          "official_url": "https://www.yonex.co.jp/soft_tennis/voltrage/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-MIZ-DFST",
+          "maker": "MIZUNO",
+          "model_name": "D-FORCE S-TOUR",
+          "model_code": "63JTN442",
+          "maker_category": "上級／後衛ツアーモデル",
+          "size_lineup": "0U・00X",
+          "spec_summary": "確かな打球感と面安定性で、コースを緻密に操る上級後衛向けツアーモデル。",
+          "caution_note": "上級者向け。操作性を優先する場合は D-FORCE S-10 も店頭比較推奨。",
+          "db_verified": true,
+          "official_url": "https://jpn.mizuno.com/softtennis",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-0054",
+          "maker": "YONEX",
+          "model_name": "GEOBREAK 80G",
+          "model_code": "02GB80G",
+          "maker_category": "上級／後衛・シングルス系",
+          "size_lineup": "UL0・UL1・SL1",
+          "spec_summary": "85inch²・690mm・一本シャフト系。強烈な回転と深いコントロールでコート全域を操る上級者モデル。",
+          "caution_note": "85inch²の上級設計。標準90inch²の GEOBREAK 80S / 70S とも比較推奨。",
+          "db_verified": true,
+          "official_url": "https://www.yonex.co.jp/soft_tennis/geobreak/",
           "affiliate": {
             "affiliate_enabled": false,
             "rakuten_url": null,
@@ -641,10 +947,10 @@
           "maker": "YONEX",
           "model_name": "GEOBREAK 70S",
           "model_code": "02GB70S",
-          "maker_category": "STROKE／後衛向け",
-          "size_lineup": "UL0・UL1・SL1（YONEX規格）",
-          "spec_summary": "球持ちの良さと安定した回転性能で、深いロブや長いラリーを組み立てやすい中上級後衛の王道モデル",
-          "caution_note": "より軽さや飛びを求める初中級者は GEOBREAK 50S も店頭で比較してください。",
+          "maker_category": "中上級主力／後衛バランス",
+          "size_lineup": "UL0・UL1・SL1",
+          "spec_summary": "球持ちと回転安定に優れた中上級後衛の王道主力モデル。深いロブから強打ドライブまで万能にこなす。",
+          "caution_note": "中学生〜一般まで最も幅広い層に選ばれる後衛基準機。",
           "db_verified": true,
           "official_url": "https://www.yonex.co.jp/soft_tennis/geobreak/",
           "affiliate": {
@@ -659,10 +965,82 @@
           "maker": "MIZUNO",
           "model_name": "ACROSPEED S-01",
           "model_code": "63JTN3A4",
-          "maker_category": "後衛向け／スピード＆ドライブ",
-          "size_lineup": "0U・00X（MIZUNO規格）",
-          "spec_summary": "フレームの反発力とドライブ性能で、相手後衛をベースライン奥へ押し込む展開を作りやすい後衛主力モデル",
-          "caution_note": "扱いやすさ優先の中級者は ACROSPEED S-05 も比較候補になります。",
+          "maker_category": "中上級主力／後衛スピード＆ドライブ",
+          "size_lineup": "0U・00X",
+          "spec_summary": "フレームの反発力とドライブ性能で、相手後衛をベースライン奥へ押し込む展開を作りやすい後衛主力モデル。",
+          "caution_note": "扱いやすさ優先の中級者は ACROSPEED S-05 も比較候補。",
+          "db_verified": true,
+          "official_url": "https://jpn.mizuno.com/softtennis/acrospeed",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-YNX-GB50S",
+          "maker": "YONEX",
+          "model_name": "GEOBREAK 50S",
+          "model_code": "02GB50S",
+          "maker_category": "初中級／後衛コントロール",
+          "size_lineup": "UXL0・UXL1・UL0・UL1",
+          "spec_summary": "飛びの良さと柔らかな打球感で、深いロブや長いラリーを安定させやすい初中級後衛向けモデル。",
+          "caution_note": "UXL展開があり、ジュニア上がりや中学生にも扱いやすい。",
+          "db_verified": true,
+          "official_url": "https://www.yonex.co.jp/soft_tennis/geobreak/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-MIZ-DFS50",
+          "maker": "MIZUNO",
+          "model_name": "D-FORCE S-50",
+          "model_code": "63JTN366",
+          "maker_category": "初中級／後衛柔らか打感",
+          "size_lineup": "00X・0U",
+          "spec_summary": "柔らかな打感でボールを運びやすく、深いロブやストロークを安定させやすい初中級後衛向けモデル。",
+          "caution_note": "初中級の後衛デビューや、楽に深く飛ばしたい選手に好相性。",
+          "db_verified": true,
+          "official_url": "https://jpn.mizuno.com/softtennis",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-YNX-VR5S",
+          "maker": "YONEX",
+          "model_name": "VOLTRAGE 5S",
+          "model_code": "VR5S",
+          "maker_category": "初中級／後衛スピード系",
+          "size_lineup": "UXL0・UXL1・UL0・UL1",
+          "spec_summary": "楽にスピードボールが飛ぶ中級後衛向けモデル。中学生の後衛ステップアップに合わせやすい。",
+          "caution_note": "軽量UXLサイズもあり、力が付き始めの時期でも振り切りやすい。",
+          "db_verified": true,
+          "official_url": "https://www.yonex.co.jp/soft_tennis/voltrage/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-MIZ-ACS05",
+          "maker": "MIZUNO",
+          "model_name": "ACROSPEED S-05",
+          "model_code": "63JTN3A6",
+          "maker_category": "初中級／後衛スピード系",
+          "size_lineup": "00X・00U",
+          "spec_summary": "楽なスイングでもスピードと深さが出やすい中級後衛モデル。長いラリーの安定感も高い。",
+          "caution_note": "中学生の後衛2本目としても選びやすい設計。",
           "db_verified": true,
           "official_url": "https://jpn.mizuno.com/softtennis/acrospeed",
           "affiliate": {
@@ -748,14 +1126,14 @@
       },
       "representative_rackets": [
         {
-          "gear_id": "GEAR-0054",
+          "gear_id": "GEAR-YNX-GB70S",
           "maker": "YONEX",
-          "model_name": "GEOBREAK 80G",
-          "model_code": "02GB80G",
-          "maker_category": "ストローク専用／後衛専用",
-          "size_lineup": "UL0・UL1・SL1（YONEX規格）",
-          "spec_summary": "85inch²、全長695mm（5mm LONG）、サイズ展開 UL0/UL1/SL1、平均バランス290mm、推奨張力 25〜35lbs",
-          "caution_note": "85inch²は上級カウンター・ストローク向け基準モデルです。中学生や守備範囲を広げたい場合は90inch²後衛モデルも比較してください。",
+          "model_name": "GEOBREAK 70S",
+          "model_code": "02GB70S",
+          "maker_category": "中上級主力／後衛バランス",
+          "size_lineup": "UL0・UL1・SL1",
+          "spec_summary": "球持ちと回転安定に優れた中上級後衛の王道主力モデル。深いロブから強打ドライブまで万能にこなす。",
+          "caution_note": "中学生〜一般まで最も幅広い層に選ばれる後衛基準機。",
           "db_verified": true,
           "official_url": "https://www.yonex.co.jp/soft_tennis/geobreak/",
           "affiliate": {
@@ -770,12 +1148,84 @@
           "maker": "MIZUNO",
           "model_name": "D-FORCE S-TOUR",
           "model_code": "63JTN442",
-          "maker_category": "後衛向け／ツアーコントロール系",
-          "size_lineup": "0U・00X（MIZUNO規格）",
-          "spec_summary": "確かな打球感と面安定性で、コースを緻密に操る上級後衛向けツアーモデル",
-          "caution_note": "上級者向け。操作性を優先する場合は D-FORCE S-10 も店頭で比較してください。",
+          "maker_category": "上級／後衛ツアーモデル",
+          "size_lineup": "0U・00X",
+          "spec_summary": "確かな打球感と面安定性で、コースを緻密に操る上級後衛向けツアーモデル。",
+          "caution_note": "上級者向け。操作性を優先する場合は D-FORCE S-10 も店頭比較推奨。",
           "db_verified": true,
           "official_url": "https://jpn.mizuno.com/softtennis",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-0054",
+          "maker": "YONEX",
+          "model_name": "GEOBREAK 80G",
+          "model_code": "02GB80G",
+          "maker_category": "上級／後衛・シングルス系",
+          "size_lineup": "UL0・UL1・SL1",
+          "spec_summary": "85inch²・690mm・一本シャフト系。強烈な回転と深いコントロールでコート全域を操る上級者モデル。",
+          "caution_note": "85inch²の上級設計。標準90inch²の GEOBREAK 80S / 70S とも比較推奨。",
+          "db_verified": true,
+          "official_url": "https://www.yonex.co.jp/soft_tennis/geobreak/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-MIZ-DFS10",
+          "maker": "MIZUNO",
+          "model_name": "D-FORCE S-10",
+          "model_code": "63JTN444",
+          "maker_category": "中上級主力／後衛パワー＆操作性",
+          "size_lineup": "0U・00X",
+          "spec_summary": "パワーと操作性のバランスに優れた後衛中上級モデル。強いドライブボールをコートへ収めやすい。",
+          "caution_note": "中上級後衛の基準機。GEOBREAK 70S と振り比べると違いが明確。",
+          "db_verified": true,
+          "official_url": "https://jpn.mizuno.com/softtennis",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-YNX-VR7S",
+          "maker": "YONEX",
+          "model_name": "VOLTRAGE 7S",
+          "model_code": "02VR7S",
+          "maker_category": "中上級主力／後衛スピード系",
+          "size_lineup": "UL0・UL1・SL1",
+          "spec_summary": "スピードボールと操作性を両立した中上級後衛の定番主力モデル。速いテンポのクロスラリーに強い。",
+          "caution_note": "球持ち・高回転重視なら GEOBREAK 70S と店頭で振り比べるのがおすすめ。",
+          "db_verified": true,
+          "official_url": "https://www.yonex.co.jp/soft_tennis/voltrage/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-MIZ-ACS01",
+          "maker": "MIZUNO",
+          "model_name": "ACROSPEED S-01",
+          "model_code": "63JTN3A4",
+          "maker_category": "中上級主力／後衛スピード＆ドライブ",
+          "size_lineup": "0U・00X",
+          "spec_summary": "フレームの反発力とドライブ性能で、相手後衛をベースライン奥へ押し込む展開を作りやすい後衛主力モデル。",
+          "caution_note": "扱いやすさ優先の中級者は ACROSPEED S-05 も比較候補。",
+          "db_verified": true,
+          "official_url": "https://jpn.mizuno.com/softtennis/acrospeed",
           "affiliate": {
             "affiliate_enabled": false,
             "rakuten_url": null,
@@ -864,10 +1314,10 @@
           "maker": "YONEX",
           "model_name": "GEOBREAK 50VS",
           "model_code": "02GB50VS",
-          "maker_category": "ALLROUND／前後衛兼用",
-          "size_lineup": "UXL0・UXL1・UL0・UL1（YONEX規格）",
-          "spec_summary": "扱いやすさと飛びを重視した初中級・前後衛兼用モデル。ポジション未定の時期でも無理なく振り抜きやすい",
-          "caution_note": "中学入門期や小柄な選手は軽量な UXL0 から握り比べるのが安心です。",
+          "maker_category": "初中級／前後衛兼用",
+          "size_lineup": "UXL0・UXL1・UL0・UL1",
+          "spec_summary": "扱いやすさと飛びを重視した初中級・前後衛兼用モデル。ポジション未定の時期でも無理なく振り抜きやすい。",
+          "caution_note": "中学入門期や小柄な選手は軽量な UXL0 から握り比べるのが安心。",
           "db_verified": true,
           "official_url": "https://www.yonex.co.jp/soft_tennis/geobreak/",
           "affiliate": {
@@ -882,10 +1332,82 @@
           "maker": "MIZUNO",
           "model_name": "D-FORCE VS-50",
           "model_code": "63JTN457",
-          "maker_category": "ALLROUND／前後衛兼用",
-          "size_lineup": "00Z・00X・0U（MIZUNO規格）",
-          "spec_summary": "柔らかな打球感と優れた飛び性能で、初中級者から幅広い層にフィットする前後衛兼用モデル",
-          "caution_note": "軽さ優先なら 00Z / 00X、標準重量なら 0U を店頭で握り比べて選んでください。",
+          "maker_category": "初中級／前後衛兼用",
+          "size_lineup": "00Z・00X・0U",
+          "spec_summary": "柔らかな打球感と優れた飛び性能で、初中級者から幅広い層にフィットする前後衛兼用モデル。",
+          "caution_note": "超軽量 00Z / 軽量 00X / 標準 0U とサイズ展開が豊富。",
+          "db_verified": true,
+          "official_url": "https://jpn.mizuno.com/softtennis",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-YNX-VR5VS",
+          "maker": "YONEX",
+          "model_name": "VOLTRAGE 5VS",
+          "model_code": "VR5VS",
+          "maker_category": "初中級／オールラウンド",
+          "size_lineup": "UXL0・UXL1・UL0・UL1",
+          "spec_summary": "軽快な弾きと操作性を備えた初中級オールラウンドモデル。前後衛どちらも気持ちよく振り抜ける。",
+          "caution_note": "中学1〜2年生のステップアップ機として扱いやすい設計。",
+          "db_verified": true,
+          "official_url": "https://www.yonex.co.jp/soft_tennis/voltrage/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-MIZ-ACVS05",
+          "maker": "MIZUNO",
+          "model_name": "ACROSPEED VS-05",
+          "model_code": "63JTN367",
+          "maker_category": "初中級／オールラウンド",
+          "size_lineup": "00X・00U",
+          "spec_summary": "前後衛どちらにも対応する操作性と弾きを両立したモデル。ポジションの流動性が高い選手に合わせやすい。",
+          "caution_note": "入門〜中級でも扱いやすい設計。グリップ太さは店頭で握り比べて調整。",
+          "db_verified": true,
+          "official_url": "https://jpn.mizuno.com/softtennis/acrospeed",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-YNX-AIRIDE",
+          "maker": "YONEX",
+          "model_name": "AIRIDE（エアライド）",
+          "model_code": "ARDG",
+          "maker_category": "入門／張上済スタンダード",
+          "size_lineup": "G0（軽量入門規格）",
+          "spec_summary": "これからソフトテニスを始める入門者向けの軽量・張上済モデル。楽にコートへ返せる設計。",
+          "caution_note": "部活入部直後の1本目に最適。慣れてきたら 50VS / 5VS 等へステップアップ。",
+          "db_verified": true,
+          "official_url": "https://www.yonex.co.jp/soft_tennis/products/?category_m=RACQUETS",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-MIZ-TX900",
+          "maker": "MIZUNO",
+          "model_name": "TECHNIX（テクニクス）",
+          "model_code": "63JTN475",
+          "maker_category": "入門／張上済スタンダード",
+          "size_lineup": "00G（軽量入門規格）",
+          "spec_summary": "軽くて振り抜きやすく、初めての1本に選びやすいミズノの入門向け張上済モデル。",
+          "caution_note": "部活入部直後の1本目に最適。YONEX AIRIDE と店頭で握り比べ推奨。",
           "db_verified": true,
           "official_url": "https://jpn.mizuno.com/softtennis",
           "affiliate": {

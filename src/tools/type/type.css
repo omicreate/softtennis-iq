@@ -439,6 +439,37 @@
 .gear-copy-btn {
   justify-self: center;
 }
+.gear-subhead-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+.gear-maker-pills {
+  display: inline-flex;
+  gap: 4px;
+}
+.gear-maker-pill {
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--mute);
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  cursor: pointer;
+}
+.gear-maker-pill.is-active {
+  border-color: var(--ball);
+  color: var(--bg);
+  background: var(--ball);
+}
+.gear-expand-btn {
+  margin-top: var(--s2);
+  font-size: var(--fs-xs);
+}
 
 .type-next-links {
   margin-top: var(--s2);

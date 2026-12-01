@@ -27,10 +27,18 @@ const TENSION_TIERS: TensionTier[] = [
 export function GearRecommendationSection({ typeKey }: { typeKey: string }) {
   const [pos, setPos] = useState<PositionFilter>('auto')
   const [tier, setTier] = useState<TensionTier>('junior_standard')
+  const [makerFilter, setMakerFilter] = useState<'ALL' | 'YONEX' | 'MIZUNO'>('ALL')
+  const [showAllRackets, setShowAllRackets] = useState(false)
   const [copyMsg, setCopyMsg] = useState('')
   const sectionRef = useRef<HTMLElement | null>(null)
 
   const style = resolvePlaystyleForType(typeKey, pos)
+  const filteredRackets =
+    makerFilter === 'ALL'
+      ? style.representative_rackets
+      : style.representative_rackets.filter((r) => r.maker === makerFilter)
+  const visibleRackets = showAllRackets ? filteredRackets : filteredRackets.slice(0, 2)
+  const hiddenCount = Math.max(0, filteredRackets.length - visibleRackets.length)
   const showDisclosure = Boolean(gearDb.config.affiliate_enabled)
 
   useEffect(() => {
@@ -131,33 +139,61 @@ export function GearRecommendationSection({ typeKey }: { typeKey: string }) {
 
       {/* 代表ラケット または ショップ相談スペック案内 */}
       <div className="gear-subblock">
-        <h3>参考ラケット</h3>
-        {style.representative_rackets.length > 0 ? (
-          <div className="gear-cards">
-            {style.representative_rackets.map((racket) => (
-              <a
-                key={racket.gear_id}
-                className="gear-card gear-card-link"
-                href={gearPageHref(racket.gear_id, typeKey, style.style_id)}
-                onClick={() => countEvent('softtennis-type', 'gear_open')}
+        <div className="gear-subhead-row">
+          <h3>参考ラケット（現行モデル）</h3>
+          <div className="gear-maker-pills" role="group" aria-label="メーカーで絞り込む">
+            {(['ALL', 'YONEX', 'MIZUNO'] as const).map((mk) => (
+              <button
+                key={mk}
+                type="button"
+                className={`gear-maker-pill ${makerFilter === mk ? 'is-active' : ''}`}
+                aria-pressed={makerFilter === mk}
+                onClick={() => setMakerFilter(mk)}
               >
-                <div className="gear-card-top">
-                  <span className="gear-maker">{racket.maker}</span>
-                  <span className="gear-code num">
-                    {racket.model_code}
-                    {racket.size_lineup ? ` / ${racket.size_lineup}` : ''}
-                  </span>
-                </div>
-                <b className="gear-model">{racket.model_name}</b>
-                <p className="gear-meta">{racket.spec_summary}</p>
-                {racket.caution_note && <p className="gear-caution">{racket.caution_note}</p>}
-                <span className="gear-link">
-                  商品の特徴・メーカー別サイズを見る
-                  <ChevronRight size={15} aria-hidden="true" />
-                </span>
-              </a>
+                {mk === 'ALL' ? 'すべて' : mk}
+              </button>
             ))}
           </div>
+        </div>
+        {visibleRackets.length > 0 ? (
+          <>
+            <div className="gear-cards">
+              {visibleRackets.map((racket) => (
+                <a
+                  key={racket.gear_id}
+                  className="gear-card gear-card-link"
+                  href={gearPageHref(racket.gear_id, typeKey, style.style_id)}
+                  onClick={() => countEvent('softtennis-type', 'gear_open')}
+                >
+                  <div className="gear-card-top">
+                    <span className="gear-maker">{racket.maker}</span>
+                    <span className="gear-code num">
+                      {racket.maker_category}
+                      {racket.size_lineup ? ` / ${racket.size_lineup}` : ''}
+                    </span>
+                  </div>
+                  <b className="gear-model">{racket.model_name}</b>
+                  <p className="gear-meta">{racket.spec_summary}</p>
+                  {racket.caution_note && <p className="gear-caution">{racket.caution_note}</p>}
+                  <span className="gear-link">
+                    商品の特徴・メーカー別サイズを見る
+                    <ChevronRight size={15} aria-hidden="true" />
+                  </span>
+                </a>
+              ))}
+            </div>
+            {(hiddenCount > 0 || showAllRackets) && filteredRackets.length > 2 && (
+              <button
+                type="button"
+                className="btn btn-ghost btn-block gear-expand-btn"
+                onClick={() => setShowAllRackets((v) => !v)}
+              >
+                {showAllRackets
+                  ? 'おすすめ2本に戻す'
+                  : `他グレード・他モデルを見る（あと${hiddenCount}本 / 全${filteredRackets.length}本）`}
+              </button>
+            )}
+          </>
         ) : null}
         {style.pending_racket_db_note && (
           <p className="gear-shop-note">{style.pending_racket_db_note}</p>
