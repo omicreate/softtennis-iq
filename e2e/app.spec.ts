@@ -344,3 +344,28 @@ test('顧問・指導サポート：ホームから開け、練習メニュー�
   await expectNoHorizontalScroll(page)
 })
 
+test('タイプ診断 v3：6軸レーダーチャート・ペア相性チェック・結果カード画像保存が動く', async ({
+  page,
+}) => {
+  await page.goto('./#/type')
+  await page.getByRole('button', { name: '診断をはじめる' }).click()
+  for (let i = 0; i < 12; i++) await page.locator('.choices .choice').nth(i % 4).click()
+  await expect(page.locator('.type-name')).toBeVisible()
+
+  // 6軸レーダーチャートが表示される
+  await expect(page.locator('.type-radar')).toBeVisible()
+  await expect(page.locator('.type-radar-area')).toHaveCount(1)
+
+  // ペア相性チェックでタイプを選ぶとコンビカードが出る
+  const select = page.locator('.type-pair-select')
+  await select.selectOption({ index: 1 })
+  await expect(page.locator('.type-pair-card')).toBeVisible()
+  await expect(page.locator('.type-pair-badge')).toBeVisible()
+
+  // 結果カード画像保存ボタンが動く
+  await expect(page.locator('.type-image-btn')).toBeVisible()
+  await page.locator('.type-image-btn').click()
+  await expect(page.locator('.type-image-share .support-msg')).toContainText(/保存しました|共有しました/)
+  await expectNoHorizontalScroll(page)
+})
+

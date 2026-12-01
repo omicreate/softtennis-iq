@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { AXES, QUESTIONS, TYPES } from './data'
 import { isTypeKey, matchOf, scoreOf } from './logic'
+import { allTypeEntries, analyzePair } from './pairCompat'
 
 describe('タイプ診断', () => {
   it('30タイプがそろい、キーは「違う2つの項目」の組', () => {
@@ -62,5 +63,20 @@ describe('タイプ診断', () => {
     expect(isTypeKey('kou-kou')).toBe(false)
     expect(isTypeKey('<script>')).toBe(false)
     expect(isTypeKey(null)).toBe(false)
+  })
+
+  it('ペア相性チェック：全30×30=900通りで有効なコンビ分析を返し、理想ペアは黄金コンビになる', () => {
+    const keys = Object.keys(TYPES)
+    expect(allTypeEntries()).toHaveLength(30)
+    for (const a of keys) {
+      expect(analyzePair(a, matchOf(a)).badge).toBe('黄金コンビ')
+      for (const b of keys) {
+        const res = analyzePair(a, b)
+        expect(res.badge.length).toBeGreaterThan(0)
+        expect(res.headline.length).toBeGreaterThan(0)
+        expect(res.scene.length).toBeGreaterThan(0)
+        expect(res.tip.length).toBeGreaterThan(0)
+      }
+    }
   })
 })

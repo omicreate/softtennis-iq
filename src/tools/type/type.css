@@ -458,3 +458,112 @@
 .type-next-link:hover {
   background: var(--surface-2);
 }
+
+/* 6軸レーダーチャート */
+.type-radar-wrap {
+  display: flex;
+  justify-content: center;
+  padding: var(--s2) 0;
+}
+.type-radar {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  overflow: visible;
+}
+.type-radar-grid {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.type-radar-axis {
+  stroke: var(--line);
+  stroke-width: 1;
+  opacity: 0.7;
+}
+.type-radar-area {
+  fill: color-mix(in srgb, var(--ball) 22%, transparent);
+  stroke: var(--ball);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.type-radar-dot {
+  fill: var(--mute);
+}
+.type-radar-dot.is-top {
+  fill: var(--ball);
+}
+.type-radar-label {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--mute);
+}
+.type-radar-label.is-top {
+  fill: var(--ball);
+  font-weight: 900;
+}
+
+/* ペア相性チェック */
+.type-pair-label {
+  display: block;
+}
+.type-pair-select {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r-md, 10px);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+}
+.type-pair-card {
+  margin-top: var(--s2);
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md, 10px);
+  background: var(--surface);
+  display: grid;
+  gap: var(--s2);
+}
+.type-pair-badge {
+  justify-self: start;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--bg);
+  background: var(--ball);
+  padding: 2px var(--s2);
+  border-radius: var(--r-pill);
+}
+.type-pair-headline {
+  font-size: var(--fs-md, 1rem);
+  font-weight: 800;
+}
+.type-pair-text {
+  font-size: var(--fs-sm);
+  color: var(--mute);
+  line-height: 1.6;
+}
+.type-pair-tip {
+  font-size: var(--fs-xs);
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+  padding-top: var(--s2);
+  line-height: 1.6;
+}
+.type-image-share {
+  display: grid;
+  gap: var(--s2);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

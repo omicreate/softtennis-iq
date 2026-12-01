@@ -1,14 +1,17 @@
-import { ChevronLeft, RotateCcw, Share2 } from 'lucide-react'
+import { ChevronLeft, Download, RotateCcw, Share2, Users } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { PrivacyNotice } from '../../shell/PrivacyNotice'
 import { href } from '../../shell/route'
 import { Support } from '../../shell/Support'
 import { countEvent } from '../../shell/track'
+import { saveTypeCardImage } from './cardImage'
 import { AXES, AXIS_INFO, PAIR_NOTE, QUESTIONS, TIP, TYPES } from './data'
 import type { Axis } from './data'
 import { GearRecommendationSection } from './GearRecommendationSection'
 import { isTypeKey, matchOf, plainName, scoreOf } from './logic'
 import type { TypeResult } from './logic'
+import { allTypeEntries, analyzePair } from './pairCompat'
+import { RadarChart } from './RadarChart'
 import { loadLast, saveLast } from './storage'
 import '../drill/drill.css'
 import './type.css'
@@ -148,6 +151,7 @@ function Result({ r, onRetry }: { r: TypeResult; onRetry: () => void }) {
 
       <section className="type-block">
         <h2>6つの項目</h2>
+        <RadarChart pct={r.pct} main={r.main} sub={r.sub} />
         <div className="type-bars">
           {[...AXES]
             .sort((a, b) => r.pct[b] - r.pct[a])
@@ -166,9 +170,11 @@ function Result({ r, onRetry }: { r: TypeResult; onRetry: () => void }) {
 
       <Details k={r.key} main={r.main} />
 
+      <PairCompatSection myKey={r.key} />
+
       <GearRecommendationSection typeKey={r.key} />
 
-      <ShareType k={r.key} />
+      <ShareType k={r.key} result={r} />
       <button type="button" className="btn btn-quiet" onClick={onRetry}>
         <RotateCcw size={16} aria-hidden="true" />
         もう一度診断する
@@ -239,8 +245,53 @@ function TypeView({ k }: { k: string }) {
   )
 }
 
-function ShareType({ k }: { k: string }) {
+function PairCompatSection({ myKey }: { myKey: string }) {
+  const entries = allTypeEntries()
+  const [partnerKey, setPartnerKey] = useState('')
+  const analysis = partnerKey ? analyzePair(myKey, partnerKey) : null
+
+  return (
+    <section className="type-block type-pair-check">
+      <h2>
+        <Users size={14} aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 6 }} />
+        実際のペアと相性チェック
+      </h2>
+      <p className="type-note">ペアの診断結果を選ぶと、2人のコンビの強みと意識したい1点が分かります。</p>
+      <label className="type-pair-label">
+        <span className="sr-only">ペアのタイプを選ぶ</span>
+        <select
+          className="type-pair-select"
+          value={partnerKey}
+          onChange={(e) => {
+            setPartnerKey(e.target.value)
+          }}
+        >
+          <option value="">ペアのタイプを選ぶ…</option>
+          {entries.map((entry) => (
+            <option key={entry.key} value={entry.key}>
+              {entry.name}（{entry.catch}）
+            </option>
+          ))}
+        </select>
+      </label>
+      {analysis && (
+        <div className="type-pair-card" aria-live="polite">
+          <span className="type-pair-badge">{analysis.badge}</span>
+          <p className="type-pair-headline">{analysis.headline}</p>
+          <p className="type-pair-text">{analysis.scene}</p>
+          <p className="type-pair-tip">
+            <b>意識したい1点：</b>
+            {analysis.tip}
+          </p>
+        </div>
+      )}
+    </section>
+  )
+}
+
+function ShareType({ k, result }: { k: string; result?: TypeResult }) {
   const [msg, setMsg] = useState('')
+  const [imgMsg, setImgMsg] = useState('')
   const share = async () => {
     countEvent('softtennis-type', 'share')
     const url = `${location.origin}${location.pathname}?src=type_share#/type/t/${k}`
@@ -257,17 +308,42 @@ function ShareType({ k }: { k: string }) {
       setMsg(`${text}\n${url}`)
     }
   }
+  const saveCard = async () => {
+    if (!result) return
+    countEvent('softtennis-type', 'share')
+    try {
+      const mode = await saveTypeCardImage(result)
+      setImgMsg(mode === 'shared' ? '画像を共有しました' : '結果カード画像を保存しました')
+    } catch {
+      setImgMsg('画像の保存に失敗しました')
+    }
+  }
   return (
-    <div className="type-share">
-      <button type="button" className="btn btn-accent btn-block" onClick={share}>
-        <Share2 size={18} aria-hidden="true" />
-        結果をペアに送る
-      </button>
-      {msg && (
-        <p className="support-msg" role="status">
-          {msg}
-        </p>
+    <>
+      <div className="type-share">
+        <button type="button" className="btn btn-accent btn-block" onClick={share}>
+          <Share2 size={18} aria-hidden="true" />
+          結果をペアに送る
+        </button>
+        {msg && (
+          <p className="support-msg" role="status">
+            {msg}
+          </p>
+        )}
+      </div>
+      {result && (
+        <div className="type-image-share">
+          <button type="button" className="btn btn-ghost btn-block type-image-btn" onClick={saveCard}>
+            <Download size={16} aria-hidden="true" />
+            結果画像を保存（ストーリー・LINE用）
+          </button>
+          {imgMsg && (
+            <p className="support-msg" role="status">
+              {imgMsg}
+            </p>
+          )}
+        </div>
       )}
-    </div>
+    </>
   )
 }
