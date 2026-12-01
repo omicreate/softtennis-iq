@@ -38,9 +38,9 @@ describe('未経験顧問・指導サポート', () => {
       formatAdvisorPlanText(buildAdvisorPlan(2, 16, 90, 'front')),
     ].join('\n')
 
-    expect(allTexts).not.toMatch(/ハーフボレー|\u{1F3BE}|デュースサイド|アドサイド/u)
+    expect(allTexts).not.toMatch(/ハーフボレー|縫い目|\u{1F3BE}|デュースサイド|アドサイド/u)
     expect(allTexts).not.toMatch(
-      /JSTA|連盟|指導資料|手引き|マニュアル|研究|論文|合宿/,
+      /JSTA|連盟|指導資料|手引き|マニュアル|研究|論文|合宿|公式基準|第46条/,
     )
   })
 })

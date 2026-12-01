@@ -243,7 +243,7 @@ function FirstThreeWeeksGuide() {
         <p className="eyebrow">QUICK GUIDE</p>
         <h1>未経験でも迷わない、競技の基本と安全管理。</h1>
         <p className="advisor-lead">
-          硬式テニスとの違いや、大会引率・夏場の練習で必ず押さえておきたい公式基準をまとめています。
+          硬式テニスとの違いや、大会引率・夏場の練習で押さえておきたい基本ポイントをまとめています。
         </p>
       </section>
 

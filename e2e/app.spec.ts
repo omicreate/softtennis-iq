@@ -265,7 +265,7 @@ test('タイプ診断：計測のお知らせは画面の中に出て、ボタ�
   for (let i = 0; i < 12; i++) await page.locator('.choices .choice').nth(i % 4).click()
   await expect(page.locator('.type-name')).toBeVisible()
   await expect(notice).toHaveCSS('position', 'static')
-  for (const sel of ['.type-share .btn', '.type-result .btn-quiet']) expect(await overlaps('.privacy-notice', sel)).toBe(false)
+  for (const sel of ['.type-share .btn', '.gear-copy-btn', '.type-result .btn-quiet:not(.gear-copy-btn)']) expect(await overlaps('.privacy-notice', sel)).toBe(false)
   await expectNoHorizontalScroll(page)
   // 閉じたら消え、「見た」印が残る（ほかの画面でも出なくなる）
   await notice.getByRole('button', { name: 'お知らせを閉じる' }).click()

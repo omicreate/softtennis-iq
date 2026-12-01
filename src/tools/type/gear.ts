@@ -251,8 +251,30 @@ export function getMakerSizeSystem(maker: string): MakerSizeSystem | undefined {
   return undefined
 }
 
-export function gearPageHref(gearId: string, fromTypeKey?: string): string {
-  return isTypeKey(fromTypeKey) ? href('gear', gearId, fromTypeKey) : href('gear', gearId)
+export function gearPageHref(gearId: string, fromTypeKey?: string, styleId?: string): string {
+  if (isTypeKey(fromTypeKey)) {
+    return styleId && STYLE_MAP.has(styleId)
+      ? href('gear', gearId, fromTypeKey, styleId)
+      : href('gear', gearId, fromTypeKey)
+  }
+  return href('gear', gearId)
+}
+
+export function resolveMatchedStyle(
+  entry: CatalogGearEntry,
+  fromTypeKey?: string,
+  styleId?: string,
+): CatalogStyleMatch | undefined {
+  if (styleId) {
+    const exact = entry.matchedStyles.find((s) => s.style_id === styleId)
+    if (exact) return exact
+  }
+  if (isTypeKey(fromTypeKey)) {
+    const resolvedId = resolveStyleIdForType(fromTypeKey)
+    const byType = entry.matchedStyles.find((s) => s.style_id === resolvedId)
+    if (byType) return byType
+  }
+  return entry.matchedStyles[0]
 }
 
 export function resolveStyleIdForType(typeKey: string, position: PositionFilter = 'auto'): string {
@@ -365,10 +387,11 @@ export function buildSingleGearMemoText(
   tensionTier: TensionTier = 'junior_standard',
   fromTypeKey?: string,
   shareBaseUrl = 'https://omicreate.github.io/softtennis-iq/',
+  styleId?: string,
 ): string {
   const cleanBase = shareBaseUrl.replace(/[?#].*$/, '')
-  const pageUrl = `${cleanBase}?src=gear_memo${gearPageHref(entry.gear_id, fromTypeKey)}`
-  const styleMatch = entry.matchedStyles[0]
+  const pageUrl = `${cleanBase}?src=gear_memo${gearPageHref(entry.gear_id, fromTypeKey, styleId)}`
+  const styleMatch = resolveMatchedStyle(entry, fromTypeKey, styleId)
   const tension = styleMatch?.recommended_tension_lbs[tensionTier]
 
   const specLine =

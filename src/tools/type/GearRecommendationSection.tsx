@@ -138,7 +138,7 @@ export function GearRecommendationSection({ typeKey }: { typeKey: string }) {
               <a
                 key={racket.gear_id}
                 className="gear-card gear-card-link"
-                href={gearPageHref(racket.gear_id, typeKey)}
+                href={gearPageHref(racket.gear_id, typeKey, style.style_id)}
                 onClick={() => countEvent('softtennis-type', 'gear_open')}
               >
                 <div className="gear-card-top">
@@ -172,7 +172,7 @@ export function GearRecommendationSection({ typeKey }: { typeKey: string }) {
             <a
               key={st.gear_id}
               className="gear-card gear-card-link"
-              href={gearPageHref(st.gear_id, typeKey)}
+              href={gearPageHref(st.gear_id, typeKey, style.style_id)}
               onClick={() => countEvent('softtennis-type', 'gear_open')}
             >
               <div className="gear-card-top">

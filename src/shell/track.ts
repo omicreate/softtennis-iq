@@ -57,7 +57,7 @@ export function countEvent(app: string, ev: CountEvent) {
     const nav = navigator as Navigator & { globalPrivacyControl?: boolean }
     if (nav.doNotTrack === '1' || nav.globalPrivacyControl === true) return
     if (isTrackingOff()) return
-    if (ev === 'open' || ev === 'gear_view') {
+    if (ev === 'open' || ev === 'gear_view' || ev === 'gear_page') {
       const key = `ev_sent:${app}:${ev}`
       if (sessionStorage.getItem(key)) return
       sessionStorage.setItem(key, '1')

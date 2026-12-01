@@ -1,7 +1,8 @@
-import { Suspense, lazy } from 'react'
+import { Component, Suspense, lazy } from 'react'
+import type { ReactNode } from 'react'
 import { Home } from './shell/Home'
 import { PrivacyNotice } from './shell/PrivacyNotice'
-import { useRoute } from './shell/route'
+import { href, useRoute } from './shell/route'
 import type { AdvisorSection } from './tools/advisor/logic'
 import type { NoteSection } from './tools/note/Note'
 
@@ -18,13 +19,52 @@ const GearPage = lazy(() => import('./tools/type/GearPage').then((m) => ({ defau
 const openedWithLayout =
   typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('layout')
 
+class RouteErrorBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean }
+> {
+  state = { hasError: false }
+
+  static getDerivedStateFromError() {
+    return { hasError: true }
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="screen">
+          <main className="screen-body" style={{ paddingTop: '2rem', gap: '1rem' }}>
+            <h1 className="section-title">画面を読み込めませんでした</h1>
+            <p className="hint">
+              アプリの更新直後や通信が不安定なときに起きることがあります。再読み込みをお試しください。
+            </p>
+            <button
+              type="button"
+              className="btn btn-accent btn-block"
+              onClick={() => window.location.reload()}
+            >
+              最新の状態へ再読み込み
+            </button>
+            <a className="btn btn-ghost btn-block" href={href()}>
+              ホームへ戻る
+            </a>
+          </main>
+        </div>
+      )
+    }
+    return this.props.children
+  }
+}
+
 export default function App() {
   const route = useRoute()
   return (
     <>
-      <Suspense fallback={<div className="screen" aria-busy="true" />}>
-        <Page route={route} />
-      </Suspense>
+      <RouteErrorBoundary key={route[0] || 'home'}>
+        <Suspense fallback={<div className="screen" aria-busy="true" />}>
+          <Page route={route} />
+        </Suspense>
+      </RouteErrorBoundary>
       {/* タイプ診断・用具紹介は下のタブがなく、浮かせたお知らせがボタンに重なるので画面の中に置く */}
       <PrivacyNotice
         hidden={route[0] === 'privacy' || route[0] === 'type' || route[0] === 'gear'}
@@ -34,12 +74,12 @@ export default function App() {
 }
 
 function Page({ route }: { route: string[] }) {
-  const [tool, section, sub] = route
+  const [tool, section, sub, extra] = route
 
   if (tool === 'privacy') return <Privacy />
 
   if (tool === 'gear') {
-    return <GearPage gearId={section} fromType={sub} />
+    return <GearPage gearId={section} fromType={sub} styleId={extra} />
   }
 
   if (tool === 'advisor') {

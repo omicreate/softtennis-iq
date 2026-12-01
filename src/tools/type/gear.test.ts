@@ -11,6 +11,7 @@ import {
   gearPageHref,
   getMakerSizeSystem,
   resolveGearUrl,
+  resolveMatchedStyle,
   resolvePlaystyleForType,
 } from './gear'
 
@@ -64,6 +65,14 @@ describe('タイプ診断 × 用具適合レコメンド＆アプリ内商品紹
       expect(singleMemo).toContain(entry.item.model_name)
       expect(singleMemo).toContain(`#/gear/${entry.gear_id}/yomi-mae`)
     }
+
+    // 同じ用具でも遷移元のタイプ・スタイルに応じてテンション目安が一致する（#5 回帰防止）
+    const gb80g = findGearById('GEAR-0054')!
+    expect(resolveMatchedStyle(gb80g, 'kou-neba')?.style_id).toBe('back_power_drive')
+    expect(resolveMatchedStyle(gb80g, 'yomi-kou')?.style_id).toBe('back_counter_control')
+    expect(resolveMatchedStyle(gb80g, 'kou-neba', 'back_counter_control')?.style_id).toBe(
+      'back_counter_control',
+    )
   })
 
   it('アフィリエイト無効時はメーカー公式URLを返し、有効かつURL設定済のときだけショップURLを返す', () => {

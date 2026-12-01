@@ -13,6 +13,7 @@ import {
   gearPageHref,
   getMakerSizeSystem,
   resolveGearUrl,
+  resolveMatchedStyle,
 } from './gear'
 import type { CatalogGearEntry, TensionTier } from './gear'
 import { isTypeKey, plainName } from './logic'
@@ -25,7 +26,15 @@ const TENSION_TIERS: TensionTier[] = [
   'high_school_power',
 ]
 
-export function GearPage({ gearId, fromType }: { gearId?: string; fromType?: string }) {
+export function GearPage({
+  gearId,
+  fromType,
+  styleId,
+}: {
+  gearId?: string
+  fromType?: string
+  styleId?: string
+}) {
   const entry = findGearById(gearId)
   const validFromType = isTypeKey(fromType) ? fromType : undefined
   const backHref = validFromType ? href('type', 't', validFromType) : href('type')
@@ -48,7 +57,7 @@ export function GearPage({ gearId, fromType }: { gearId?: string; fromType?: str
       </header>
       <PrivacyNotice inline />
       {entry ? (
-        <GearDetailView entry={entry} validFromType={validFromType} />
+        <GearDetailView entry={entry} validFromType={validFromType} styleId={styleId} />
       ) : (
         <GearDirectoryView validFromType={validFromType} />
       )}
@@ -59,9 +68,11 @@ export function GearPage({ gearId, fromType }: { gearId?: string; fromType?: str
 function GearDetailView({
   entry,
   validFromType,
+  styleId,
 }: {
   entry: CatalogGearEntry
   validFromType?: string
+  styleId?: string
 }) {
   const [tier, setTier] = useState<TensionTier>('junior_standard')
   const [copyMsg, setCopyMsg] = useState('')
@@ -72,7 +83,7 @@ function GearDetailView({
   const otherSystems = gearDb.maker_size_systems.filter(
     (s) => s.maker_key !== makerSystem?.maker_key,
   )
-  const primaryStyle = entry.matchedStyles[0]
+  const primaryStyle = resolveMatchedStyle(entry, validFromType, styleId)
 
   const getBaseUrl = () =>
     typeof location !== 'undefined'
@@ -81,13 +92,13 @@ function GearDetailView({
 
   const handleLineShare = () => {
     countEvent('softtennis-type', 'share_parent')
-    const text = buildSingleGearMemoText(entry, tier, validFromType, getBaseUrl())
+    const text = buildSingleGearMemoText(entry, tier, validFromType, getBaseUrl(), styleId)
     window.open(buildLineShareUrl(text), '_blank', 'noopener,noreferrer')
   }
 
   const handleCopy = async () => {
     countEvent('softtennis-type', 'gear_copy')
-    const text = buildSingleGearMemoText(entry, tier, validFromType, getBaseUrl())
+    const text = buildSingleGearMemoText(entry, tier, validFromType, getBaseUrl(), styleId)
     try {
       await navigator.clipboard.writeText(text)
       setCopyMsg('この商品の相談メモをコピーしました')
