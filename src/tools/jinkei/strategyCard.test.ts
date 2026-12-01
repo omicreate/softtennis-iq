@@ -6,6 +6,7 @@ import { formatStrategySummary } from './strategyCard'
 const sampleHole: HoleSummary = {
   shooterLabel: 'A後衛',
   opponentLabel: 'B後衛',
+  opponentRole: 'back',
   courseLabel: '左コース',
   distance: RACKET_LENGTH * 3.2,
   tier: 'open',
@@ -30,6 +31,7 @@ describe('strategyCard.formatStrategySummary', () => {
     const second: HoleSummary = {
       shooterLabel: 'A前衛',
       opponentLabel: 'B前衛',
+      opponentRole: 'front',
       courseLabel: 'センター',
       distance: RACKET_LENGTH * 1.8,
       tier: 'stretch',

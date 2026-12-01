@@ -63,7 +63,8 @@ export function matchOf(key: string): string {
   return `${COMP[a]}-${COMP[b]}`
 }
 
-export const isTypeKey = (key: string | null | undefined): key is string => !!key && key in TYPES
+export const isTypeKey = (key: string | null | undefined): key is string =>
+  typeof key === 'string' && Object.prototype.hasOwnProperty.call(TYPES, key)
 
 /** 名前の「|」を外した表示用 */
 export const plainName = (key: string) => TYPES[key].name.replace(/\|/g, '')

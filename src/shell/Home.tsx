@@ -2,6 +2,7 @@ import { ArrowUpRight, ChevronRight, Sparkles } from 'lucide-react'
 import { DRILL_QUESTION_COUNT } from '../tools/drill/meta'
 import { loadProgress } from '../tools/drill/storage'
 import { TYPES } from '../tools/type/data'
+import { plainName } from '../tools/type/logic'
 import { loadLast } from '../tools/type/storage'
 import { href } from './route'
 import { Support } from './Support'
@@ -9,7 +10,7 @@ import { tools, type ToolId } from './tools'
 import './home.css'
 
 /** 各ツールのカードに載せる小さな図（その道具の「現物」を見せる） */
-function ToolVisual({ id, lastTypeKey }: { id: ToolId; lastTypeKey: string | null }) {
+function ToolVisual({ id }: { id: ToolId }) {
   if (id === 'drill') {
     const p = loadProgress()
     const rate = p.totalAnswered ? Math.round((p.totalCorrect / p.totalAnswered) * 100) : null
@@ -28,7 +29,7 @@ function ToolVisual({ id, lastTypeKey }: { id: ToolId; lastTypeKey: string | nul
     return (
       <div className="tv tv-type" aria-hidden="true">
         <b className="num">30</b>
-        <span>{lastTypeKey ? '診断済' : 'タイプ'}</span>
+        <span>タイプ</span>
       </div>
     )
   }
@@ -101,7 +102,7 @@ export function Home() {
                 <Sparkles size={14} aria-hidden="true" />
                 あなたの診断タイプ
               </span>
-              <strong>{lastType.name.replace('|', '')}</strong>
+              <strong>{plainName(lastTypeKey)}</strong>
               <p>{lastType.catch}</p>
             </div>
             <div className="my-type-actions">
@@ -125,7 +126,7 @@ export function Home() {
                   href={legacy ? tool.legacyUrl : href(tool.id)}
                   {...(legacy ? { target: '_blank', rel: 'noopener' } : {})}
                 >
-                  <ToolVisual id={tool.id} lastTypeKey={lastTypeKey} />
+                  <ToolVisual id={tool.id} />
                   <div className="tool-text">
                     <h2>{tool.name}</h2>
                     <p>{tool.lead}</p>

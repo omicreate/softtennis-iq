@@ -192,7 +192,7 @@ function QuestionCard({
           {jinkeiUrl && (
             <a className="btn btn-ghost btn-block" href={jinkeiUrl}>
               <LayoutGrid size={18} aria-hidden="true" />
-              この配置を陣形ラボで動かす
+              正解後の配置を陣形ラボで動かす
             </a>
           )}
           <a className="btn btn-ghost btn-block" href={href('quiz', 'archive')}>

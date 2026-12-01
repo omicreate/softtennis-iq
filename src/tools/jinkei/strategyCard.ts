@@ -5,8 +5,6 @@ import {
   RACKET_LENGTH,
   SERVICE_LINE,
   SINGLES_HALF_W,
-  WORLD_X,
-  WORLD_Y,
   zoneGeometry,
 } from './geometry'
 import type { HoleSummary, ReachTier } from './geometry'
@@ -47,6 +45,17 @@ export function formatStrategySummary(
     tier: h.tier,
   }))
   return { badge, heading, holeLines }
+}
+
+/** 指定幅に収まるように末尾を「…」で省略する */
+function fitText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string {
+  if (ctx.measureText(text).width <= maxWidth) return text
+  const ellipsis = '…'
+  let end = text.length
+  while (end > 0 && ctx.measureText(text.slice(0, end) + ellipsis).width > maxWidth) {
+    end--
+  }
+  return end > 0 ? text.slice(0, end) + ellipsis : ellipsis
 }
 
 function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
@@ -114,8 +123,12 @@ export function renderStrategyCardBlob(input: StrategyCardInput): Promise<Blob |
     ctx.lineWidth = 2
     ctx.stroke()
 
-    // ワールド座標 → Canvas座標変換（縦向きコート）
-    const scale = Math.min((boxW - 48) / (WORLD_X * 2), (boxH - 48) / (WORLD_Y * 2))
+    // 選手全員が収まる最小の表示範囲を求め、コートを大きく見やすく描画する
+    const maxPlayerX = Math.max(0, ...input.players.map((p) => Math.abs(p.x)))
+    const maxPlayerY = Math.max(0, ...input.players.map((p) => Math.abs(p.y)))
+    const extentX = Math.max(DOUBLES_HALF_W + 2.0, maxPlayerX + 1.4)
+    const extentY = Math.max(COURT_HALF_L + 2.6, maxPlayerY + 1.6)
+    const scale = Math.min((boxW - 40) / (extentX * 2), (boxH - 40) / (extentY * 2))
     const cx = boxX + boxW / 2
     const cy = boxY + boxH / 2
     const toPx = (p: Point) => ({ x: cx + p.x * scale, y: cy - p.y * scale })
@@ -137,7 +150,6 @@ export function renderStrategyCardBlob(input: StrategyCardInput): Promise<Blob |
 
     for (const shooter of actives) {
       const z = zoneGeometry(shooter, input.mode)
-      // 有効返球範囲の塗り
       ctx.beginPath()
       z.theoryFill.forEach((pt, idx) => {
         const px = toPx(pt)
@@ -148,7 +160,6 @@ export function renderStrategyCardBlob(input: StrategyCardInput): Promise<Blob |
       ctx.fillStyle = 'rgba(216, 240, 74, 0.16)'
       ctx.fill()
 
-      // 左右のセオリー線
       const cPx = toPx(z.contact)
       const lPx = toPx(z.extended.left)
       const rPx = toPx(z.extended.right)
@@ -164,7 +175,6 @@ export function renderStrategyCardBlob(input: StrategyCardInput): Promise<Blob |
       ctx.lineTo(rPx.x, rPx.y)
       ctx.stroke()
 
-      // センター補助線
       ctx.strokeStyle = 'rgba(216, 240, 74, 0.55)'
       ctx.lineWidth = 2
       ctx.setLineDash([10, 8])
@@ -180,7 +190,6 @@ export function renderStrategyCardBlob(input: StrategyCardInput): Promise<Blob |
     ctx.lineWidth = 3
     ctx.strokeRect(courtTL.x, courtTL.y, courtBR.x - courtTL.x, courtBR.y - courtTL.y)
 
-    // シングルスサイドライン
     const sLTop = toPx({ x: -SINGLES_HALF_W, y: COURT_HALF_L })
     const sLBot = toPx({ x: -SINGLES_HALF_W, y: -COURT_HALF_L })
     const sRTop = toPx({ x: SINGLES_HALF_W, y: COURT_HALF_L })
@@ -191,7 +200,6 @@ export function renderStrategyCardBlob(input: StrategyCardInput): Promise<Blob |
     ctx.moveTo(sRTop.x, sRTop.y)
     ctx.lineTo(sRBot.x, sRBot.y)
 
-    // サービスライン & センターサービスライン
     const svTopL = toPx({ x: -SINGLES_HALF_W, y: SERVICE_LINE })
     const svTopR = toPx({ x: SINGLES_HALF_W, y: SERVICE_LINE })
     const svBotL = toPx({ x: -SINGLES_HALF_W, y: -SERVICE_LINE })
@@ -226,7 +234,7 @@ export function renderStrategyCardBlob(input: StrategyCardInput): Promise<Blob |
     for (const p of input.players) {
       const pos = toPx(p)
       const isActive = input.activeIds.includes(p.id)
-      const r = 24
+      const r = 26
 
       if (isActive) {
         ctx.beginPath()
@@ -254,10 +262,11 @@ export function renderStrategyCardBlob(input: StrategyCardInput): Promise<Blob |
       }
 
       ctx.fillStyle = '#0e1a2b'
-      ctx.font = `900 18px ${font}`
+      ctx.font = `900 17px ${font}`
       ctx.textAlign = 'center'
       ctx.textBaseline = 'middle'
-      ctx.fillText(p.label.replace(/^[AB]/, '') || p.label, pos.x, pos.y + 1)
+      const shortLabel = p.label.replace(/^[AB]/, '') || p.label
+      ctx.fillText(fitText(ctx, shortLabel, r * 1.75), pos.x, pos.y + 1)
     }
 
     ctx.restore()
@@ -265,6 +274,7 @@ export function renderStrategyCardBlob(input: StrategyCardInput): Promise<Blob |
     // 下部：作戦サマリーパネル
     const panelY = 1020
     const panelH = 236
+    const panelRight = W - 82
     roundRect(ctx, 48, panelY, W - 96, panelH, 20)
     ctx.fillStyle = '#15253c'
     ctx.fill()
@@ -277,31 +287,40 @@ export function renderStrategyCardBlob(input: StrategyCardInput): Promise<Blob |
     ctx.fillStyle = '#d8f04a'
     ctx.fill()
 
-    // 見出し（前提メモ）
+    // 見出し（前提メモ：パネル幅内に確実に収める）
     ctx.fillStyle = '#ffffff'
-    ctx.font = `900 30px ${font}`
+    ctx.font = `900 28px ${font}`
     ctx.textAlign = 'left'
     ctx.textBaseline = 'middle'
-    ctx.fillText(summary.heading, 82, panelY + 52)
+    ctx.fillText(fitText(ctx, summary.heading, panelRight - 82), 82, panelY + 52)
 
-    // 守備の穴データ
+    // 守備の穴データ（左ラベルと右数値が絶対に重ならない幅制御）
     if (summary.holeLines.length === 0) {
       ctx.fillStyle = '#b8c6d6'
-      ctx.font = `600 24px ${font}`
-      ctx.fillText('選手をタップすると、打点からのセオリー線と相手の守備の穴が出ます。', 82, panelY + 124)
+      ctx.font = `600 23px ${font}`
+      ctx.fillText(
+        fitText(ctx, '選手をタップすると、打点からのセオリー線と相手の守備の穴が出ます。', panelRight - 82),
+        82,
+        panelY + 124,
+      )
     } else {
       summary.holeLines.forEach((line, idx) => {
         const y = panelY + 118 + idx * 54
         const tierColor = line.tier === 'open' ? '#ff7a6b' : line.tier === 'stretch' ? '#f4e04d' : '#b8c6d6'
+
+        ctx.font = `900 25px ${font}`
+        const metricW = ctx.measureText(line.metric).width
+        const labelMaxW = Math.max(160, panelRight - 82 - metricW - 24)
+
         ctx.fillStyle = '#b8c6d6'
         ctx.font = `700 24px ${font}`
         ctx.textAlign = 'left'
-        ctx.fillText(`今の穴：${line.label}`, 82, y)
+        ctx.fillText(fitText(ctx, `今の穴：${line.label}`, labelMaxW), 82, y)
 
         ctx.fillStyle = tierColor
-        ctx.font = `900 26px ${font}`
+        ctx.font = `900 25px ${font}`
         ctx.textAlign = 'right'
-        ctx.fillText(line.metric, W - 82, y)
+        ctx.fillText(line.metric, panelRight, y)
       })
     }
 

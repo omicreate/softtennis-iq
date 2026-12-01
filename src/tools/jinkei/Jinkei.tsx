@@ -40,10 +40,10 @@ const ZOOM_MAX = 1.6
 const linkLayout = typeof window === 'undefined' ? null : parseLayoutSearch(window.location.search)
 let linkLayoutUsed = false
 
-/** 画面を開くたびに初期配置を決める。共有リンクの配置は最初の1回だけ使い、あとは前回の配置から始める */
+/** 画面を開くたびに初期配置を決める。共有リンクの配置は最初の1回だけ使い、前回配置も復元用に保持する */
 function initialLayout() {
   const publicLayout = linkLayout && !linkLayoutUsed ? linkLayout : null
-  return { publicLayout, lastLayout: publicLayout ? null : loadLastLayout() }
+  return { publicLayout, lastLayout: loadLastLayout() }
 }
 
 function Segmented<T extends string>({
@@ -96,22 +96,30 @@ function ReachBar({ hole, junior }: { hole: HoleSummary; junior: boolean }) {
 export function Jinkei({ section }: { section: JinkeiSection }) {
   const [{ publicLayout, lastLayout }] = useState(initialLayout)
   useEffect(() => {
-    linkLayoutUsed = true
-  }, [])
+    if (publicLayout && !linkLayoutUsed) {
+      linkLayoutUsed = true
+      try {
+        const url = new URL(window.location.href)
+        if (url.searchParams.has('layout')) {
+          url.searchParams.delete('layout')
+          window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`)
+        }
+      } catch {
+        // 履歴APIが使えない環境でも操作は続行できる
+      }
+    }
+  }, [publicLayout])
   const [mode, setMode] = useState<MatchMode>(publicLayout?.mode ?? lastLayout?.mode ?? 'doubles')
-  const [playersByMode, setPlayersByMode] = useState(() =>
-    !publicLayout
-      ? (lastLayout?.players ?? { doubles: doublesSeed, singles: singlesSeed })
-      : publicLayout.mode === 'doubles'
-        ? { doubles: publicLayout.players, singles: singlesSeed }
-        : { doubles: doublesSeed, singles: publicLayout.players },
-  )
-  const [activeByMode, setActiveByMode] = useState<Record<MatchMode, string[]>>(() =>
-    lastLayout?.activeIds ?? {
-      doubles: publicLayout?.mode === 'doubles' ? publicLayout.activeIds : ['a1'],
-      singles: publicLayout?.mode === 'singles' ? publicLayout.activeIds : ['a1'],
-    },
-  )
+  const [playersByMode, setPlayersByMode] = useState(() => {
+    const base = lastLayout?.players ?? { doubles: doublesSeed, singles: singlesSeed }
+    if (!publicLayout) return base
+    return { ...base, [publicLayout.mode]: publicLayout.players }
+  })
+  const [activeByMode, setActiveByMode] = useState<Record<MatchMode, string[]>>(() => {
+    const base = lastLayout?.activeIds ?? { doubles: ['a1'], singles: ['a1'] }
+    if (!publicLayout) return base
+    return { ...base, [publicLayout.mode]: publicLayout.activeIds }
+  })
   const [orientation, setOrientation] = useState<Orientation>('vertical')
   const [zoom, setZoom] = useState(1)
   const [pan, setPan] = useState({ x: 0, y: 0 })
@@ -126,7 +134,17 @@ export function Jinkei({ section }: { section: JinkeiSection }) {
     B: publicLayout || lastLayout ? null : 'gankou',
   })
   const [toast, setToast] = useState('')
-  const [undo, setUndo] = useState<{ players: Player[]; activeIds: string[]; premise: string } | null>(null)
+  const [undo, setUndo] = useState<{ label: string; mode: MatchMode; players: Player[]; activeIds: string[]; premise: string } | null>(() =>
+    publicLayout && lastLayout
+      ? {
+          label: 'リンクの配置を開きました',
+          mode: lastLayout.mode,
+          players: lastLayout.players[lastLayout.mode],
+          activeIds: lastLayout.activeIds[lastLayout.mode],
+          premise: lastLayout.premise,
+        }
+      : null,
+  )
   const [confirmSlot, setConfirmSlot] = useState<{ index: number; kind: 'over' | 'clear' } | null>(null)
   const [detailsOpen, setDetailsOpen] = useState(false)
   const svgRef = useRef<SVGSVGElement | null>(null)
@@ -185,7 +203,7 @@ export function Jinkei({ section }: { section: JinkeiSection }) {
   }
 
   const reset = () => {
-    setUndo({ players, activeIds, premise })
+    setUndo({ label: 'リセットしました', mode, players, activeIds, premise })
     setPlayers(mode === 'doubles' ? doublesSeed : singlesSeed)
     setActiveByMode((c) => ({ ...c, [mode]: ['a1'] }))
     setZoom(1)
@@ -196,8 +214,9 @@ export function Jinkei({ section }: { section: JinkeiSection }) {
   }
   const undoReset = () => {
     if (!undo) return
-    setPlayers(undo.players)
-    setActiveByMode((c) => ({ ...c, [mode]: undo.activeIds }))
+    setMode(undo.mode)
+    setPlayersByMode((c) => ({ ...c, [undo.mode]: undo.players }))
+    setActiveByMode((c) => ({ ...c, [undo.mode]: undo.activeIds }))
     setPremise(undo.premise)
     setPreset({ tenkai: null, A: null, B: null })
     setUndo(null)
@@ -261,12 +280,13 @@ export function Jinkei({ section }: { section: JinkeiSection }) {
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') return
     }
+    const objectUrl = URL.createObjectURL(blob)
     const link = document.createElement('a')
-    link.href = URL.createObjectURL(blob)
+    link.href = objectUrl
     link.download = 'jinkei-strategy-card.png'
     link.click()
-    URL.revokeObjectURL(link.href)
-    setToast('作戦カード画像を保存しました')
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000)
+    setToast('作戦カード画像を書き出しました')
   }
 
   const editRole: PlayerRole = editTarget?.role ?? (mode === 'singles' ? 'all' : 'back')
@@ -566,7 +586,7 @@ export function Jinkei({ section }: { section: JinkeiSection }) {
 
       {undo && (
         <div className="toast" role="status">
-          リセットしました
+          {undo.label}
           <button type="button" onClick={undoReset}>
             元に戻す
           </button>

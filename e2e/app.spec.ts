@@ -369,3 +369,47 @@ test('タイプ診断 v3：6軸レーダーチャート・ペア相性チェッ�
   await expectNoHorizontalScroll(page)
 })
 
+test('エコシステム連携 Wave 1〜2：ホーム診断バナー・クイズ→陣形ラボ（元に戻す）・作戦カード・試合ノート導線が動く', async ({
+  page,
+}) => {
+  // 1. タイプ診断済みならホームにパーソナルバナーが出る
+  await page.goto('./#/type')
+  await page.evaluate(() => localStorage.setItem('stiq-type-v1', 'yomi-mae'))
+  await page.goto('./')
+  const banner = page.locator('.my-type-banner')
+  await expect(banner).toBeVisible()
+  await expect(banner).toContainText('ポーチの狩人')
+  await expectNoHorizontalScroll(page)
+
+  // 2. 陣形ラボに前提メモを残したあと、局面クイズからディープリンクで開くと ?layout= が消え、元に戻せる
+  await page.goto('./#/jinkei/setup')
+  await page.locator('#premise').fill('自分のメモ')
+  await page.getByRole('link', { name: 'コートで見る' }).click()
+  await expect(page.locator('.premise')).toContainText('自分のメモ')
+
+  await page.goto('./#/quiz')
+  await page.locator('.choices .choice').first().click()
+  const deepLink = page.getByRole('link', { name: '正解後の配置を陣形ラボで動かす' })
+  await expect(deepLink).toBeVisible()
+  await deepLink.click()
+
+  await expect(page).toHaveURL(/#\/jinkei$/)
+  await expect(page.locator('.toast')).toContainText('リンクの配置を開きました')
+  await expect(page).not.toHaveURL(/layout=/)
+  await page.locator('.toast button', { name: '元に戻す' }).click()
+  await expect(page.locator('.premise')).toContainText('自分のメモ')
+
+  // 3. 保存・共有タブから作戦カード画像を書き出せる
+  await page.getByRole('link', { name: '保存・共有' }).click()
+  await page.getByRole('button', { name: '作戦カードを画像で保存・共有' }).click()
+  await expect(page.locator('.toast')).toContainText('作戦カード画像を書き出しました')
+  await expectNoHorizontalScroll(page)
+
+  // 4. 試合ノート分析にエコシステム導線が出る
+  await page.goto('./#/note')
+  await page.getByRole('button', { name: '記録済みのサンプルで、分析の見え方を試す' }).click()
+  await expect(page.locator('.an-next-tools .an-next-link')).toHaveCount(2)
+  await expectNoHorizontalScroll(page)
+})
+
+

@@ -1,4 +1,5 @@
 // 試合ノートの集計結果（事実の数字のみ）から、次に開くと役立つアプリ内ツールを提案する
+// 3本以内の閾値は既存分析エンジン（65%以上・3本以上）と完全一致させる。
 import { href } from '../../shell/route'
 
 export interface NoteMetricsInput {
@@ -19,7 +20,7 @@ export function buildNextToolLinks(input: NoteMetricsInput): NextToolLink[] {
   const links: NextToolLink[] = []
   const rallyTotal = input.rallyShort + input.rallyLong
 
-  if (rallyTotal >= 4 && input.rallyShort / rallyTotal >= 0.55) {
+  if (rallyTotal >= 3 && input.rallyShort / rallyTotal >= 0.65) {
     const pct = Math.round((input.rallyShort / rallyTotal) * 100)
     links.push({
       id: 'jinkei',
@@ -34,7 +35,7 @@ export function buildNextToolLinks(input: NoteMetricsInput): NextToolLink[] {
     links.push({
       id: 'quiz',
       title: '局面クイズで判断の基準を復習',
-      note: `ミスによる失点が全体の${pct}%（${input.ownLostByOwnError}/${input.total}本）。苦しい場面のコース選択を1問ずつ確かめられます。`,
+      note: `ミスによる失点が全ポイントの${pct}%（${input.ownLostByOwnError}/${input.total}本）。苦しい場面のコース選択を1問ずつ確かめられます。`,
       to: href('quiz'),
     })
   }

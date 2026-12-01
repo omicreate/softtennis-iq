@@ -174,19 +174,23 @@ function Play({
     if (answered) nextRef.current?.focus({ preventScroll: true })
   }, [answered])
 
+  const showStatus = session.questions.length > 1 || streak >= 2
+
   return (
     <main className="screen-body play">
-      <div className="play-status">
-        {session.questions.length > 1 && (
-          <Balls total={session.questions.length} results={session.results} current={session.index} />
-        )}
-        {streak >= 2 && (
-          <span className="streak-pill num" aria-label={`${streak}問連続正解中`}>
-            <Flame size={14} aria-hidden="true" />
-            {streak}連続
-          </span>
-        )}
-      </div>
+      {showStatus && (
+        <div className="play-status">
+          {session.questions.length > 1 && (
+            <Balls total={session.questions.length} results={session.results} current={session.index} />
+          )}
+          {streak >= 2 && (
+            <span className="streak-pill num">
+              <Flame size={14} aria-hidden="true" />
+              {streak}問連続
+            </span>
+          )}
+        </div>
+      )}
       <p className="eyebrow">{session.label || labelOf(q.category)}</p>
       <h1 className="prompt">{q.prompt}</h1>
 
