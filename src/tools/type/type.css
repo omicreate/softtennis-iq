@@ -598,3 +598,89 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* タイプ専用エコシステム3ステップ */
+.type-mission-box {
+  margin-top: var(--s2);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md, 10px);
+  background: var(--surface);
+  display: grid;
+  gap: var(--s2);
+}
+.type-mission-title {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--ball);
+  letter-spacing: 0.03em;
+}
+.type-mission-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--s2);
+}
+.type-mission-list a {
+  display: block;
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r-sm, 8px);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  line-height: 1.55;
+  text-decoration: none;
+}
+.type-mission-list a b {
+  color: var(--ball);
+}
+
+/* SoftTennis IQ 独自分析＆競技者の声 */
+.gear-insight-box {
+  padding: var(--s4);
+  border: 1px solid color-mix(in srgb, var(--ball) 40%, var(--line));
+  border-radius: var(--r-md, 10px);
+  background: var(--surface);
+  display: grid;
+  gap: var(--s3);
+}
+.gear-insight-kicker {
+  font-size: var(--fs-xs);
+  font-weight: 900;
+  color: var(--ball);
+  letter-spacing: 0.05em;
+}
+.gear-insight-angle {
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  color: var(--ink);
+}
+.gear-voices {
+  display: grid;
+  gap: var(--s1);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--line);
+}
+.gear-voices-label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--mute);
+}
+.gear-voices ul {
+  margin: 0;
+  padding-left: var(--s4);
+  display: grid;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  color: var(--mute);
+  line-height: 1.6;
+}
+.gear-pitfall {
+  font-size: var(--fs-xs);
+  color: var(--ink);
+  line-height: 1.6;
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r-sm, 8px);
+  background: var(--surface-2);
+}

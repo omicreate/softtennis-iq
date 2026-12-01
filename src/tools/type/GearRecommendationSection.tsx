@@ -10,6 +10,7 @@ import {
   resolvePlaystyleForType,
 } from './gear'
 import type { PositionFilter, TensionTier } from './gear'
+import { STYLE_INSIGHTS } from './insights'
 
 const POSITIONS: { value: PositionFilter; label: string }[] = [
   { value: 'auto', label: 'タイプ基準' },
@@ -33,6 +34,7 @@ export function GearRecommendationSection({ typeKey }: { typeKey: string }) {
   const sectionRef = useRef<HTMLElement | null>(null)
 
   const style = resolvePlaystyleForType(typeKey, pos)
+  const insight = STYLE_INSIGHTS[style.style_id]
   const filteredRackets =
     makerFilter === 'ALL'
       ? style.representative_rackets
@@ -116,6 +118,26 @@ export function GearRecommendationSection({ typeKey }: { typeKey: string }) {
         <p className="gear-tagline">{style.tagline}</p>
         <p className="gear-reason">{style.tactical_reason}</p>
       </div>
+
+      {/* SoftTennis IQ 独自分析 ＆ 競技者のリアルな声 */}
+      {insight && (
+        <div className="gear-insight-box">
+          <p className="gear-insight-kicker">SOFT TENNIS IQ 独自分析</p>
+          <p className="gear-insight-angle">{insight.stiq_angle}</p>
+          <div className="gear-voices">
+            <p className="gear-voices-label">競技現場のリアルな声・実戦の気づき</p>
+            <ul>
+              {insight.player_voices.map((v) => (
+                <li key={v}>{v}</li>
+              ))}
+            </ul>
+          </div>
+          <p className="gear-pitfall">
+            <b>やりがちな落とし穴：</b>
+            {insight.pitfall}
+          </p>
+        </div>
+      )}
 
       {/* ラケット推奨スペック4項目 */}
       <div className="gear-spec-grid">

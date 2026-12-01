@@ -8,6 +8,7 @@ import { saveTypeCardImage } from './cardImage'
 import { AXES, AXIS_INFO, PAIR_NOTE, QUESTIONS, TIP, TYPES } from './data'
 import type { Axis } from './data'
 import { GearRecommendationSection } from './GearRecommendationSection'
+import { ECOSYSTEM_MISSIONS } from './insights'
 import { isTypeKey, matchOf, plainName, scoreOf } from './logic'
 import type { TypeResult } from './logic'
 import { allTypeEntries, analyzePair } from './pairCompat'
@@ -204,15 +205,27 @@ function Details({ k, main }: { k: string; main: Axis }) {
         <p>{PAIR_NOTE[main]}</p>
       </section>
       <section className="type-block">
-        <h2>上達のひとこと</h2>
+        <h2>上達のひとこと・次の一歩</h2>
         <p>{TIP[main]}</p>
-        <div className="type-next-links">
-          <a className="type-next-link" href={href('quiz')}>
-            今日の局面クイズを1問解く →
-          </a>
-          <a className="type-next-link" href={href('jinkei')}>
-            陣形ラボで基準の立ち位置を見る →
-          </a>
+        <div className="type-mission-box">
+          <p className="type-mission-title">このタイプ専用・アプリ活用3ステップ</p>
+          <ul className="type-mission-list">
+            <li>
+              <a href={href('quiz')}>
+                <b>① 局面クイズ</b>：{ECOSYSTEM_MISSIONS[main].quiz_focus} →
+              </a>
+            </li>
+            <li>
+              <a href={href('jinkei')}>
+                <b>② 陣形ラボ</b>：{ECOSYSTEM_MISSIONS[main].jinkei_focus} →
+              </a>
+            </li>
+            <li>
+              <a href={href('note')}>
+                <b>③ 試合ノート</b>：{ECOSYSTEM_MISSIONS[main].note_metric} →
+              </a>
+            </li>
+          </ul>
         </div>
       </section>
     </>

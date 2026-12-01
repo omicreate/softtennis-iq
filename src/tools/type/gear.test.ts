@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { AXES, TYPES } from './data'
+import { STYLE_INSIGHTS } from './insights'
 import {
   GEAR_CATALOG,
   TYPE_30_GEAR_MAP,
@@ -125,6 +126,10 @@ describe('タイプ診断 × 用具適合レコメンド＆アプリ内商品紹
       const makers = new Set((ps.representative_rackets || []).map((r) => r.maker))
       expect(makers.has('YONEX'), `${ps.style_id} missing YONEX`).toBe(true)
       expect(makers.has('MIZUNO'), `${ps.style_id} missing MIZUNO`).toBe(true)
+      const ins = STYLE_INSIGHTS[ps.style_id]
+      expect(ins, `${ps.style_id} missing insight`).toBeTruthy()
+      expect(ins.player_voices.length).toBeGreaterThanOrEqual(2)
+      expect(JSON.stringify(ins)).not.toMatch(/ハーフボレー|\u{1F3BE}|JSTA|連盟/u)
     }
   })
 })
