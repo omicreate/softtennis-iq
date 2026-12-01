@@ -11,6 +11,7 @@ import { GearRecommendationSection } from './GearRecommendationSection'
 import { ECOSYSTEM_MISSIONS } from './insights'
 import { isTypeKey, matchOf, plainName, scoreOf } from './logic'
 import type { TypeResult } from './logic'
+import { renderPairCardBlob } from './pairCardImage'
 import { allTypeEntries, analyzePair } from './pairCompat'
 import { RadarChart } from './RadarChart'
 import { loadLast, saveLast } from './storage'
@@ -261,7 +262,46 @@ function TypeView({ k }: { k: string }) {
 function PairCompatSection({ myKey }: { myKey: string }) {
   const entries = allTypeEntries()
   const [partnerKey, setPartnerKey] = useState('')
+  const [pairImgMsg, setPairImgMsg] = useState('')
+  const [savingPair, setSavingPair] = useState(false)
   const analysis = partnerKey ? analyzePair(myKey, partnerKey) : null
+
+  const savePairCard = async () => {
+    if (!partnerKey || savingPair) return
+    const targetPartner = partnerKey
+    setSavingPair(true)
+    try {
+      countEvent('softtennis-type', 'share')
+      const blob = await renderPairCardBlob(myKey, targetPartner)
+      if (!blob) {
+        setPairImgMsg('画像を作れませんでした')
+        return
+      }
+      const file = new File([blob], `softtennis-pair-${myKey}-${targetPartner}.png`, { type: 'image/png' })
+      try {
+        if (navigator.canShare?.({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: 'ソフトテニスIQ ペア相性カード',
+            text: `ペア相性診断：${plainName(myKey)} × ${plainName(targetPartner)}`,
+          })
+          setPairImgMsg('ペア相性カードを共有しました')
+          return
+        }
+      } catch (e) {
+        if (e instanceof DOMException && e.name === 'AbortError') return
+      }
+      const objectUrl = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = objectUrl
+      link.download = `softtennis-pair-${myKey}-${targetPartner}.png`
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 1000)
+      setPairImgMsg('ペア相性カードを書き出しました（LINEやストーリーに貼れます）')
+    } finally {
+      setSavingPair(false)
+    }
+  }
 
   return (
     <section className="type-block type-pair-check">
@@ -277,6 +317,7 @@ function PairCompatSection({ myKey }: { myKey: string }) {
           value={partnerKey}
           onChange={(e) => {
             setPartnerKey(e.target.value)
+            setPairImgMsg('')
           }}
         >
           <option value="">ペアのタイプを選ぶ…</option>
@@ -296,6 +337,20 @@ function PairCompatSection({ myKey }: { myKey: string }) {
             <b>意識したい1点：</b>
             {analysis.tip}
           </p>
+          <button
+            type="button"
+            className="btn btn-accent btn-block type-pair-image-btn"
+            disabled={savingPair}
+            onClick={savePairCard}
+          >
+            <Download size={18} aria-hidden="true" />
+            {savingPair ? '画像を作成中…' : 'ペア相性カードを画像で保存・共有'}
+          </button>
+          {pairImgMsg && (
+            <p className="support-msg" role="status">
+              {pairImgMsg}
+            </p>
+          )}
         </div>
       )}
     </section>

@@ -356,11 +356,13 @@ test('タイプ診断 v3：6軸レーダーチャート・ペア相性チェッ�
   await expect(page.locator('.type-radar')).toBeVisible()
   await expect(page.locator('.type-radar-area')).toHaveCount(1)
 
-  // ペア相性チェックでタイプを選ぶとコンビカードが出る
+  // ペア相性チェックでタイプを選ぶとコンビカードとペア相性カードPNG保存が出る
   const select = page.locator('.type-pair-select')
   await select.selectOption({ index: 1 })
   await expect(page.locator('.type-pair-card')).toBeVisible()
   await expect(page.locator('.type-pair-badge')).toBeVisible()
+  await page.locator('.type-pair-image-btn').click()
+  await expect(page.locator('.type-pair-card .support-msg')).toContainText(/書き出しました|共有しました/)
 
   // 結果カード画像保存ボタンが動く
   await expect(page.locator('.type-image-btn')).toBeVisible()
@@ -409,6 +411,15 @@ test('エコシステム連携 Wave 1〜2：ホーム診断バナー・クイズ
   await page.goto('./#/note')
   await page.getByRole('button', { name: '記録済みのサンプルで、分析の見え方を試す' }).click()
   await expect(page.locator('.an-next-tools .an-next-link')).toHaveCount(2)
+  await expectNoHorizontalScroll(page)
+
+  // 5. 顧問サポートにA4印刷・PDF保存ボタンがあり、印刷メディア時は操作欄が隠れて条件行が出る
+  await page.goto('./#/advisor')
+  await expect(page.locator('.adv-print-btn')).toBeVisible()
+  await page.emulateMedia({ media: 'print' })
+  await expect(page.locator('.adv-actions')).toBeHidden()
+  await expect(page.locator('.adv-print-meta')).toBeVisible()
+  await page.emulateMedia({ media: 'screen' })
   await expectNoHorizontalScroll(page)
 })
 

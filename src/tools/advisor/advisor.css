@@ -243,3 +243,74 @@
   border-radius: var(--r-md);
   padding: var(--s4);
 }
+
+.adv-print-meta {
+  display: none;
+}
+
+/* A4印刷・PDF保存用（職員室・体育館掲示向けに1枚へ最適化） */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  html,
+  body,
+  .advisor,
+  .advisor .screen-body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .advisor .appbar,
+  .advisor .tabbar,
+  .advisor-intro,
+  .advisor-controls,
+  .adv-tool-jump,
+  .adv-actions,
+  .privacy-notice {
+    display: none !important;
+  }
+  .adv-print-meta {
+    display: block !important;
+    font-size: 11px !important;
+    color: #334155 !important;
+    margin: 0 !important;
+  }
+  .adv-plan-card,
+  .adv-guide-card,
+  .adv-letter-box,
+  .adv-rotation,
+  .adv-watch {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    padding: 14px !important;
+  }
+  .adv-density {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+  .adv-plan-head h2,
+  .adv-step-body h3,
+  .adv-rotation b,
+  .adv-watch b {
+    color: #111111 !important;
+  }
+  .adv-step-body p,
+  .adv-rotation p,
+  .adv-watch p {
+    color: #334155 !important;
+  }
+  .adv-step-time {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+  .adv-step {
+    break-inside: avoid;
+  }
+}

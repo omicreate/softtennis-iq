@@ -6,6 +6,7 @@ import {
   Copy,
   FileText,
   MessageCircle,
+  Printer,
   ShieldAlert,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
@@ -188,6 +189,9 @@ function PlanBuilder() {
           <h2 id="plan-result-title">{plan.theme.label}（計{plan.minutes}分）</h2>
           <span className="adv-density num">1面あたり約{plan.playersPerCourt}人</span>
         </div>
+        <p className="adv-print-meta">
+          条件：コート{courts}面・参加{players}人・{minutes}分（ソフトテニスIQ 顧問・指導サポート）
+        </p>
 
         <div className="adv-rotation">
           <b>待機ゼロの回し方</b>
@@ -224,6 +228,14 @@ function PlanBuilder() {
           <button type="button" className="btn btn-ghost btn-block" onClick={shareLine}>
             <MessageCircle size={18} aria-hidden="true" />
             部長・副顧問にLINEで送る
+          </button>
+          <button
+            type="button"
+            className="btn btn-ghost btn-block adv-print-btn"
+            onClick={() => window.print()}
+          >
+            <Printer size={18} aria-hidden="true" />
+            A4で印刷・PDF保存
           </button>
           {msg && (
             <p className="support-msg" role="status">
