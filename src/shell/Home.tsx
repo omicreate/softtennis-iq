@@ -1,13 +1,15 @@
-import { ArrowUpRight, ChevronRight } from 'lucide-react'
+import { ArrowUpRight, ChevronRight, Sparkles } from 'lucide-react'
 import { DRILL_QUESTION_COUNT } from '../tools/drill/meta'
 import { loadProgress } from '../tools/drill/storage'
+import { TYPES } from '../tools/type/data'
+import { loadLast } from '../tools/type/storage'
 import { href } from './route'
 import { Support } from './Support'
 import { tools, type ToolId } from './tools'
 import './home.css'
 
 /** 各ツールのカードに載せる小さな図（その道具の「現物」を見せる） */
-function ToolVisual({ id }: { id: ToolId }) {
+function ToolVisual({ id, lastTypeKey }: { id: ToolId; lastTypeKey: string | null }) {
   if (id === 'drill') {
     const p = loadProgress()
     const rate = p.totalAnswered ? Math.round((p.totalCorrect / p.totalAnswered) * 100) : null
@@ -26,7 +28,7 @@ function ToolVisual({ id }: { id: ToolId }) {
     return (
       <div className="tv tv-type" aria-hidden="true">
         <b className="num">30</b>
-        <span>タイプ</span>
+        <span>{lastTypeKey ? '診断済' : 'タイプ'}</span>
       </div>
     )
   }
@@ -71,6 +73,9 @@ function ToolVisual({ id }: { id: ToolId }) {
 export const ASOBI_URL = 'https://omicreate.github.io/softtennis-asobi/?src=st_iq_cross'
 
 export function Home() {
+  const lastTypeKey = loadLast()
+  const lastType = lastTypeKey ? TYPES[lastTypeKey] : null
+
   return (
     <div className="screen home">
       <header className="appbar">
@@ -89,6 +94,27 @@ export function Home() {
           </h1>
         </section>
 
+        {lastTypeKey && lastType && (
+          <section className="my-type-banner" aria-label="あなたの診断タイプ">
+            <div className="my-type-head">
+              <span className="my-type-badge">
+                <Sparkles size={14} aria-hidden="true" />
+                あなたの診断タイプ
+              </span>
+              <strong>{lastType.name.replace('|', '')}</strong>
+              <p>{lastType.catch}</p>
+            </div>
+            <div className="my-type-actions">
+              <a className="btn btn-accent my-type-btn" href={href('type', 't', lastTypeKey)}>
+                結果・用具を見る
+              </a>
+              <a className="btn btn-ghost my-type-btn" href={href('jinkei')}>
+                陣形ラボで試す
+              </a>
+            </div>
+          </section>
+        )}
+
         <ul className="tool-list">
           {tools.map((tool) => {
             const legacy = tool.status === 'legacy'
@@ -99,7 +125,7 @@ export function Home() {
                   href={legacy ? tool.legacyUrl : href(tool.id)}
                   {...(legacy ? { target: '_blank', rel: 'noopener' } : {})}
                 >
-                  <ToolVisual id={tool.id} />
+                  <ToolVisual id={tool.id} lastTypeKey={lastTypeKey} />
                   <div className="tool-text">
                     <h2>{tool.name}</h2>
                     <p>{tool.lead}</p>

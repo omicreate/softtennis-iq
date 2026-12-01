@@ -3,7 +3,7 @@
 import { ChevronLeft, LayoutGrid, Link2, Minus, Plus, RotateCcw, Save, Share2, Square } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { href } from '../../shell/route'
-import CourtCanvas, { COURT_COLORS } from './CourtCanvas'
+import CourtCanvas from './CourtCanvas'
 import { RACKET_LENGTH, opponentDistances, reachThresholds, reachTier, weakestHole } from './geometry'
 import type { HoleSummary } from './geometry'
 import { buildShareUrl, parseLayoutSearch } from './layoutShare'
@@ -12,6 +12,7 @@ import type { Formation, Team, Tenkai } from './presets'
 import { loadLastLayout, saveLastLayout } from './lastLayout'
 import { loadJuniorPref, loadSlots, persistJuniorPref, persistSlots } from './slots'
 import type { Slot } from './slots'
+import { renderStrategyCardBlob } from './strategyCard'
 import type { Handedness, MatchMode, Orientation, Player, PlayerRole, Stroke } from './types'
 import './jinkei.css'
 
@@ -247,67 +248,14 @@ export function Jinkei({ section }: { section: JinkeiSection }) {
     }
   }
 
-  // 画面のコートを画像にする（下に前提メモとアプリ名の帯を付ける）
-  const rasterize = () =>
-    new Promise<Blob | null>((resolve) => {
-      const svg = svgRef.current
-      if (!svg) return resolve(null)
-      const rect = svg.getBoundingClientRect()
-      const clone = svg.cloneNode(true) as SVGSVGElement
-      clone.setAttribute('width', String(rect.width))
-      clone.setAttribute('height', String(rect.height))
-      const props = ['opacity', 'fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-dasharray', 'paint-order', 'font-size', 'font-weight', 'font-family']
-      const src = svg.querySelectorAll<SVGElement>('*')
-      const dst = clone.querySelectorAll<SVGElement>('*')
-      src.forEach((el, i) => {
-        const cs = getComputedStyle(el)
-        for (const p of props) {
-          const v = cs.getPropertyValue(p)
-          if (v) dst[i].style.setProperty(p, v)
-        }
-      })
-      const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml;charset=utf-8' }))
-      const image = new Image()
-      image.onload = () => {
-        const scale = 2
-        const band = 72
-        const canvas = document.createElement('canvas')
-        canvas.width = Math.round(rect.width * scale)
-        canvas.height = Math.round(rect.height * scale) + band
-        const ctx = canvas.getContext('2d')
-        if (!ctx) {
-          URL.revokeObjectURL(url)
-          return resolve(null)
-        }
-        ctx.fillStyle = COURT_COLORS.bg
-        ctx.fillRect(0, 0, canvas.width, canvas.height)
-        ctx.drawImage(image, 0, 0, rect.width * scale, rect.height * scale)
-        ctx.fillStyle = '#1b2f4b'
-        ctx.fillRect(0, canvas.height - band, canvas.width, band)
-        ctx.textBaseline = 'middle'
-        ctx.fillStyle = '#ffffff'
-        ctx.font = '700 24px "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif'
-        ctx.fillText(premise ? `前提：${premise}` : '陣形ラボ', 24, canvas.height - band / 2)
-        ctx.textAlign = 'right'
-        ctx.fillStyle = COURT_COLORS.ball
-        ctx.fillText('ソフトテニスIQ｜陣形ラボ', canvas.width - 24, canvas.height - band / 2)
-        URL.revokeObjectURL(url)
-        canvas.toBlob((b) => resolve(b), 'image/png')
-      }
-      image.onerror = () => {
-        URL.revokeObjectURL(url)
-        resolve(null)
-      }
-      image.src = url
-    })
-
+  // 1080×1350 の作戦カードPNGを生成（コート画面・保存タブのどちらからも1タップで保存・LINE共有できる）
   const saveImage = async () => {
-    const blob = await rasterize()
+    const blob = await renderStrategyCardBlob({ mode, players, activeIds, holes, premise, junior })
     if (!blob) return setToast('画像を作れませんでした')
-    const file = new File([blob], 'jinkei-lab.png', { type: 'image/png' })
+    const file = new File([blob], 'jinkei-strategy-card.png', { type: 'image/png' })
     try {
       if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: '陣形ラボ', text: premise ? `前提：${premise}` : 'ソフトテニスの配置', url: shareUrl })
+        await navigator.share({ files: [file], title: '陣形ラボ 作戦カード', text: premise ? `前提：${premise}` : 'ソフトテニスの陣形・守備の穴', url: shareUrl })
         return
       }
     } catch (error) {
@@ -315,9 +263,10 @@ export function Jinkei({ section }: { section: JinkeiSection }) {
     }
     const link = document.createElement('a')
     link.href = URL.createObjectURL(blob)
-    link.download = 'jinkei-lab.png'
+    link.download = 'jinkei-strategy-card.png'
     link.click()
     URL.revokeObjectURL(link.href)
+    setToast('作戦カード画像を保存しました')
   }
 
   const editRole: PlayerRole = editTarget?.role ?? (mode === 'singles' ? 'all' : 'back')
@@ -599,12 +548,16 @@ export function Jinkei({ section }: { section: JinkeiSection }) {
           </section>
           <section className="stack">
             <h2 className="section-title">共有</h2>
+            <button type="button" className="btn btn-accent btn-block" onClick={saveImage}>
+              <Share2 size={18} />
+              作戦カードを画像で保存・共有
+            </button>
             <button type="button" className="btn btn-ghost btn-block" onClick={copyLink}>
               <Link2 size={18} />
               配置のリンクをコピー
             </button>
             <p className="fine">
-              リンクには今の配置と前提メモだけが入ります。画像は、コート画面の右上にある共有ボタンから保存・共有できます。前提メモに個人名や学校名を書いたときは、共有先での見え方に気をつけてください。
+              作戦カード画像にはコート図・今の守備の穴・前提メモが入ります（LINEやSNS共有向き）。リンクには配置と前提メモが入ります。個人名や学校名を書いたときは共有先での見え方に気をつけてください。
             </p>
           </section>
         </main>

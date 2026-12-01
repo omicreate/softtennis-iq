@@ -1,14 +1,71 @@
 /* ホーム：3つの道具をそれぞれの「現物」の図で並べる */
 
+@keyframes stiq-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .home-hero {
   padding-top: var(--s4);
   display: grid;
   gap: var(--s2);
+  animation: stiq-rise 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .home-hero h1 {
   font-size: var(--fs-2xl);
   font-weight: 900;
   letter-spacing: -0.01em;
+}
+
+/* パーソナル診断ハブ（診断済みユーザー向けエコシステム導線） */
+.my-type-banner {
+  display: grid;
+  gap: var(--s3);
+  padding: var(--s4);
+  border-radius: var(--r-lg);
+  background: linear-gradient(135deg, rgba(216, 240, 74, 0.13), rgba(42, 118, 86, 0.18));
+  border: 1px solid rgba(216, 240, 74, 0.3);
+  animation: stiq-rise 0.3s cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+}
+.my-type-head {
+  display: grid;
+  gap: 4px;
+}
+.my-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--ball);
+  letter-spacing: 0.04em;
+}
+.my-type-head strong {
+  font-size: var(--fs-xl);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.my-type-head p {
+  font-size: var(--fs-sm);
+  color: var(--mute);
+  line-height: 1.5;
+}
+.my-type-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s2);
+}
+.my-type-btn {
+  min-height: 40px;
+  font-size: var(--fs-xs);
+  padding: 0 var(--s3);
 }
 
 .tool-list {
@@ -18,23 +75,56 @@
   display: grid;
   gap: var(--s3);
 }
+.tool-list > li {
+  animation: stiq-rise 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.tool-list > li:nth-child(1) { animation-delay: 40ms; }
+.tool-list > li:nth-child(2) { animation-delay: 80ms; }
+.tool-list > li:nth-child(3) { animation-delay: 120ms; }
+.tool-list > li:nth-child(4) { animation-delay: 160ms; }
+.tool-list > li:nth-child(5) { animation-delay: 200ms; }
+
 .tool-card {
   display: grid;
   grid-template-columns: 120px minmax(0, 1fr) auto;
   gap: var(--s4);
   align-items: center;
   background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.04);
   border-radius: var(--r-lg);
   padding: var(--s4);
   color: var(--ink);
   text-decoration: none;
-  transition: background-color 0.15s;
+  transition: background-color 0.16s, border-color 0.16s, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .tool-card:hover {
   background: var(--surface-2);
+  border-color: rgba(216, 240, 74, 0.28);
+  transform: translateY(-1px);
+}
+.tool-card:active {
+  transform: scale(0.985);
 }
 .tool-card > svg:last-child {
   color: var(--faint);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s;
+}
+.tool-card:hover > svg:last-child {
+  color: var(--ball);
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero,
+  .my-type-banner,
+  .tool-list > li {
+    animation: none;
+  }
+  .tool-card,
+  .tool-card > svg:last-child {
+    transition: none;
+    transform: none;
+  }
 }
 .tool-text {
   display: grid;
