@@ -292,3 +292,55 @@ test('タイプ診断：「はじめた」は、やり直しも含めて毎回�
   expect(sent.filter((u) => u.includes('ev=open'))).toHaveLength(1)
   for (const u of starts) expect([...new URL(u).searchParams.keys()].sort()).toEqual(['app', 'ev', 'v'])
 })
+
+test('タイプ診断：用具適合セクションが表示され、ポジション切替とショップ相談メモコピーが動く', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto('./#/type/t/yomi-mae')
+  const gear = page.locator('#gear-recommendation-section')
+  await expect(gear).toBeVisible()
+  await expect(gear).toContainText('攻撃ポーチ型')
+  await expect(gear.locator('.gear-pr-badge')).toHaveCount(0)
+
+  await gear.getByRole('button', { name: '後衛' }).click()
+  await expect(gear).toContainText('カウンター配球型')
+
+  await gear.getByRole('button', { name: '未定・入門' }).click()
+  await expect(gear).toContainText('基本習得・前後衛兼用型')
+
+  await gear.getByRole('button', { name: 'ショップ相談メモをコピー' }).click()
+  const copied = await page.evaluate(() => navigator.clipboard.readText())
+  expect(copied).toContain('【ソフトテニスIQ タイプ診断・用具メモ】')
+  await expectNoHorizontalScroll(page)
+})
+
+test('顧問・指導サポート：ホームから開け、練習メニュー作成・基本ガイド・保護者案内が動く', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto('./')
+  await page.locator('.stakeholder-card[href="#/advisor"]').click()
+  await expect(page).toHaveURL(/#\/advisor$/)
+  await expect(page.getByRole('heading', { name: /球出しができなくても回る/ })).toBeVisible()
+
+  await page.getByRole('button', { name: '1面' }).click()
+  await page.getByRole('button', { name: '17〜24人' }).click()
+  await expect(page.locator('.adv-rotation')).toContainText('3班')
+  await expectNoHorizontalScroll(page)
+
+  await page.getByRole('link', { name: '基本と安全' }).click()
+  await expect(page).toHaveURL(/#\/advisor\/guide$/)
+  await expect(page.getByRole('heading', { name: /未経験でも迷わない/ })).toBeVisible()
+  await expectNoHorizontalScroll(page)
+
+  await page.getByRole('link', { name: '保護者案内' }).click()
+  await expect(page).toHaveURL(/#\/advisor\/letter$/)
+  await page.getByRole('button', { name: '案内文をコピーする' }).click()
+  const letter = await page.evaluate(() => navigator.clipboard.readText())
+  expect(letter).toContain('オールラウンド')
+  await expectNoHorizontalScroll(page)
+})
+

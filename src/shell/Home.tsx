@@ -1,5 +1,5 @@
 import { ArrowUpRight, ChevronRight } from 'lucide-react'
-import { questions } from '../tools/drill/questions'
+import { DRILL_QUESTION_COUNT } from '../tools/drill/meta'
 import { loadProgress } from '../tools/drill/storage'
 import { href } from './route'
 import { Support } from './Support'
@@ -18,7 +18,7 @@ function ToolVisual({ id }: { id: ToolId }) {
             <i key={i} className={i < 6 ? 'ok' : i === 6 ? 'ng' : ''} />
           ))}
         </div>
-        <span className="num">{rate === null ? `${questions.length}問` : `正答率 ${rate}%`}</span>
+        <span className="num">{rate === null ? `${DRILL_QUESTION_COUNT}問` : `正答率 ${rate}%`}</span>
       </div>
     )
   }
@@ -111,6 +111,25 @@ export function Home() {
             )
           })}
         </ul>
+
+        <section className="stakeholders" aria-labelledby="stakeholders-title">
+          <h2 id="stakeholders-title" className="eyebrow">
+            顧問の先生・部長の方へ
+          </h2>
+          <div className="stakeholder-list">
+            <a className="tool-card stakeholder-card" href={href('advisor')}>
+              <div className="tv tv-advisor num" aria-hidden="true">
+                <b>90</b>
+                <span>分メニュー</span>
+              </div>
+              <div className="tool-text">
+                <h3>顧問・指導サポート</h3>
+                <p>球出し不要で待機列を作らない練習メニュー作成、安全基準、新入生への用具案内文。</p>
+              </div>
+              <ChevronRight size={22} aria-hidden="true" />
+            </a>
+          </div>
+        </section>
 
         <section className="sister" aria-labelledby="sister-title">
           <h2 id="sister-title" className="eyebrow">

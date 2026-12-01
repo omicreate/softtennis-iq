@@ -1,26 +1,14 @@
 // ドリルの出題・採点ロジック（画面から切り離した純粋関数。旧 app.js の挙動を引き継ぐ）
 import { categories, questions } from './questions'
+import { defaultProgress } from './storage'
 import type { Progress, Question } from './types'
 
+export { defaultProgress }
 export const DRILL_SET_SIZE = 10
 
 export const reviewed = (): Question[] => questions.filter((q) => q.reviewStatus === 'reviewed')
 const byId = new Map(questions.map((q) => [q.id, q]))
 export const findQuestion = (id: string) => byId.get(id)
-
-export function defaultProgress(): Progress {
-  return {
-    answers: {},
-    streak: 0,
-    bestStreak: 0,
-    totalAnswered: 0,
-    totalCorrect: 0,
-    lastStudyAt: '',
-    reviewQueue: [],
-    drillSeenIds: [],
-    drillSeenKeys: [],
-  }
-}
 
 export function shuffle<T>(items: readonly T[], random = Math.random): T[] {
   const cloned = [...items]

@@ -1,12 +1,13 @@
 // ビルド後に dist/sw.js の事前キャッシュ一覧とバージョンを埋め込む
-import { readFileSync, writeFileSync } from "node:fs";
+// ルート別コード分割（React.lazy）後もオフラインで全ツールが動くよう、assets/*.{js,css} をすべて事前キャッシュに含める
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 
 const dist = new URL("../dist/", import.meta.url);
-const html = readFileSync(new URL("index.html", dist), "utf8");
-
-// Vite が出力したハッシュ付きアセット（/softtennis-iq/assets/xxx.js など）を拾う
-const assets = [...html.matchAll(/(?:src|href)="\/softtennis-iq\/(assets\/[^"]+)"/g)].map((m) => `./${m[1]}`);
+const assetFiles = readdirSync(new URL("assets/", dist))
+  .filter((name) => /\.(js|css)$/.test(name))
+  .sort()
+  .map((name) => `./assets/${name}`);
 
 const shell = [
   "./",
@@ -20,7 +21,7 @@ const shell = [
   "./apple-touch-icon.png",
   "./hawk-sensei.png",
   "./hawk-mark.png",
-  ...assets,
+  ...assetFiles,
 ];
 
 const version = createHash("sha256").update(shell.join("\n")).digest("hex").slice(0, 10);

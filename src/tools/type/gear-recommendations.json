@@ -1,0 +1,855 @@
+{
+  "schema_version": "1.1.0",
+  "updated_at": "2026-11-25",
+  "source_db": {
+    "file": "24_23_用具DB.csv",
+    "total_records": 58,
+    "breakdown": {
+      "string": 51,
+      "racket": 3,
+      "manufacturer_snapshot": 2,
+      "ball": 1,
+      "racket_grip_size_system": 1
+    },
+    "excluded_records": [
+      {
+        "gear_id": "GEAR-0026",
+        "reason": "sport_scope=unknown / scope_conflict（MIZUNO P-120 は公式タグ一覧でテニス表示のため保留）"
+      }
+    ],
+    "db_coverage_note": "24_23_用具DB.csv の現行ラケット登録は3機種（GEAR-0054 GEOBREAK 80G, GEAR-0055 GEOBREAK 80V, GEAR-0057 VOLTRAGE 7V）のみ。中級〜入門向け90inch²後衛/オールラウンド機はメーカー横断のスペック条件を定義し、DB追加登録待ちスロットとして明記している。"
+  },
+  "config": {
+    "affiliate_enabled": false,
+    "disclosure_label_when_enabled": "PR（アフィリエイト広告を含みます）",
+    "cta_label_pre_monetization": "メーカー公式ページを見る",
+    "cta_label_monetization": "ショップで価格・在庫を見る",
+    "kpi_target": {
+      "combined_ctr_min": 0.15,
+      "description": "タイプ診断完了者に対する『用具紹介閲覧＋親/ペアLINEシェア』合算CTR 15%以上"
+    }
+  },
+  "maker_size_systems": [
+    {
+      "maker_key": "YONEX",
+      "maker_label": "YONEX（ヨネックス）",
+      "order_rule": "【重さ】＋【グリップ太さ】の順（例：UL1、UL0、UXL0）",
+      "weights": [
+        {
+          "code": "XFL",
+          "grams": "約201〜215g",
+          "note": "超軽量・体格が小柄な入門向け"
+        },
+        {
+          "code": "UXL",
+          "grams": "約216〜230g",
+          "note": "軽量・操作性重視（一部シリーズは213〜227g）"
+        },
+        {
+          "code": "UL",
+          "grams": "約231〜245g",
+          "note": "標準重量・最も一般的（一部シリーズは228〜242g）"
+        },
+        {
+          "code": "SL",
+          "grams": "約246〜260g",
+          "note": "重め・パワー重視（一部シリーズは243〜257g）"
+        }
+      ],
+      "grips": [
+        {
+          "code": "00",
+          "detail": "周長 約104mm（極細・手が小さい選手向け）"
+        },
+        {
+          "code": "0",
+          "detail": "周長 約106mm（細め・中学生や操作性重視に人気）"
+        },
+        {
+          "code": "1",
+          "detail": "周長 約110mm（ヨネックスの標準太さ）"
+        },
+        {
+          "code": "2",
+          "detail": "周長 約114mm（太め・手が大きい選手向け）"
+        }
+      ],
+      "shop_tip": "中高生の基準は「UL1」（細めが握りやすければ「UL0」、軽さ優先の入門期は「UXL0」）。"
+    },
+    {
+      "maker_key": "MIZUNO",
+      "maker_label": "MIZUNO（ミズノ）",
+      "order_rule": "【グリップ太さ】＋【重さ】の順（※ヨネックスと逆順！ 例：0U、00U、00X）",
+      "weights": [
+        {
+          "code": "Z",
+          "grams": "約208g前後",
+          "note": "超軽量"
+        },
+        {
+          "code": "X",
+          "grams": "約223g前後",
+          "note": "軽量・振り抜き重視"
+        },
+        {
+          "code": "U",
+          "grams": "約238g前後",
+          "note": "ミズノの標準重量"
+        },
+        {
+          "code": "S",
+          "grams": "約253g前後",
+          "note": "重め・打ち負けにくさ重視"
+        }
+      ],
+      "grips": [
+        {
+          "code": "00",
+          "detail": "細め（手首を使いやすい・手が小さめ向け）"
+        },
+        {
+          "code": "0",
+          "detail": "ミズノの標準太さ（※定番の中心サイズ）"
+        },
+        {
+          "code": "1",
+          "detail": "やや太め（ネット前で面を安定させたい選手向け）"
+        }
+      ],
+      "shop_tip": "ミズノの標準スペックは「0U」です（ヨネックスのUL1感覚で選ぶ場合もまず0Uと握り比べるのが基準）。軽量×細めは「00X」、標準重量×細めは「00U」。"
+    }
+  ],
+  "grip_size_reference": {
+    "gear_id": "GEAR-0058",
+    "maker": "YONEX",
+    "title": "参考：ヨネックスのグリップ周長測定値（グリップエンドから25mm位置）",
+    "official_url": "https://www.yonex.co.jp/support/faq/soft_tennis/",
+    "sizes": [
+      {
+        "code": "00",
+        "circumference_mm": 104,
+        "junior_guidance": "手が小さめの中学生・女子の目安"
+      },
+      {
+        "code": "0",
+        "circumference_mm": 106,
+        "junior_guidance": "細め（中学生・操作性重視）"
+      },
+      {
+        "code": "1",
+        "circumference_mm": 110,
+        "junior_guidance": "ヨネックスの標準太さ"
+      },
+      {
+        "code": "34",
+        "circumference_mm": 113,
+        "junior_guidance": "カスタムフィット等の中間サイズ"
+      },
+      {
+        "code": "2",
+        "circumference_mm": 114,
+        "junior_guidance": "手の大きい高校生・しっかり握りたい選手"
+      },
+      {
+        "code": "36",
+        "circumference_mm": 117,
+        "junior_guidance": "特大サイズ（一般的には00〜2を優先）"
+      }
+    ],
+    "note": "上記mm数値はYONEX固有の測定基準であり、ミズノ（00/0/1）とは規格・並び順が異なります。細めのグリップはオーバーグリップテープで太く調整できますが、太いグリップを細くすることはできないため、迷ったときは細めを含めて店頭で握り比べるのが安全です。"
+  },
+  "playstyles": [
+    {
+      "style_id": "front_attack_poach",
+      "position": "前衛",
+      "style_name": "攻撃ポーチ型",
+      "tagline": "ネット前でのスピード決着・弾きボレー＆スマッシュ重視",
+      "tactical_reason": "0.5秒の判断から一気にコースへ飛び出すため、振り抜きが速く面が返りやすい90inch²・ショートシャフト・先軽バランスのラケットと、弾きの良いストリングが相性抜群。",
+      "recommended_racket_features": {
+        "head_size": "90 inch² 前後",
+        "shaft_length": "5mm SHORT（685mm）前後",
+        "balance": "先軽（平均270mm前後）",
+        "grip_guidance": "操作性〜標準（YONEX: UL1 / MIZUNO: 0U〜1U）"
+      },
+      "representative_rackets": [
+        {
+          "gear_id": "GEAR-0057",
+          "maker": "YONEX",
+          "model_name": "VOLTRAGE 7V",
+          "model_code": "02VR7V",
+          "maker_category": "VOLLEY／前衛向け",
+          "size_lineup": "UL1・UL2・SL2（YONEX規格）",
+          "spec_summary": "90inch²、全長685mm（5mm SHORT）、サイズ展開 UL1/UL2/SL2、平均バランス UL270mm（SL265mm）、推奨張力 25〜35lbs",
+          "caution_note": "中上級・部活経験者向け。中学1年入門期や軽いラケットを探す場合はUXL/00X展開のある軽量モデルも店頭で比較してください。",
+          "db_verified": true,
+          "official_url": "https://www.yonex.co.jp/soft_tennis/voltrage/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        }
+      ],
+      "recommended_strings": [
+        {
+          "gear_id": "GEAR-0021",
+          "maker": "MIZUNO",
+          "model_name": "MONOFIBER SPEED",
+          "model_code": "63JGN807",
+          "maker_category": "弾き系／ナイロンモノ",
+          "gauge": "1.25mm",
+          "structure": "高弾性ソフトナイロンモノフィラメント＋特殊コーティング",
+          "fit_note": "シャープな弾きと適度な球持ちを両立し、中学生から高校生まで扱いやすい王道ナイロンモノ",
+          "official_url": "https://jpn.mizuno.com/softtennis/kachibari",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-0016",
+          "maker": "YONEX",
+          "model_name": "V-スパーク",
+          "model_code": "SGVS",
+          "maker_category": "VOLLEY／ポリエステル複合",
+          "gauge": "1.25mm",
+          "structure": "モノフィラメント（芯糸：ハイポリマーポリエステル＋側糸：ナイロン・アルミナ複合コーティング）",
+          "fit_note": "強打してもコートに収まりやすいパワーボレー向け",
+          "caution_note": "芯糸にポリエステルを使用しているため打球感が硬めです。スイングが速い中上級・高校生向け（中学入門期はナイロン系推奨）。",
+          "official_url": "https://www.yonex.co.jp/soft_tennis/products/?category_m=STRINGS",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-0046",
+          "maker": "GOSEN",
+          "model_name": "SONICBLOW",
+          "model_code": "SSSB11",
+          "maker_category": "Expert's Selection／ポリエステル",
+          "gauge": "1.25mm",
+          "structure": "HB-Uポリエステルにシリコンオイルを被覆（メーカー適正25〜35lbs）",
+          "fit_note": "鋭い弾きと初速を求める強打前衛向け",
+          "caution_note": "ポリエステル素材のためスイングが速い高校生・上級者向け（中学生・入門期はナイロン系優先）。",
+          "official_url": "https://www.gosen.jp/racketsports/softtennis/products/SSSB11/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        }
+      ],
+      "recommended_tension_lbs": {
+        "junior_beginner_or_female": "23〜25 lbs（ナイロン系推奨）",
+        "junior_standard": "25〜27 lbs",
+        "high_school_power": "27〜30 lbs",
+        "maker_range_note": "メーカー推奨張力（多くは25〜35 lbs）を基準に、冬場の気温低下時は -1〜2 lbs 下げるのが目安"
+      }
+    },
+    {
+      "style_id": "front_solid_block",
+      "position": "前衛",
+      "style_name": "堅実ネット封鎖型",
+      "tagline": "ローボレー・ブロック・ストップの面安定と球持ち重視",
+      "tactical_reason": "相手の強打を正面で止め、足元へ落とす・角度をつけるプレーが多いため、10mm SHORT の取り回しやすさと球持ち（ホールド感）のあるストリングでミスを減らす。",
+      "recommended_racket_features": {
+        "head_size": "90 inch²",
+        "shaft_length": "10mm SHORT（680mm）クラス",
+        "balance": "先軽（平均265mm前後・面ブレしにくい設計）",
+        "grip_guidance": "面安定〜標準（YONEX: UL1〜UL2 / MIZUNO: 0U〜1U）"
+      },
+      "representative_rackets": [
+        {
+          "gear_id": "GEAR-0055",
+          "maker": "YONEX",
+          "model_name": "GEOBREAK 80V",
+          "model_code": "02GB80V",
+          "maker_category": "ボレー重視／前衛向け",
+          "size_lineup": "UL1・UL2・SL2（YONEX規格）",
+          "spec_summary": "90inch²、全長680mm（10mm SHORT）、サイズ展開 UL1/UL2/SL2、平均バランス UL265mm（SL260mm）、推奨張力 25〜35lbs",
+          "caution_note": "80シリーズはしなりと回転重視の上級〜中上級モデル。力がまだ少ない中学生は90inch²の軽量前衛・オールラウンド機（UXL / 00X帯）も選択肢に入れてください。",
+          "db_verified": true,
+          "official_url": "https://www.yonex.co.jp/soft_tennis/geobreak/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        }
+      ],
+      "recommended_strings": [
+        {
+          "gear_id": "GEAR-0017",
+          "maker": "YONEX",
+          "model_name": "V-アクセル",
+          "model_code": "SGVA",
+          "maker_category": "VOLLEY／ナイロンモノ",
+          "gauge": "1.25mm",
+          "structure": "ナイロンモノフィラメント（中空5穴アクセルチューブ構造）",
+          "fit_note": "ボレーのコントロールと軽快な弾きのバランスが良い前衛定番",
+          "official_url": "https://www.yonex.co.jp/soft_tennis/products/?category_m=STRINGS",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-0042",
+          "maker": "GOSEN",
+          "model_name": "SDコントロール124",
+          "model_code": "SS721",
+          "maker_category": "UMISHIMA／ナイロンモノ（前衛向き分類）",
+          "gauge": "1.24mm",
+          "structure": "海島型の複合糸と耐摩耗仕様の複合糸、ポリウレタン被覆（適正25〜35lbs）",
+          "fit_note": "細ゲージで食いつきが良く、ローボレーの感覚を掴みやすい",
+          "official_url": "https://www.gosen.jp/racketsports/softtennis/products/SS721/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-0028",
+          "maker": "MIZUNO",
+          "model_name": "MULTIFIBER CONTROL",
+          "model_code": "63JGN902",
+          "maker_category": "コントロール／ナイロンマルチ",
+          "gauge": "1.28mm",
+          "structure": "高弾性ナイロンマルチフィラメント＋低硬度ウレタンコーティング",
+          "fit_note": "柔らかい打感でブロック時の衝撃を抑え、コースを丁寧に狙いたい選手向け",
+          "official_url": "https://jpn.mizuno.com/softtennis/kachibari",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        }
+      ],
+      "recommended_tension_lbs": {
+        "junior_beginner_or_female": "22〜25 lbs",
+        "junior_standard": "24〜26 lbs",
+        "high_school_power": "26〜28 lbs",
+        "maker_range_note": "球持ちとブロックの柔らかさを優先し、攻撃特化型より1〜2 lbs低めから調整するのが目安"
+      }
+    },
+    {
+      "style_id": "front_allround",
+      "position": "前衛",
+      "style_name": "オールラウンド型",
+      "tagline": "ネットプレー＋ミドルからのつなぎ・ダブルフォワード対応",
+      "tactical_reason": "ポーチだけでなく、レシーブ・中ロブ・並行陣でのストロークも求められるため、前衛特化でもストロークとボレー両方にクセのないオールラウンド系セッティングが最適。",
+      "recommended_racket_features": {
+        "head_size": "90 inch²",
+        "shaft_length": "スタンダード（690mm）〜5mm SHORT（685mm）",
+        "balance": "イーブン〜やや先軽",
+        "grip_guidance": "標準〜細め（YONEX: UL0〜UL1 / MIZUNO: 00U〜0U）"
+      },
+      "representative_rackets": [
+        {
+          "gear_id": "GEAR-0057",
+          "maker": "YONEX",
+          "model_name": "VOLTRAGE 7V",
+          "model_code": "02VR7V",
+          "maker_category": "VOLLEY／前衛向け",
+          "size_lineup": "UL1・UL2・SL2（YONEX規格）",
+          "spec_summary": "90inch²、全長685mm（5mm SHORT）、サイズ展開 UL1/UL2/SL2、平均バランス UL270mm ※5mm SHORT基準モデルとして参照",
+          "caution_note": "ストローク比率がさらに高い場合は、店頭で全長690mm（スタンダード長）・90inch²のオールラウンドモデルとも振り比べてください。",
+          "db_verified": true,
+          "official_url": "https://www.yonex.co.jp/soft_tennis/voltrage/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        }
+      ],
+      "pending_racket_db_note": "各社の全長690mm・90inch²オールラウンド機種（YONEX UXL/UL、MIZUNO 00X/0U）も相性が良く、順次紹介枠へ追加予定です。",
+      "recommended_strings": [
+        {
+          "gear_id": "GEAR-0018",
+          "maker": "YONEX",
+          "model_name": "V-ファイア",
+          "model_code": "SGVF",
+          "maker_category": "VOLLEY／マルチフィラメント",
+          "gauge": "1.20mm",
+          "structure": "マルチフィラメント（ハイスリングファイバー＋ポリウレタン）",
+          "fit_note": "極細1.20mmながら柔らかい打感で、ボレーもストロークも掴んで弾きやすい",
+          "official_url": "https://www.yonex.co.jp/soft_tennis/products/?category_m=STRINGS",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-0036",
+          "maker": "GOSEN",
+          "model_name": "GUMZONE（ガムゾーン）",
+          "model_code": "SSGZ11",
+          "maker_category": "G.U.M.COATING／ナイロンモノ",
+          "gauge": "1.27mm",
+          "structure": "高分子ブレンド、G.U.M.コーティング",
+          "fit_note": "食いつきと弾きの両立。前後衛兼用・レシーブ強化向け",
+          "official_url": "https://www.gosen.jp/racketsports/softtennis/products/SSGZ11/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-0022",
+          "maker": "MIZUNO",
+          "model_name": "CROSSFIBER DASH",
+          "model_code": "63JGN151",
+          "maker_category": "攻撃型・前後衛／ナイロンハイブリッド",
+          "gauge": "1.25mm",
+          "structure": "ナイロンハイブリッド（縦：モノフィラメント／横：マルチフィラメント）",
+          "fit_note": "ダブルフォワードや攻めるオールラウンダー向けのナイロン系ハイブリッド",
+          "official_url": "https://jpn.mizuno.com/softtennis/kachibari",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        }
+      ],
+      "recommended_tension_lbs": {
+        "junior_beginner_or_female": "23〜25 lbs",
+        "junior_standard": "25〜27 lbs",
+        "high_school_power": "26〜29 lbs",
+        "maker_range_note": "標準テンションから始め、アウトが多いなら +1〜2 lbs、浅いなら -1〜2 lbs 調整"
+      }
+    },
+    {
+      "style_id": "back_power_drive",
+      "position": "後衛",
+      "style_name": "強打ドライブ型",
+      "tagline": "深いトップスピン・シュートボールで相手を押し切る",
+      "tactical_reason": "打点の高さを活かしたフルスイングで回転と球威を乗せるため、ロングシャフト（5mm LONG）のしなりと、強打でもコートに収まるドライブ系ストリングが合う。",
+      "recommended_racket_features": {
+        "head_size": "85 inch²（上級）〜 90 inch²（中学生・中級標準）",
+        "shaft_length": "5mm LONG（695mm）クラス",
+        "balance": "トップヘビー〜イーブン（平均285〜290mm前後）",
+        "grip_guidance": "標準〜細め（YONEX: UL0〜UL1 / MIZUNO: 00U〜0U）"
+      },
+      "representative_rackets": [
+        {
+          "gear_id": "GEAR-0054",
+          "maker": "YONEX",
+          "model_name": "GEOBREAK 80G",
+          "model_code": "02GB80G",
+          "maker_category": "ストローク専用／後衛専用",
+          "size_lineup": "UL0・UL1・SL1（YONEX規格）",
+          "spec_summary": "85inch²、全長695mm（5mm LONG）、サイズ展開 UL0/UL1/SL1、平均バランス290mm、推奨張力 25〜35lbs",
+          "caution_note": "フェイス85inch²は芯で捉える技術が求められる中上級・高校生以上向けです。中学生や芯を外しやすい時期は90inch²の後衛モデルが安全です。",
+          "db_verified": true,
+          "official_url": "https://www.yonex.co.jp/soft_tennis/geobreak/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        }
+      ],
+      "pending_racket_db_note": "中学生・中級者が85inch²で芯を外しやすい場合は、各社の90inch²後衛モデル（YONEX UXL/UL、MIZUNO 00X/00U/0U）を選ぶと安定します。",
+      "recommended_strings": [
+        {
+          "gear_id": "GEAR-0023",
+          "maker": "MIZUNO",
+          "model_name": "MULTIFIBER DRIVE",
+          "model_code": "63JGN808",
+          "maker_category": "ホールド＆ドライブ／ナイロンマルチ",
+          "gauge": "1.25mm",
+          "structure": "高弾性ナイロンマルチフィラメント＋八角形低硬度ウレタンコーティング",
+          "fit_note": "中学生やポリエステルが硬く感じる選手でも、肘に優しくしっかりドライブ回転を掛けやすい",
+          "official_url": "https://jpn.mizuno.com/softtennis/kachibari",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-0004",
+          "maker": "YONEX",
+          "model_name": "ポリアクション インヴォーク",
+          "model_code": "SGPI",
+          "maker_category": "STROKE／ポリエステル",
+          "gauge": "1.25mm",
+          "structure": "ハイポリマーポリエステルモノフィラメント（クリスプレブコーティング）",
+          "fit_note": "強いフルスイングでもドライブ回転でコート内に収めやすい",
+          "caution_note": "ポリエステル素材のためスイングスピードが速い中上級・高校生向け（入門〜中学生前半はナイロン系推奨）。",
+          "official_url": "https://www.yonex.co.jp/soft_tennis/products/?category_m=STRINGS",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-0033",
+          "maker": "GOSEN",
+          "model_name": "RISINGSTORM（ライジングストーム）",
+          "model_code": "SSRS11",
+          "maker_category": "Expert's Selection／ポリエステル",
+          "gauge": "1.25mm",
+          "structure": "HPP-Fポリエステル、シリコンオイルコーティング",
+          "fit_note": "ハードヒッターの回転・伸びを重視する高校生・上級者向け",
+          "caution_note": "ポリエステル素材のため、通常より1〜2 lbs低めに張って手首・肘の負担を抑えるのが目安です。",
+          "official_url": "https://www.gosen.jp/racketsports/softtennis/products/SSRS11/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        }
+      ],
+      "recommended_tension_lbs": {
+        "junior_beginner_or_female": "24〜26 lbs（ポリ系は避けマルチ/ナイロン推奨）",
+        "junior_standard": "25〜28 lbs",
+        "high_school_power": "28〜31 lbs",
+        "maker_range_note": "ポリエステル系を使う場合はナイロン系より -1〜2 lbs 下げて肘への負担を軽減"
+      }
+    },
+    {
+      "style_id": "back_tenacious_lob",
+      "position": "後衛",
+      "style_name": "粘りロブ展開型",
+      "tagline": "ミスを減らし中ロブ・深いロブで前衛に取らせず展開する",
+      "tactical_reason": "相手の強打を吸収し、安定した高さと深さのロブで時間を稼ぐスタイルには、スイートスポットの広い90inch²クラスと、球持ちの良いマルチフィラメント系ガット＋やや低めテンションが効果的。",
+      "recommended_racket_features": {
+        "head_size": "90 inch²（広いスイートスポットでミスを抑制）",
+        "shaft_length": "スタンダード（690mm）〜5mm LONG（695mm）",
+        "balance": "イーブン〜やや先重（持ち上げやすさと操作性の両立）",
+        "grip_guidance": "細め〜標準（YONEX: UXL0〜UL1 / MIZUNO: 00X〜0U）"
+      },
+      "representative_rackets": [],
+      "pending_racket_db_note": "店頭では『90inch²の後衛またはオールラウンドモデル（ヨネックスならUXL0/UL0/UL1、ミズノなら00X/00U/0U）』と伝えると、深いロブが楽に上がる1本を選べます。",
+      "recommended_strings": [
+        {
+          "gear_id": "GEAR-0050",
+          "maker": "GOSEN",
+          "model_name": "テックフィール",
+          "model_code": "SS609",
+          "maker_category": "TECGUT／ナイロンマルチ",
+          "gauge": "1.25mm",
+          "structure": "高分子ブレンド、高弾性特殊ナイロンマルチフィラメント、低摩擦シリコン樹脂（適正20〜30lbs）",
+          "fit_note": "少ない力でもボールを深く持ち上げやすく、20〜25lbsの低めテンションにも正式対応",
+          "official_url": "https://www.gosen.jp/racketsports/softtennis/products/SS609/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-0053",
+          "maker": "GOSEN",
+          "model_name": "テックガット5300",
+          "model_code": "SS603",
+          "maker_category": "TECGUT／ナイロンマルチ",
+          "gauge": "1.32mm",
+          "structure": "高弾性特殊ナイロンマルチフィラメント、ハイブリッド高性能樹脂（適正25〜35lbs）",
+          "fit_note": "太め1.32mmゲージの安定感と柔らかい打感で粘り強いラリー向け",
+          "official_url": "https://www.gosen.jp/racketsports/softtennis/products/SS603/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-0029",
+          "maker": "MIZUNO",
+          "model_name": "MULTIFIBER HOLD",
+          "model_code": "63JGN041",
+          "maker_category": "コントロール／ナイロンマルチ",
+          "gauge": "1.32mm",
+          "structure": "高弾性ナイロンマルチフィラメント＋ソフトフィールコーティング",
+          "fit_note": "球持ち重視でロブの長短を丁寧にコントロールしたい選手向け",
+          "official_url": "https://jpn.mizuno.com/softtennis/kachibari",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        }
+      ],
+      "recommended_tension_lbs": {
+        "junior_beginner_or_female": "22〜25 lbs",
+        "junior_standard": "24〜26 lbs",
+        "high_school_power": "25〜27 lbs",
+        "maker_range_note": "飛びとロブの滞空時間を確保するため、強打型より2〜3 lbs緩めの張りが目安（テックフィールは20〜30 lbs対応）"
+      }
+    },
+    {
+      "style_id": "back_counter_control",
+      "position": "後衛",
+      "style_name": "カウンター配球型",
+      "tagline": "相手のコースや球威を逆手に取り、ショートクロス・ストレートで崩す",
+      "tactical_reason": "打点遅れを防ぎながらコースを正確に打ち分ける必要があるため、振り抜きやすいバランス設計と、コントロール系ナイロンモノまたはハイブリッド系ストリングが最適。",
+      "recommended_racket_features": {
+        "head_size": "85〜90 inch²（中学生・安定重視は90 inch²）",
+        "shaft_length": "スタンダード（690mm）〜5mm LONG（695mm）",
+        "balance": "イーブン〜やや先重（切り返しの速さと配球精度重視）",
+        "grip_guidance": "細め〜標準（YONEX: UL0〜UL1 / MIZUNO: 00U〜0U）"
+      },
+      "representative_rackets": [
+        {
+          "gear_id": "GEAR-0054",
+          "maker": "YONEX",
+          "model_name": "GEOBREAK 80G",
+          "model_code": "02GB80G",
+          "maker_category": "ストローク専用／後衛専用",
+          "size_lineup": "UL0・UL1・SL1（YONEX規格）",
+          "spec_summary": "85inch²、全長695mm（5mm LONG）、サイズ展開 UL0/UL1/SL1、平均バランス290mm、推奨張力 25〜35lbs",
+          "caution_note": "85inch²は上級カウンター・ストローク向け基準モデルです。中学生や守備範囲を広げたい場合は90inch²後衛モデルも比較してください。",
+          "db_verified": true,
+          "official_url": "https://www.yonex.co.jp/soft_tennis/geobreak/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        }
+      ],
+      "recommended_strings": [
+        {
+          "gear_id": "GEAR-0043",
+          "maker": "GOSEN",
+          "model_name": "SDコントロール130",
+          "model_code": "SS720",
+          "maker_category": "UMISHIMA／ナイロンモノ（後衛向き分類）",
+          "gauge": "1.30mm",
+          "structure": "海島型複合糸＋耐摩耗仕様、ポリウレタン被覆（適正25〜35lbs）",
+          "fit_note": "中学生後衛から高校生まで扱いやすいナイロン系コントロール定番",
+          "official_url": "https://www.gosen.jp/racketsports/softtennis/products/SS720/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-0007",
+          "maker": "YONEX",
+          "model_name": "デュオラッシュ",
+          "model_code": "SGDR",
+          "maker_category": "ALL AROUND／ハイブリッド",
+          "gauge": "縦1.25mm／横1.25mm",
+          "structure": "ハイブリッド（縦：5角形ポリエステル／横：ナイロンモノ）",
+          "fit_note": "ポリエステルの収まりの良さとナイロンの反発を両立し、配球精度を高めやすい",
+          "caution_note": "縦糸がポリエステルのため、中学入門期よりもスイングが固まった中級〜高校生向けです。",
+          "official_url": "https://www.yonex.co.jp/soft_tennis/products/?category_m=STRINGS",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-0035",
+          "maker": "GOSEN",
+          "model_name": "SHINEBLAST（シャインブラスト）",
+          "model_code": "SSSB21",
+          "maker_category": "Expert's Selection／ハイブリッド",
+          "gauge": "メイン1.25mm／クロス1.30mm",
+          "structure": "メイン：HPP-Fポリエステル、クロス：特殊海島型複合糸・ガムコーティング",
+          "fit_note": "ポリの制御力とガムコーティングの食いつきでコースを突きやすい中上級向け",
+          "caution_note": "メイン糸にポリエステルを使用しているため、スイングが速い中上級・高校生向けです。",
+          "official_url": "https://www.gosen.jp/racketsports/softtennis/products/SSSB21/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        }
+      ],
+      "recommended_tension_lbs": {
+        "junior_beginner_or_female": "23〜25 lbs（ナイロン系推奨）",
+        "junior_standard": "25〜27 lbs",
+        "high_school_power": "27〜29 lbs",
+        "maker_range_note": "相手の速い球をカウンターで合わせる場面では、張りすぎない方が面が安定しやすい"
+      }
+    },
+    {
+      "style_id": "allround_starter",
+      "position": "入門・ポジション未定",
+      "style_name": "基本習得・前後衛兼用型",
+      "tagline": "まずは基本の打感・耐久・扱いやすさを優先する中1〜中2入門向け",
+      "tactical_reason": "ポジションや得意ショットが固まる前は、重い・硬い・面が小さい特化モデルを避け、90inch²以上の広い面と耐久性の高いナイロン系ガットを柔らかめに張るのが最も上達しやすい。",
+      "recommended_racket_features": {
+        "head_size": "90〜95 inch² 以上",
+        "shaft_length": "スタンダード（690mm前後・極端な長短を避ける）",
+        "balance": "軽量・イーブン（約215〜230g帯）",
+        "grip_guidance": "細め（YONEX: UXL0・UL0 / MIZUNO: 00X・0U）"
+      },
+      "representative_rackets": [],
+      "pending_racket_db_note": "メーカーごとにサイズ記号が異なります。店頭では『ソフトテニス用の前後衛兼用・90〜95inch²以上・軽量細め（ヨネックスならUXL0/UL0、ミズノなら00X/0U）』と伝えると安心して選べます。",
+      "recommended_strings": [
+        {
+          "gear_id": "GEAR-0015",
+          "maker": "YONEX",
+          "model_name": "ベイシス",
+          "model_code": "SG-BA",
+          "maker_category": "ALL AROUND／ナイロンモノ",
+          "gauge": "1.32mm",
+          "structure": "ナイロンモノフィラメント（ワインディング加工）",
+          "fit_note": "初めての張替えでもクセがなく、打感と耐久性のバランスが良い定番ナイロン",
+          "official_url": "https://www.yonex.co.jp/soft_tennis/products/?category_m=STRINGS",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-0024",
+          "maker": "MIZUNO",
+          "model_name": "MONOFIBER TOUGH",
+          "model_code": "63JGN501",
+          "maker_category": "高耐久／ナイロンモノ",
+          "gauge": "1.30mm",
+          "structure": "高弾性ナイロンモノフィラメント＋シリコーンコーティング",
+          "fit_note": "練習量が多くガットが切れやすい部活生でも長持ちしやすい1.30mmモデル",
+          "official_url": "https://jpn.mizuno.com/softtennis/kachibari",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        },
+        {
+          "gear_id": "GEAR-0051",
+          "maker": "GOSEN",
+          "model_name": "ミクロ",
+          "model_code": "SS200",
+          "maker_category": "HY-SHEEP／ナイロンモノ",
+          "gauge": "1.35mm",
+          "structure": "高分子ブレンドナイロンモノフィラメント（太ゲージ高耐久）",
+          "fit_note": "太め1.35mmで非常に切れにくく、部活のコストパフォーマンス重視向け",
+          "official_url": "https://www.gosen.jp/racketsports/softtennis/products/SS200/",
+          "affiliate": {
+            "affiliate_enabled": false,
+            "rakuten_url": null,
+            "amazon_url": null,
+            "yahoo_url": null
+          }
+        }
+      ],
+      "recommended_tension_lbs": {
+        "junior_beginner_or_female": "22〜24 lbs",
+        "junior_standard": "24〜26 lbs",
+        "high_school_power": "25〜27 lbs",
+        "maker_range_note": "最初は柔らかめに張り、3ヶ月ごとの張替え時に『飛びすぎるなら+1〜2 lbs』で少しずつ調整"
+      }
+    }
+  ],
+  "diagnosis_type_mapping_rules": {
+    "description": "統合アプリのタイプ診断（30タイプ）から本JSONの7つの style_id へマッピングするルール",
+    "fallback_style_id": "allround_starter",
+    "rules": [
+      {
+        "when": {
+          "position": "前衛",
+          "traits_any": [
+            "攻撃",
+            "ポーチ",
+            "スマッシュ",
+            "決定力"
+          ]
+        },
+        "style_id": "front_attack_poach"
+      },
+      {
+        "when": {
+          "position": "前衛",
+          "traits_any": [
+            "堅実",
+            "ブロック",
+            "守備",
+            "ローボレー",
+            "配球"
+          ]
+        },
+        "style_id": "front_solid_block"
+      },
+      {
+        "when": {
+          "position": "前衛"
+        },
+        "style_id": "front_allround"
+      },
+      {
+        "when": {
+          "position": "後衛",
+          "traits_any": [
+            "強打",
+            "ドライブ",
+            "攻撃",
+            "パワー",
+            "シュート"
+          ]
+        },
+        "style_id": "back_power_drive"
+      },
+      {
+        "when": {
+          "position": "後衛",
+          "traits_any": [
+            "粘り",
+            "ロブ",
+            "安定",
+            "持久"
+          ]
+        },
+        "style_id": "back_tenacious_lob"
+      },
+      {
+        "when": {
+          "position": "後衛"
+        },
+        "style_id": "back_counter_control"
+      },
+      {
+        "when": {
+          "position": "未定"
+        },
+        "style_id": "allround_starter"
+      }
+    ]
+  },
+  "disclaimer": "本データはメーカー公表スペック・公称分類に基づく適合参考ガイドであり、特定製品の性能優劣や勝率向上を保証するものではありません。重量・グリップ記号はメーカーごとに規格が異なるため、最終的なサイズ・テンションは専門店や顧問と相談のうえ選定してください。",
+  "scope_note": "掲載メーカーは YONEX / MIZUNO / GOSEN。ラケットのサイズ表記はラケットを販売する YONEX・MIZUNO のみ（GOSENはストリングのみ掲載）"
+}

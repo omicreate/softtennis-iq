@@ -1,7 +1,7 @@
 // 流入計測：?src= が付いているときだけ、面の識別子とアプリ名を1回送る（学習記録や入力内容は送らない。DNT・GPC がオン、または「送らない」を選んだら送らない）
 // 旧3アプリと同じ集計先・同じアプリ名で送り、数値シートの集計をそのまま続ける。
 import { parseRoute } from './route'
-import { toolById } from './tools'
+import { trackNameForRoute } from './tools'
 import { isTrackingOff } from './trackSetting'
 
 /** アプリの版（集計で、直した前後を見分ける） */
@@ -20,7 +20,7 @@ export function trackSourceOnce() {
     if (nav.doNotTrack === '1' || nav.globalPrivacyControl === true) return
     // 「プライバシーと計測」で「送らない」を選んだ端末からは送らない
     if (isTrackingOff()) return
-    const app = toolById(parseRoute(location.hash)[0] ?? '')?.trackName ?? 'softtennis-iq'
+    const app = trackNameForRoute(parseRoute(location.hash)[0])
     const key = `src_sent:${app}:${src}`
     if (sessionStorage.getItem(key)) return
     sessionStorage.setItem(key, '1')
@@ -32,13 +32,23 @@ export function trackSourceOnce() {
   }
 }
 
-/** 機能の中で数えるできごと：開いた・はじめた・最後までやった・共有した（中身や結果は送らない） */
-export type CountEvent = 'open' | 'start' | 'finish' | 'share'
+/** 機能の中で数えるできごと：開いた・はじめた・最後までやった・共有した・用具欄を見た/押した（中身や結果は送らない） */
+export type CountEvent =
+  | 'open'
+  | 'start'
+  | 'finish'
+  | 'share'
+  | 'gear_view'
+  | 'gear_click'
+  | 'share_parent'
+  | 'gear_copy'
+  | 'gear_open'
+  | 'gear_page'
 
 /**
  * 機能の使われ方を、回数だけ送る（例：タイプ診断を開いた・はじめた・12問答え終えた・結果を共有した）。
  * 送るのは機能の名前・できごとの種類・アプリの版だけ。答え・結果のタイプ・リンクの印は送らない。
- * 開いたは同じタブで1回だけ。はじめたは、やり直しも含めて毎回。DNT・GPC がオン、「送らない」を選んだ、開発中のときは送らない。
+ * 開いた・用具欄表示は同じタブで1回だけ。はじめたは、やり直しも含めて毎回。DNT・GPC がオン、「送らない」を選んだ、開発中のときは送らない。
  */
 export function countEvent(app: string, ev: CountEvent) {
   try {
@@ -47,8 +57,8 @@ export function countEvent(app: string, ev: CountEvent) {
     const nav = navigator as Navigator & { globalPrivacyControl?: boolean }
     if (nav.doNotTrack === '1' || nav.globalPrivacyControl === true) return
     if (isTrackingOff()) return
-    if (ev === 'open') {
-      const key = `ev_sent:${app}:open`
+    if (ev === 'open' || ev === 'gear_view') {
+      const key = `ev_sent:${app}:${ev}`
       if (sessionStorage.getItem(key)) return
       sessionStorage.setItem(key, '1')
     }

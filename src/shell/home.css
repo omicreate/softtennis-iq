@@ -185,3 +185,45 @@
   color: var(--ball);
   font-weight: 800;
 }
+
+/* 顧問の先生・メーカー協賛窓口セクション */
+.stakeholders {
+  display: grid;
+  gap: var(--s2);
+}
+.stakeholders .eyebrow {
+  font-size: var(--fs-xs);
+}
+.stakeholder-list {
+  display: grid;
+  gap: var(--s3);
+}
+.stakeholder-card h3 {
+  font-size: var(--fs-lg);
+  font-weight: 900;
+}
+.tv-advisor,
+.tv-partners {
+  background: var(--bg);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+}
+.tv-advisor b {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--ball);
+  line-height: 1.1;
+}
+.tv-partners b {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--ours);
+  line-height: 1.1;
+}
+.tv-advisor span,
+.tv-partners span {
+  font-size: var(--fs-xs);
+  color: var(--mute);
+}

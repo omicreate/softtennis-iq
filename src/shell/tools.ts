@@ -55,3 +55,13 @@ export const tools: ToolInfo[] = [
 ]
 
 export const toolById = (id: string) => tools.find((t) => t.id === id)
+
+/** 顧問サポート・協賛窓口を含む画面ごとの流入計測アプリ名を解決する */
+export function trackNameForRoute(firstSegment: string | undefined): string {
+  if (!firstSegment) return 'softtennis-iq'
+  const tool = toolById(firstSegment)
+  if (tool) return tool.trackName
+  if (firstSegment === 'advisor') return 'softtennis-advisor'
+  if (firstSegment === 'partners') return 'softtennis-partners'
+  return 'softtennis-iq'
+}

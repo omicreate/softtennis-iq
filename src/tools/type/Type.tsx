@@ -6,6 +6,7 @@ import { Support } from '../../shell/Support'
 import { countEvent } from '../../shell/track'
 import { AXES, AXIS_INFO, PAIR_NOTE, QUESTIONS, TIP, TYPES } from './data'
 import type { Axis } from './data'
+import { GearRecommendationSection } from './GearRecommendationSection'
 import { isTypeKey, matchOf, plainName, scoreOf } from './logic'
 import type { TypeResult } from './logic'
 import { loadLast, saveLast } from './storage'
@@ -165,6 +166,8 @@ function Result({ r, onRetry }: { r: TypeResult; onRetry: () => void }) {
 
       <Details k={r.key} main={r.main} />
 
+      <GearRecommendationSection typeKey={r.key} />
+
       <ShareType k={r.key} />
       <button type="button" className="btn btn-quiet" onClick={onRetry}>
         <RotateCcw size={16} aria-hidden="true" />
@@ -197,6 +200,14 @@ function Details({ k, main }: { k: string; main: Axis }) {
       <section className="type-block">
         <h2>上達のひとこと</h2>
         <p>{TIP[main]}</p>
+        <div className="type-next-links">
+          <a className="type-next-link" href={href('quiz')}>
+            今日の局面クイズを1問解く →
+          </a>
+          <a className="type-next-link" href={href('jinkei')}>
+            陣形ラボで基準の立ち位置を見る →
+          </a>
+        </div>
       </section>
     </>
   )
@@ -219,6 +230,7 @@ function TypeView({ k }: { k: string }) {
         <p className="type-aruaru">{t.aruaru}</p>
       </section>
       <Details k={k} main={a} />
+      <GearRecommendationSection typeKey={k} />
       <a className="btn btn-accent btn-block" href={href('type')}>
         自分のタイプを診断する
       </a>
