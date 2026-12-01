@@ -6,6 +6,28 @@
   color: var(--mute);
 }
 
+/* 進捗ボール＋連続正解ピル */
+.play-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  min-height: 24px;
+}
+.streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  background: rgba(216, 240, 74, 0.16);
+  border: 1px solid rgba(216, 240, 74, 0.4);
+  color: var(--ball);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
 /* 10個のボール */
 .balls {
   list-style: none;

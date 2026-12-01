@@ -1,4 +1,4 @@
-import { BarChart3, Check, ChevronLeft, CircleHelp, RotateCcw, X } from 'lucide-react'
+import { BarChart3, Check, ChevronLeft, CircleHelp, Flame, RotateCcw, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { href } from '../../shell/route'
 import { Support } from '../../shell/Support'
@@ -69,6 +69,18 @@ export function Drill({ section }: { section: Section }) {
     location.hash = href('drill')
   }
 
+  const retryMissed = (missed: Question[]) => {
+    if (!missed.length) return
+    setSession({
+      questions: missed.map((q) => withShuffledChoices(q)),
+      index: 0,
+      selected: null,
+      results: [],
+      label: 'まちがえた問題を復習',
+    })
+    location.hash = href('drill')
+  }
+
   const answer = (choiceId: string) => {
     const q = session.questions[session.index]
     if (!q || session.selected) return
@@ -99,9 +111,9 @@ export function Drill({ section }: { section: Section }) {
 
       {section === 'play' &&
         (session.index < session.questions.length ? (
-          <Play session={session} onAnswer={answer} onNext={next} />
+          <Play session={session} streak={progress.streak} onAnswer={answer} onNext={next} />
         ) : (
-          <Result session={session} onRestart={() => start()} reviewCount={reviewCount} />
+          <Result session={session} onRestart={() => start()} onRetryMissed={retryMissed} reviewCount={reviewCount} />
         ))}
       {section === 'review' && (
         <Review progress={progress} onRetry={retryOne} onCategory={start} onReviewAll={startReview} />
@@ -141,7 +153,17 @@ function Balls({ total, results, current }: { total: number; results: boolean[];
   )
 }
 
-function Play({ session, onAnswer, onNext }: { session: Session; onAnswer: (id: string) => void; onNext: () => void }) {
+function Play({
+  session,
+  streak,
+  onAnswer,
+  onNext,
+}: {
+  session: Session
+  streak: number
+  onAnswer: (id: string) => void
+  onNext: () => void
+}) {
   const q = session.questions[session.index]
   const answered = session.selected !== null
   const correct = session.selected === q.answerId
@@ -154,9 +176,17 @@ function Play({ session, onAnswer, onNext }: { session: Session; onAnswer: (id: 
 
   return (
     <main className="screen-body play">
-      {session.questions.length > 1 && (
-        <Balls total={session.questions.length} results={session.results} current={session.index} />
-      )}
+      <div className="play-status">
+        {session.questions.length > 1 && (
+          <Balls total={session.questions.length} results={session.results} current={session.index} />
+        )}
+        {streak >= 2 && (
+          <span className="streak-pill num" aria-label={`${streak}問連続正解中`}>
+            <Flame size={14} aria-hidden="true" />
+            {streak}連続
+          </span>
+        )}
+      </div>
       <p className="eyebrow">{session.label || labelOf(q.category)}</p>
       <h1 className="prompt">{q.prompt}</h1>
 
@@ -209,7 +239,17 @@ function resultMessage(score: number, total: number) {
   return 'まちがえた問題は「振り返り」に入っています。次に覚えるチャンスです。'
 }
 
-function Result({ session, onRestart, reviewCount }: { session: Session; onRestart: () => void; reviewCount: number }) {
+function Result({
+  session,
+  onRestart,
+  onRetryMissed,
+  reviewCount,
+}: {
+  session: Session
+  onRestart: () => void
+  onRetryMissed: (missed: Question[]) => void
+  reviewCount: number
+}) {
   const total = session.questions.length
   const score = session.results.filter(Boolean).length
   const missed = session.questions.filter((_, i) => session.results[i] === false)
@@ -224,7 +264,13 @@ function Result({ session, onRestart, reviewCount }: { session: Session; onResta
       <p className="result-msg">{resultMessage(score, total)}</p>
 
       <div className="result-actions">
-        <button type="button" className="btn btn-accent btn-block" onClick={onRestart}>
+        {missed.length > 0 && (
+          <button type="button" className="btn btn-accent btn-block" onClick={() => onRetryMissed(missed)}>
+            <RotateCcw size={18} aria-hidden="true" />
+            まちがえた{missed.length}問だけすぐ復習
+          </button>
+        )}
+        <button type="button" className={`btn ${missed.length > 0 ? 'btn-ghost' : 'btn-accent'} btn-block`} onClick={onRestart}>
           次の{DRILL_SET_SIZE}問へ
         </button>
         {reviewCount > 0 && (

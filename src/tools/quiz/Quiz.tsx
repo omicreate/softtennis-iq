@@ -1,5 +1,5 @@
-import { BarChart3, CalendarCheck, Check, ChevronLeft, ListChecks, Share2, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { BarChart3, CalendarCheck, Check, ChevronLeft, LayoutGrid, ListChecks, Share2, X } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { href } from '../../shell/route'
 import { Support } from '../../shell/Support'
@@ -17,6 +17,7 @@ import {
 import type { QuizProgress, QuizQuestion } from './logic'
 import { QuizCourt } from './QuizCourt'
 import { loadProgress, saveProgress } from './storage'
+import { buildQuizJinkeiUrl } from './toJinkei'
 import '../drill/drill.css'
 import './quiz.css'
 
@@ -116,6 +117,7 @@ function QuestionCard({
   const [choice, setChoice] = useState<number | undefined>(initialChoice)
   const answered = choice !== undefined
   const correct = choice === q.correct
+  const jinkeiUrl = useMemo(() => buildQuizJinkeiUrl(q, window.location.href), [q])
 
   const pick = (i: number) => {
     if (answered) return
@@ -187,6 +189,12 @@ function QuestionCard({
             </section>
           )}
           {footer?.(correct)}
+          {jinkeiUrl && (
+            <a className="btn btn-ghost btn-block" href={jinkeiUrl}>
+              <LayoutGrid size={18} aria-hidden="true" />
+              この配置を陣形ラボで動かす
+            </a>
+          )}
           <a className="btn btn-ghost btn-block" href={href('quiz', 'archive')}>
             過去の問題も解く
           </a>

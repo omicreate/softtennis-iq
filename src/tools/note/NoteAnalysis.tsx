@@ -1,7 +1,9 @@
 // 試合ノート：分析（数字と文言は旧アプリのエンジンをそのまま使う）
+import { ChevronRight } from 'lucide-react'
 import { useState } from 'react'
 import { href } from '../../shell/route'
 import * as E from './engine/engine.js'
+import { buildNextToolLinks } from './nextStepLinks'
 
 type Tone = 'own' | 'opp' | 'neutral' | string
 
@@ -178,6 +180,22 @@ export function NoteAnalysis({ act }: { act: <T>(fn: () => T) => T }) {
             </li>
           ))}
         </ol>
+        <div className="an-next-tools">
+          {buildNextToolLinks({
+            total: data.total,
+            ownLostByOwnError: data.ownLostByOwnError,
+            rallyShort: rally.short,
+            rallyLong: rally.long,
+          }).map((link) => (
+            <a key={link.id} className="an-next-link" href={link.to}>
+              <div>
+                <strong>{link.title}</strong>
+                <span>{link.note}</span>
+              </div>
+              <ChevronRight size={18} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
       </section>
 
       <div className="seg" role="group" aria-label="表示">
