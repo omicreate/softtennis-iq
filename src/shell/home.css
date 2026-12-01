@@ -121,7 +121,8 @@
     animation: none;
   }
   .tool-card,
-  .tool-card > svg:last-child {
+  .tool-card > svg:last-child,
+  .tv {
     transition: none;
     transform: none;
   }
@@ -145,11 +146,22 @@
   margin-top: var(--s1);
 }
 
-/* カード左の小さな図 */
+/* カード左のカスタムSVGビジュアル */
 .tv {
   width: 120px;
   height: 64px;
-  border-radius: var(--r-sm);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s;
+}
+.tv-svg {
+  display: block;
+}
+.tool-card:hover .tv {
+  transform: scale(1.03);
+  border-color: rgba(216, 240, 74, 0.38);
 }
 .tv-drill {
   background: var(--bg);
