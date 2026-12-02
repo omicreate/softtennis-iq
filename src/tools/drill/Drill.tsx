@@ -1,7 +1,8 @@
-import { BarChart3, Check, ChevronLeft, CircleHelp, Flame, RotateCcw, X } from 'lucide-react'
+import { BarChart3, Check, ChevronLeft, CircleHelp, Download, Flame, RotateCcw, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { href } from '../../shell/route'
 import { Support } from '../../shell/Support'
+import { drillRankOf, renderDrillCardBlob } from './drillCard'
 import {
   buildDrillSet,
   defaultProgress,
@@ -257,9 +258,62 @@ function Result({
   const total = session.questions.length
   const score = session.results.filter(Boolean).length
   const missed = session.questions.filter((_, i) => session.results[i] === false)
+  const rankInfo = drillRankOf(score, total)
+  const label = session.label || `${DRILL_SET_SIZE}問セット`
+  const [savingCard, setSavingCard] = useState(false)
+  const savingRef = useRef(false)
+  const [cardMsg, setCardMsg] = useState('')
+
+  const saveCard = async () => {
+    if (savingRef.current) return
+    savingRef.current = true
+    setSavingCard(true)
+    setCardMsg('')
+    try {
+      const blob = await renderDrillCardBlob({
+        label,
+        score,
+        total,
+        results: session.results,
+      })
+      if (!blob) {
+        setCardMsg('画像を作れませんでした')
+        return
+      }
+      const file = new File([blob], `softtennis-drill-rank-${rankInfo.rank}.png`, { type: 'image/png' })
+      try {
+        if (navigator.canShare?.({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: 'ソフトテニスIQ ルールドリル',
+            text: `ルールドリル ${score}/${total}問正解（RANK ${rankInfo.rank}：${rankInfo.title}）`,
+          })
+          setCardMsg('結果カードを共有しました')
+          return
+        }
+      } catch (e) {
+        if (e instanceof DOMException && e.name === 'AbortError') return
+      }
+      const objectUrl = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = objectUrl
+      link.download = `softtennis-drill-rank-${rankInfo.rank}.png`
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 1000)
+      setCardMsg('結果カードを用意しました（保存されない場合は長押しで保存できます）')
+    } finally {
+      savingRef.current = false
+      setSavingCard(false)
+    }
+  }
+
   return (
     <main className="screen-body result">
-      <p className="eyebrow">{session.label || `${DRILL_SET_SIZE}問セット`} 完了</p>
+      <p className="eyebrow">{label} 完了</p>
+      <div className="result-rank-head">
+        <span className={`result-rank-pill is-${rankInfo.rank.toLowerCase()}`}>RANK {rankInfo.rank}</span>
+        <h1 className="result-rank-title">{rankInfo.title}</h1>
+      </div>
       <p className="result-score num">
         {score}
         <span>/ {total}</span>
@@ -274,7 +328,27 @@ function Result({
             まちがえた{missed.length}問だけすぐ復習
           </button>
         )}
-        <button type="button" className={`btn ${missed.length > 0 ? 'btn-ghost' : 'btn-accent'} btn-block`} onClick={onRestart}>
+        {total >= 3 && (
+          <>
+            <button
+              type="button"
+              className={`btn ${missed.length === 0 ? 'btn-accent' : 'btn-ghost'} btn-block`}
+              disabled={savingCard}
+              onClick={saveCard}
+            >
+              <Download size={18} aria-hidden="true" />
+              {savingCard ? '画像を作成中…' : '結果カードを画像で保存・共有'}
+            </button>
+            <p className="support-msg" role="status" hidden={!cardMsg}>
+              {cardMsg}
+            </p>
+          </>
+        )}
+        <button
+          type="button"
+          className={`btn ${missed.length === 0 && total < 3 ? 'btn-accent' : 'btn-ghost'} btn-block`}
+          onClick={onRestart}
+        >
           次の{DRILL_SET_SIZE}問へ
         </button>
         {reviewCount > 0 && (

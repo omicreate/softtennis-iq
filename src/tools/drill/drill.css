@@ -215,6 +215,35 @@
   display: grid;
   gap: var(--s2);
 }
+.result-rank-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+}
+.result-rank-pill {
+  font-size: var(--fs-xs);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  padding: 3px var(--s3);
+  border-radius: var(--r-pill);
+  color: var(--on-accent);
+  background: var(--ball);
+}
+.result-rank-pill.is-a {
+  background: #4ade80;
+}
+.result-rank-pill.is-b {
+  background: #f4e04d;
+}
+.result-rank-pill.is-c {
+  background: #93c5fd;
+}
+.result-rank-title {
+  font-size: var(--fs-xl);
+  font-weight: 900;
+  line-height: 1.25;
+}
 
 /* 振り返り */
 .stack {

@@ -49,6 +49,9 @@ test('ルールドリル：10問を解くと結果と振り返りが出る', asy
     await page.locator('.play-foot .btn').click()
   }
   await expect(page.locator('.result-score')).toContainText('/ 10')
+  await expect(page.locator('.result-rank-pill')).toHaveText(/^RANK [SABC]$/)
+  await expect(page.locator('h1.result-rank-title')).toBeVisible()
+  await expect(page.getByRole('button', { name: '結果カードを画像で保存・共有' })).toBeVisible()
   await expectNoHorizontalScroll(page)
   await page.getByRole('link', { name: '記録' }).click()
   await expect(page.locator('.stat-row b').first()).toHaveText('10')
