@@ -12,6 +12,7 @@ import {
 import { useEffect, useState } from 'react'
 import { href } from '../../shell/route'
 import { countEvent } from '../../shell/track'
+import { DRILL_QUESTION_COUNT } from '../drill/meta'
 import { buildLineShareUrl } from '../type/gear'
 import {
   ADVISOR_THEMES,
@@ -24,7 +25,23 @@ import {
   formatAdvisorPlanText,
 } from './logic'
 import type { AdvisorSection, AdvisorThemeId } from './logic'
+import { encodeQr, qrToSvgPath } from './qr'
 import './advisor.css'
+
+const HANDOUT_QR_ITEMS = [
+  {
+    id: 'type',
+    title: 'タイプ診断＆用具ガイド',
+    caption: '30タイプから自分に合うラケット・ガット・サイズを確認',
+    url: 'https://omicreate.github.io/softtennis-iq/?src=advisor_qr#/type',
+  },
+  {
+    id: 'drill',
+    title: `ルールドリル（${DRILL_QUESTION_COUNT}問）`,
+    caption: '試合の正審コール・チェンジサイズ・基本ルールを練習',
+    url: 'https://omicreate.github.io/softtennis-iq/?src=advisor_qr#/drill',
+  },
+].map((item) => ({ ...item, svg: qrToSvgPath(encodeQr(item.url)) }))
 
 export function Advisor({ section }: { section: AdvisorSection }) {
   useEffect(() => {
@@ -312,15 +329,54 @@ function ParentLetterTemplate() {
 
       <pre className="adv-letter-box">{NEW_MEMBER_GEAR_LETTER}</pre>
 
-      <button type="button" className="btn btn-accent btn-block" onClick={copyLetter}>
-        <Copy size={18} aria-hidden="true" />
-        案内文をコピーする
-      </button>
-      {copied && (
-        <p className="support-msg" role="status">
-          保護者向け案内文をコピーしました
-        </p>
-      )}
+      <section className="adv-qr-sheet" aria-labelledby="adv-qr-title">
+        <div className="adv-qr-head">
+          <h2 id="adv-qr-title">部員配布用QRカード（無料・登録不要）</h2>
+          <p>
+            このままA4で印刷して配るか、部室・掲示板に貼って新入部員や保護者の方へ案内できます（オフライン生成・通信不要）。
+          </p>
+        </div>
+        <div className="adv-qr-grid">
+          {HANDOUT_QR_ITEMS.map((item) => (
+            <div key={item.id} className="adv-qr-card">
+              <svg
+                className="adv-qr-svg"
+                viewBox={item.svg.viewBox}
+                role="img"
+                aria-label={`${item.title}のQRコード`}
+                shapeRendering="crispEdges"
+              >
+                <rect width="100%" height="100%" fill="#ffffff" />
+                <path d={item.svg.d} fill="#0e1a2b" />
+              </svg>
+              <div className="adv-qr-meta">
+                <b>{item.title}</b>
+                <p>{item.caption}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="adv-actions">
+        <button type="button" className="btn btn-accent btn-block" onClick={copyLetter}>
+          <Copy size={18} aria-hidden="true" />
+          案内文をコピーする
+        </button>
+        <button
+          type="button"
+          className="btn btn-ghost btn-block adv-print-btn"
+          onClick={() => window.print()}
+        >
+          <Printer size={18} aria-hidden="true" />
+          QR付きA4プリントとして印刷・PDF保存
+        </button>
+        {copied && (
+          <p className="support-msg" role="status">
+            保護者向け案内文をコピーしました
+          </p>
+        )}
+      </div>
     </main>
   )
 }

@@ -274,6 +274,28 @@ export function GearRecommendationSection({ typeKey }: { typeKey: string }) {
         </div>
       </div>
 
+      {/* 実戦セッティング事例（メーカー中立の参考例） */}
+      {insight?.sample_setups && insight.sample_setups.length > 0 && (
+        <div className="gear-subblock" aria-labelledby="gear-setups-title">
+          <h3 id="gear-setups-title">実戦セッティング事例（参考例）</h3>
+          <div className="gear-setups">
+            {insight.sample_setups.map((setup) => (
+              <div key={setup.combo} className="gear-setup-card">
+                <div className="gear-setup-head">
+                  <span className="gear-maker">{setup.maker}</span>
+                  <span className="gear-setup-tension num">{setup.tension}</span>
+                </div>
+                <b className="gear-setup-combo">{setup.combo}</b>
+                <p className="gear-setup-note">{setup.note}</p>
+              </div>
+            ))}
+          </div>
+          <p className="type-note">
+            ※組み合わせは一例です。学年・筋力・季節（冬は1〜2ポンド下げ）に合わせて店頭で相談してください。
+          </p>
+        </div>
+      )}
+
       {/* メーカー別サイズ早見表＆免責アコーディオン */}
       <details className="gear-details">
         <summary>メーカー別 重さ・グリップサイズ早見表（ヨネックス／ミズノ）</summary>

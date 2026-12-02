@@ -248,6 +248,70 @@
   display: none;
 }
 
+/* 部員配布用オフラインQRカード */
+.adv-qr-sheet {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--s4);
+  display: grid;
+  gap: var(--s3);
+}
+.adv-qr-head {
+  display: grid;
+  gap: 4px;
+}
+.adv-qr-head h2 {
+  font-size: var(--fs-md);
+  font-weight: 900;
+  color: var(--ball);
+}
+.adv-qr-head p {
+  font-size: var(--fs-xs);
+  color: var(--mute);
+  line-height: 1.6;
+}
+.adv-qr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3);
+}
+.adv-qr-card {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--s3);
+  display: grid;
+  justify-items: center;
+  gap: var(--s2);
+  text-align: center;
+}
+.adv-qr-svg {
+  width: min(140px, 100%);
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+.adv-qr-meta {
+  display: grid;
+  gap: 4px;
+}
+.adv-qr-meta b {
+  font-size: var(--fs-xs);
+  font-weight: 900;
+  color: var(--ink);
+}
+.adv-qr-meta p {
+  font-size: 11px;
+  color: var(--mute);
+  line-height: 1.5;
+}
+@media (max-width: 360px) {
+  .adv-qr-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* A4印刷・PDF保存用（職員室・体育館掲示向けに1枚へ最適化） */
 @media print {
   @page {
@@ -282,12 +346,29 @@
   .adv-guide-card,
   .adv-letter-box,
   .adv-rotation,
-  .adv-watch {
+  .adv-watch,
+  .adv-qr-sheet,
+  .adv-qr-card {
     background: #ffffff !important;
     color: #111111 !important;
     border: 1px solid #cbd5e1 !important;
     box-shadow: none !important;
-    padding: 14px !important;
+    padding: 12px !important;
+  }
+  .adv-qr-sheet {
+    margin-top: 10px !important;
+    break-inside: avoid;
+  }
+  .adv-qr-head h2,
+  .adv-qr-meta b {
+    color: #111111 !important;
+  }
+  .adv-qr-head p,
+  .adv-qr-meta p {
+    color: #334155 !important;
+  }
+  .adv-qr-svg {
+    width: 112px !important;
   }
   .adv-density {
     background: #f1f5f9 !important;

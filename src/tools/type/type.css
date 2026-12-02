@@ -684,3 +684,43 @@
   border-radius: var(--r-sm, 8px);
   background: var(--surface-2);
 }
+
+/* 実戦セッティング事例（メーカー中立） */
+.gear-setups {
+  display: grid;
+  gap: var(--s2);
+}
+.gear-setup-card {
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-md, 10px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 6px;
+}
+.gear-setup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+.gear-setup-tension {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--ball);
+  background: color-mix(in srgb, var(--ball) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ball) 38%, transparent);
+  border-radius: var(--r-pill);
+  padding: 2px var(--s2);
+}
+.gear-setup-combo {
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.gear-setup-note {
+  font-size: var(--fs-xs);
+  color: var(--mute);
+  line-height: 1.55;
+}

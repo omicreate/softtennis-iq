@@ -1,5 +1,16 @@
 import type { Axis } from './data'
 
+export interface SampleSetup {
+  /** メーカー名（中立表示） */
+  maker: string
+  /** ラケット × ガットの組み合わせ */
+  combo: string
+  /** 目安テンション */
+  tension: string
+  /** どんな選手・狙いに合うか */
+  note: string
+}
+
 export interface StyleInsight {
   /** SoftTennis IQ 独自の戦術×用具分析 */
   stiq_angle: string
@@ -7,6 +18,8 @@ export interface StyleInsight {
   player_voices: string[]
   /** このスタイルが用具選びでやりがちな失敗 */
   pitfall: string
+  /** 実戦セッティング事例（メーカー中立で2例） */
+  sample_setups: SampleSetup[]
 }
 
 export interface EcosystemMission {
@@ -24,6 +37,20 @@ export const STYLE_INSIGHTS: Record<string, StyleInsight> = {
       '「冬場はボールの空気圧や寒さで飛びが落ちるので、夏と同じテンションだとネットが増える。1〜2ポンド落として調整すると感覚が戻りやすい」',
     ],
     pitfall: '威力だけを求めて急に重め（SL2等）や高テンション（30P超）へ上げ、速い展開で面が間に合わなくなるケース。',
+    sample_setups: [
+      {
+        maker: 'YONEX',
+        combo: 'VOLTRAGE 7V × ポリアクション アンリーシュ',
+        tension: '26ポンド前後',
+        note: '弾きと球持ちの両立。ネット前の速い展開で振り遅れず決めたい前衛向けの構成例。',
+      },
+      {
+        maker: 'MIZUNO',
+        combo: 'ACROSPEED V-01 × MONOFIBER SPEED',
+        tension: '27ポンド前後',
+        note: '初速の速さで相手後衛の時間を奪う、反発重視の攻撃ポーチ構成。',
+      },
+    ],
   },
   front_solid_block: {
     stiq_angle:
@@ -33,6 +60,20 @@ export const STYLE_INSIGHTS: Record<string, StyleInsight> = {
       '「グリップを1サイズ細めにしてオーバーグリップで微調整すると、ネット前のとっさのバックボレーでも面が返しやすい」',
     ],
     pitfall: '弾き特化モデルを緩く張りすぎて、ブロックやストップボレーが意図せず飛びすぎてしまうケース。',
+    sample_setups: [
+      {
+        maker: 'MIZUNO × GOSEN',
+        combo: 'D-FORCE V-10 × SDコントロール124',
+        tension: '26ポンド前後',
+        note: '相手の強打に押し負けない面安定と、ネット際での繊細なタッチを両立。',
+      },
+      {
+        maker: 'YONEX',
+        combo: 'GEOBREAK 70V × V-アクセル',
+        tension: '26ポンド前後',
+        note: '球持ちの良さと弾きのバランス。ローボレー・ストップボレーの収まりを重視。',
+      },
+    ],
   },
   front_allround: {
     stiq_angle:
@@ -42,6 +83,20 @@ export const STYLE_INSIGHTS: Record<string, StyleInsight> = {
       '「ガットはまず標準的なナイロンモノ（25〜26P）を基準にしておくと、自分の好みが弾き寄りか球持ち寄りかが見えやすい」',
     ],
     pitfall: '特化型の上級モデルを先に選んでしまい、不慣れな側のポジション（前または後）で急に扱いづらくなるケース。',
+    sample_setups: [
+      {
+        maker: 'YONEX',
+        combo: 'VOLTRAGE 7VS × V-ファイア',
+        tension: '26ポンド前後',
+        note: 'ボレーもストロークも軽快に弾ける、ダブルフォワード対応の万能構成。',
+      },
+      {
+        maker: 'MIZUNO × GOSEN',
+        combo: 'D-FORCE VS-50 × GUMZONE（ガムゾーン）',
+        tension: '25ポンド前後',
+        note: '食いつきと扱いやすさ重視。ポジションが流動的な時期にも安心のバランス。',
+      },
+    ],
   },
   back_power_drive: {
     stiq_angle:
@@ -51,6 +106,20 @@ export const STYLE_INSIGHTS: Record<string, StyleInsight> = {
       '「試合終盤のファイナルゲームでも振り切れる重さ（UL1や0U基準）にしておくと、競った場面で押し負けない」',
     ],
     pitfall: '1発の速さだけで硬いセッティングを選び、連戦の後半でスイングスピードが落ちて球が浅くなるケース。',
+    sample_setups: [
+      {
+        maker: 'MIZUNO',
+        combo: 'D-FORCE S-10 × MULTIFIBER DRIVE',
+        tension: '27ポンド前後',
+        note: '振り抜きの良さと反発・回転のバランスで、連戦の終盤でも押し負けない構成。',
+      },
+      {
+        maker: 'YONEX',
+        combo: 'GEOBREAK 80S × ポリアクション インヴォーク',
+        tension: '28ポンド前後',
+        note: '強打に強烈なドライブ回転を乗せ、ベースライン際へグッと落とす構成。',
+      },
+    ],
   },
   back_tenacious_lob: {
     stiq_angle:
@@ -60,6 +129,20 @@ export const STYLE_INSIGHTS: Record<string, StyleInsight> = {
       '「雨上がりやクレーコートで球が重くなる日は、いつもの力感で浅くなりやすいので、楽に運べるラケットの恩恵が大きい」',
     ],
     pitfall: '上級者向けのかたいモデルを無理に使い、守勢のロブが浅くなって相手前衛にスマッシュされるケース。',
+    sample_setups: [
+      {
+        maker: 'YONEX × GOSEN',
+        combo: 'GEOBREAK 70S × テックガット5300',
+        tension: '25ポンド前後',
+        note: '柔らかな球持ちで深いロブを楽に奥まで運べる、粘り後衛向けの構成例。',
+      },
+      {
+        maker: 'MIZUNO',
+        combo: 'ACROSPEED S-01 × MULTIFIBER HOLD',
+        tension: '25ポンド前後',
+        note: '守勢からでもしっかり高さと深さを作り、長いラリーで主導権を握る構成。',
+      },
+    ],
   },
   back_counter_control: {
     stiq_angle:
@@ -69,6 +152,20 @@ export const STYLE_INSIGHTS: Record<string, StyleInsight> = {
       '「大会の1〜2週間前に同じテンションで張り替えておくと、ロブとシュートの距離感が最も安定する」',
     ],
     pitfall: '毎回違うガットやテンションを試しすぎて、勝負どころのロブやストレートの距離感が定まらなくなるケース。',
+    sample_setups: [
+      {
+        maker: 'MIZUNO × GOSEN',
+        combo: 'D-FORCE S-TOUR × SHINEBLAST（シャインブラスト）',
+        tension: '27ポンド前後',
+        note: '低い軌道のカウンターと鋭いストレート展開を狙う、操作性重視の構成。',
+      },
+      {
+        maker: 'YONEX × GOSEN',
+        combo: 'GEOBREAK 70S × SDコントロール130',
+        tension: '26ポンド前後',
+        note: '打球感がクリアでシュートとロブの距離感が揃いやすい、配球精度重視の構成。',
+      },
+    ],
   },
   allround_starter: {
     stiq_angle:
@@ -78,6 +175,20 @@ export const STYLE_INSIGHTS: Record<string, StyleInsight> = {
       '「グリップは細めならオーバーグリップで太くできるけど、太いものは細くできない。最初は細めから握り比べるのが安心」',
     ],
     pitfall: '先輩と同じ上級モデルや硬いポリガットを最初から選び、ボールが飛ばずに手打ちの癖がついてしまうケース。',
+    sample_setups: [
+      {
+        maker: 'YONEX',
+        combo: 'GEOBREAK 50VS × ベイシス',
+        tension: '24ポンド前後',
+        note: '軽快に振り切れてフォームが崩れにくい、中学1〜2年目の標準スタート構成。',
+      },
+      {
+        maker: 'MIZUNO × GOSEN',
+        combo: 'D-FORCE VS-50 × ミクロ',
+        tension: '24ポンド前後',
+        note: '手首・肘への負担を抑えつつ、基本の打球感とコース感覚を養える入門構成。',
+      },
+    ],
   },
 }
 
