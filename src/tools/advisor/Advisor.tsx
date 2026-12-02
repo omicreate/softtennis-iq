@@ -272,9 +272,10 @@ function FirstThreeWeeksGuide() {
         <p className="eyebrow">QUICK GUIDE</p>
         <h1>未経験でも迷わない、競技の基本と安全管理。</h1>
         <p className="advisor-lead">
-          硬式テニスとの違いや、大会引率・夏場の練習で押さえておきたい基本ポイントをまとめています。
+          硬式テニスとの違いや、大会引率・季節ごと（夏場・冬場）の練習で押さえておきたい基本ポイントをまとめています。
         </p>
       </section>
+      <p className="adv-print-meta">ソフトテニスIQ｜顧問・指導サポート（競技の基本と安全管理ガイド）</p>
 
       <div className="adv-guide-list">
         {DIFFERENCE_FROM_HARD_TENNIS.map((item) => (
@@ -299,6 +300,30 @@ function FirstThreeWeeksGuide() {
           <span>部員とルールドリル（10問）を解いて確認する</span>
           <ChevronRight size={18} aria-hidden="true" />
         </a>
+      </section>
+
+      <section className="adv-safety-box" aria-labelledby="winter-safety-heading">
+        <h2 id="winter-safety-heading">
+          <ShieldAlert size={18} aria-hidden="true" />
+          冬の練習・インドア大会の4点チェック
+        </h2>
+        <ul>
+          <li>冷えた筋肉での急な強打を避け、軽いジョグ、股関節・肩甲骨の動的ストレッチ、ショートラリーの順で15〜30分かけて段階的に温める</li>
+          <li>寒い日はボールの内圧が下がって弾みにくい。腕の力みによる肘・手首の負担を防ぐため、規定の弾み確認と体重移動で運ぶ意識を徹底する</li>
+          <li>体育館インドアでは室内用シューズ規定、結露やほこりによる床の滑り、暖房による乾燥時の水分補給、天井・照明接触時の大会特別規則を試合前に確認する</li>
+          <li>練習中や練習後に肘・手首を痛がる、押すと痛い、肘が伸びきらない・曲がりきらない、腫れがある場合は練習を止め、早めに整形外科を受診させる</li>
+        </ul>
+        <button
+          type="button"
+          className="btn btn-ghost btn-block adv-print-btn"
+          onClick={() => {
+            countEvent('softtennis-advisor', 'share')
+            window.print()
+          }}
+        >
+          <Printer size={18} aria-hidden="true" />
+          このガイドをA4で印刷・PDF保存
+        </button>
       </section>
     </main>
   )

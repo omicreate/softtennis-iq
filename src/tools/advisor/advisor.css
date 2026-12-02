@@ -333,6 +333,7 @@
   .advisor-controls,
   .adv-tool-jump,
   .adv-actions,
+  .adv-print-btn,
   .privacy-notice {
     display: none !important;
   }
@@ -344,6 +345,7 @@
   }
   .adv-plan-card,
   .adv-guide-card,
+  .adv-safety-box,
   .adv-letter-box,
   .adv-rotation,
   .adv-watch,
@@ -354,6 +356,18 @@
     border: 1px solid #cbd5e1 !important;
     box-shadow: none !important;
     padding: 12px !important;
+  }
+  .adv-safety-box,
+  .adv-guide-card {
+    break-inside: avoid;
+  }
+  .adv-safety-box h2,
+  .adv-guide-card h2 {
+    color: #111111 !important;
+  }
+  .adv-safety-box ul,
+  .adv-guide-card p {
+    color: #334155 !important;
   }
   .adv-qr-sheet {
     margin-top: 10px !important;
