@@ -193,7 +193,7 @@ export function Home() {
             コートの外でも。
           </h1>
           <p className="home-hero-lead">
-            タイプ診断・陣形・戦術クイズ・ルール・試合分析を1つに。
+            タイプ診断・陣形・クイズ・ルール・試合分析を1つに。
           </p>
           <ul className="home-trust-pills" role="list" aria-label="アプリの特長">
             <li>
@@ -238,6 +238,7 @@ export function Home() {
           </section>
         )}
 
+        {!lastTypeKey && <p className="eyebrow">すべての無料ツール</p>}
         <ul className="tool-list">
           {tools.map((tool) => {
             const legacy = tool.status === 'legacy'
