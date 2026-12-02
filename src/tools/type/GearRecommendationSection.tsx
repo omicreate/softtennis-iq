@@ -2,6 +2,7 @@ import { ChevronRight, Copy, MessageCircle } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { countEvent } from '../../shell/track'
 import {
+  ROLE_OPTIONS,
   TENSION_TIER_LABELS,
   buildLineShareUrl,
   buildParentConsultationText,
@@ -11,13 +12,7 @@ import {
 } from './gear'
 import type { PositionFilter, TensionTier } from './gear'
 import { STYLE_INSIGHTS } from './insights'
-
-const POSITIONS: { value: PositionFilter; label: string }[] = [
-  { value: 'auto', label: 'タイプ基準' },
-  { value: '前衛', label: '前衛' },
-  { value: '後衛', label: '後衛' },
-  { value: '未定', label: '未定・入門' },
-]
+import { loadRole, saveRole } from './storage'
 
 const TENSION_TIERS: TensionTier[] = [
   'junior_beginner_or_female',
@@ -25,8 +20,30 @@ const TENSION_TIERS: TensionTier[] = [
   'high_school_power',
 ]
 
-export function GearRecommendationSection({ typeKey }: { typeKey: string }) {
-  const [pos, setPos] = useState<PositionFilter>('auto')
+export function GearRecommendationSection({
+  typeKey,
+  role,
+  onRoleChange,
+  persistRole = true,
+}: {
+  typeKey: string
+  role?: PositionFilter
+  onRoleChange?: (next: PositionFilter) => void
+  /** 共有リンク閲覧時は訪問者の保存済み役割を読み書きしない */
+  persistRole?: boolean
+}) {
+  const [localPos, setLocalPos] = useState<PositionFilter>(() =>
+    role ?? (persistRole ? loadRole() : 'auto'),
+  )
+  const pos = role ?? localPos
+  const setPos = (next: PositionFilter) => {
+    setLocalPos(next)
+    if (onRoleChange) {
+      onRoleChange(next)
+    } else if (persistRole) {
+      saveRole(next)
+    }
+  }
   const [tier, setTier] = useState<TensionTier>('junior_standard')
   const [makerFilter, setMakerFilter] = useState<'ALL' | 'YONEX' | 'MIZUNO'>('ALL')
   const [showAllRackets, setShowAllRackets] = useState(false)
@@ -34,6 +51,7 @@ export function GearRecommendationSection({ typeKey }: { typeKey: string }) {
   const sectionRef = useRef<HTMLElement | null>(null)
 
   const style = resolvePlaystyleForType(typeKey, pos)
+  const activeRoleMeta = ROLE_OPTIONS.find((r) => r.value === pos)
   const insight = STYLE_INSIGHTS[style.style_id]
   const filteredRackets =
     makerFilter === 'ALL'
@@ -95,9 +113,9 @@ export function GearRecommendationSection({ typeKey }: { typeKey: string }) {
         )}
       </div>
 
-      {/* ポジション切り替えピル（診断結果と実際のポジションが違う選手・中1初心者に対応） */}
+      {/* ポジション・陣形切り替えピル（前衛・後衛・W前衛・W後衛・オールラウンド・シングラー・入門） */}
       <div className="gear-pills" role="group" aria-label="ポジションに合わせて切り替え">
-        {POSITIONS.map((p) => (
+        {ROLE_OPTIONS.map((p) => (
           <button
             key={p.value}
             type="button"
@@ -110,9 +128,16 @@ export function GearRecommendationSection({ typeKey }: { typeKey: string }) {
         ))}
       </div>
 
+      {activeRoleMeta?.formationTip && (
+        <p className="gear-formation-tip">
+          <b>{activeRoleMeta.label}の着眼点：</b>
+          {activeRoleMeta.formationTip}
+        </p>
+      )}
+
       <div className="gear-style-summary">
         <p className="gear-style-title">
-          <span className="gear-pos-tag">{style.position}</span>
+          <span className="gear-pos-tag">{pos === 'auto' ? style.position : activeRoleMeta?.label ?? style.position}</span>
           <b>{style.style_name}</b>
         </p>
         <p className="gear-tagline">{style.tagline}</p>

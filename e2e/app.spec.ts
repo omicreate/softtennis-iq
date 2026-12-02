@@ -304,8 +304,14 @@ test('タイプ診断：用具適合セクションが表示され、ポジシ�
   await expect(gear).toContainText('攻撃ポーチ型')
   await expect(gear.locator('.gear-pr-badge')).toHaveCount(0)
 
-  await gear.getByRole('button', { name: '後衛' }).click()
+  await gear.getByRole('button', { name: '後衛', exact: true }).click()
   await expect(gear).toContainText('カウンター配球型')
+
+  await gear.getByRole('button', { name: 'ダブル前衛' }).click()
+  await expect(gear).toContainText('ダブル前衛の着眼点')
+
+  await gear.getByRole('button', { name: 'シングラー' }).click()
+  await expect(gear).toContainText('シングラーの着眼点')
 
   await gear.getByRole('button', { name: '未定・入門' }).click()
   await expect(gear).toContainText('基本習得・前後衛兼用型')

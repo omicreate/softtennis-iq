@@ -3,6 +3,11 @@
 import { href } from '../../shell/route'
 import rawGearData from './gear-recommendations.json'
 import { isTypeKey, plainName } from './logic'
+import { ROLE_OPTIONS, VALID_POSITION_FILTERS, isPositionFilter, roleLabelOf } from './roles'
+import type { PositionFilter, RoleMeta } from './roles'
+
+export { ROLE_OPTIONS, VALID_POSITION_FILTERS, isPositionFilter, roleLabelOf }
+export type { PositionFilter, RoleMeta }
 
 export interface AffiliateLinks {
   affiliate_enabled: boolean
@@ -105,7 +110,6 @@ export interface GearDatabase {
 
 export const gearDb = rawGearData as GearDatabase
 
-export type PositionFilter = 'auto' | '前衛' | '後衛' | '未定'
 export type TensionTier = 'junior_beginner_or_female' | 'junior_standard' | 'high_school_power'
 
 export const TENSION_TIER_LABELS: Record<TensionTier, string> = {
@@ -139,14 +143,14 @@ export const TYPE_30_GEAR_MAP: Record<
 
   'mae-kou': { auto: 'front_attack_poach', front: 'front_attack_poach', back: 'back_power_drive' },
   'mae-neba': { auto: 'front_solid_block', front: 'front_solid_block', back: 'back_tenacious_lob' },
-  'mae-yomi': { auto: 'front_allround', front: 'front_allround', back: 'back_counter_control' },
-  'mae-pea': { auto: 'front_allround', front: 'front_allround', back: 'back_tenacious_lob' },
+  'mae-yomi': { auto: 'front_attack_poach', front: 'front_attack_poach', back: 'back_counter_control' },
+  'mae-pea': { auto: 'front_solid_block', front: 'front_solid_block', back: 'back_tenacious_lob' },
   'mae-kodawari': { auto: 'front_solid_block', front: 'front_solid_block', back: 'back_counter_control' },
 
   'pea-kou': { auto: 'front_attack_poach', front: 'front_attack_poach', back: 'back_power_drive' },
-  'pea-neba': { auto: 'back_tenacious_lob', front: 'front_allround', back: 'back_tenacious_lob' },
+  'pea-neba': { auto: 'back_tenacious_lob', front: 'front_solid_block', back: 'back_tenacious_lob' },
   'pea-yomi': { auto: 'front_allround', front: 'front_allround', back: 'back_counter_control' },
-  'pea-mae': { auto: 'front_allround', front: 'front_allround', back: 'back_counter_control' },
+  'pea-mae': { auto: 'front_attack_poach', front: 'front_attack_poach', back: 'back_counter_control' },
   'pea-kodawari': { auto: 'allround_starter', front: 'front_allround', back: 'back_counter_control' },
 
   'kodawari-kou': { auto: 'back_power_drive', front: 'front_attack_poach', back: 'back_power_drive' },
@@ -279,7 +283,18 @@ export function resolveMatchedStyle(
 
 export function resolveStyleIdForType(typeKey: string, position: PositionFilter = 'auto'): string {
   if (position === '未定') return 'allround_starter'
+  if (position === 'オールラウンド') return 'front_allround'
   const entry = TYPE_30_GEAR_MAP[typeKey]
+  if (position === 'ダブル前衛') {
+    return entry?.front === 'front_attack_poach' ? 'front_attack_poach' : 'front_allround'
+  }
+  if (position === 'ダブル後衛') {
+    if (typeKey.startsWith('kou-')) return 'back_power_drive'
+    return typeKey.includes('neba') ? 'back_tenacious_lob' : 'back_counter_control'
+  }
+  if (position === 'シングラー') {
+    return typeKey.includes('kou') ? 'back_power_drive' : 'back_counter_control'
+  }
   if (!entry) {
     if (position === '前衛') return 'front_allround'
     if (position === '後衛') return 'back_counter_control'
@@ -359,9 +374,11 @@ export function buildParentConsultationText(
   const tension = style.recommended_tension_lbs[tensionTier]
   const diagnosisUrl = `${cleanBase}?src=type_parent#/type/t/${typeKey}`
 
+  const label = position !== 'auto' ? roleLabelOf(position) : ''
+  const roleTag = label && label !== style.position && position !== '未定' ? `${label} / ` : ''
   return [
     '【ソフトテニスIQ タイプ診断・用具メモ】',
-    `診断タイプ：「${plainName(typeKey)}」（${style.position}・${style.style_name}）`,
+    `診断タイプ：「${plainName(typeKey)}」（${roleTag}${style.position}・${style.style_name}）`,
     '',
     '次のラケット・ガット張替えの参考メモ：',
     `■ ラケット特徴: ${style.recommended_racket_features.head_size} / ${style.recommended_racket_features.shaft_length}`,

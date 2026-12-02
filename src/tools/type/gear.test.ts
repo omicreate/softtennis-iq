@@ -3,7 +3,9 @@ import { AXES, TYPES } from './data'
 import { STYLE_INSIGHTS } from './insights'
 import {
   GEAR_CATALOG,
+  ROLE_OPTIONS,
   TYPE_30_GEAR_MAP,
+  VALID_POSITION_FILTERS,
   buildLineShareUrl,
   buildParentConsultationText,
   buildSingleGearMemoText,
@@ -17,7 +19,7 @@ import {
 } from './gear'
 
 describe('タイプ診断 × 用具適合レコメンド＆アプリ内商品紹介', () => {
-  it('30タイプすべてが7つのプレースタイルのいずれかに決定論で対応し、全7スタイルへ到達できる', () => {
+  it('30タイプすべてが全8ポジション・陣形で7つのプレースタイルのいずれかに決定論で対応し、全7スタイルへ到達できる', () => {
     const reached = new Set<string>()
     for (const a of AXES) {
       for (const b of AXES) {
@@ -25,7 +27,7 @@ describe('タイプ診断 × 用具適合レコメンド＆アプリ内商品紹
         const key = `${a}-${b}`
         expect(key in TYPES).toBe(true)
         expect(key in TYPE_30_GEAR_MAP).toBe(true)
-        for (const pos of ['auto', '前衛', '後衛', '未定'] as const) {
+        for (const pos of VALID_POSITION_FILTERS) {
           const style = resolvePlaystyleForType(key, pos)
           expect(style.recommended_strings.length).toBeGreaterThanOrEqual(3)
           reached.add(style.style_id)
@@ -33,6 +35,14 @@ describe('タイプ診断 × 用具適合レコメンド＆アプリ内商品紹
       }
     }
     expect(reached.size).toBe(7)
+    // 実戦陣形・ポジション別の整合確認
+    expect(resolvePlaystyleForType('mae-yomi', 'auto').style_id).toBe('front_attack_poach')
+    expect(resolvePlaystyleForType('mae-pea', 'auto').style_id).toBe('front_solid_block')
+    expect(resolvePlaystyleForType('kou-yomi', 'ダブル前衛').style_id).toBe('front_attack_poach')
+    expect(resolvePlaystyleForType('neba-yomi', 'ダブル後衛').style_id).toBe('back_tenacious_lob')
+    expect(resolvePlaystyleForType('yomi-pea', 'オールラウンド').style_id).toBe('front_allround')
+    expect(resolvePlaystyleForType('kou-neba', 'シングラー').style_id).toBe('back_power_drive')
+    expect(ROLE_OPTIONS.length).toBe(VALID_POSITION_FILTERS.length)
   })
 
   it('メーカーごとのサイズ表記（ヨネックス・ミズノ）の違いが定義されている', () => {

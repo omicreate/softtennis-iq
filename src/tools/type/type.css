@@ -724,3 +724,33 @@
   color: var(--mute);
   line-height: 1.55;
 }
+
+/* 診断入口のポジション・陣形セレクタ＆陣形別アドバイス */
+.type-role-picker {
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s3);
+  border-radius: var(--r-md, 10px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.type-role-label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--mute);
+}
+.type-role-pill {
+  min-height: 44px;
+}
+.gear-formation-tip {
+  font-size: var(--fs-xs);
+  color: var(--ink);
+  line-height: 1.6;
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r-sm, 8px);
+  background: color-mix(in srgb, var(--ball) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--ball) 32%, var(--line));
+}
+.gear-formation-tip b {
+  color: var(--ball);
+}

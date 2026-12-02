@@ -7,6 +7,8 @@ import { countEvent } from '../../shell/track'
 import { saveTypeCardImage } from './cardImage'
 import { AXES, AXIS_INFO, PAIR_NOTE, QUESTIONS, TIP, TYPES } from './data'
 import type { Axis } from './data'
+import { ROLE_OPTIONS, roleLabelOf } from './roles'
+import type { PositionFilter } from './roles'
 import { GearRecommendationSection } from './GearRecommendationSection'
 import { ECOSYSTEM_MISSIONS } from './insights'
 import { isTypeKey, matchOf, plainName, scoreOf } from './logic'
@@ -14,7 +16,7 @@ import type { TypeResult } from './logic'
 import { renderPairCardBlob } from './pairCardImage'
 import { allTypeEntries, analyzePair } from './pairCompat'
 import { RadarChart } from './RadarChart'
-import { loadLast, saveLast } from './storage'
+import { loadLast, loadRole, saveLast, saveRole } from './storage'
 import '../drill/drill.css'
 import './type.css'
 
@@ -56,7 +58,13 @@ export function Type({ view }: { view?: string }) {
 function Diagnosis() {
   const [picks, setPicks] = useState<number[] | null>(null)
   const [result, setResult] = useState<TypeResult | null>(null)
+  const [role, setRole] = useState<PositionFilter>(() => loadRole())
   const last = loadLast()
+
+  const handleRoleChange = (next: PositionFilter) => {
+    setRole(next)
+    saveRole(next)
+  }
 
   useEffect(() => {
     countEvent('softtennis-type', 'open')
@@ -75,7 +83,16 @@ function Diagnosis() {
     setPicks([])
   }
 
-  if (result) return <Result r={result} onRetry={() => (setResult(null), start())} />
+  if (result) {
+    return (
+      <Result
+        r={result}
+        role={role}
+        onRoleChange={handleRoleChange}
+        onRetry={() => (setResult(null), start())}
+      />
+    )
+  }
 
   if (picks === null) {
     return (
@@ -91,6 +108,22 @@ function Diagnosis() {
         <button type="button" className="btn btn-accent btn-block" onClick={start}>
           診断をはじめる
         </button>
+        <div className="type-role-picker">
+          <p className="type-role-label">あなたのポジション・陣形（任意・あとから変更可）</p>
+          <div className="gear-pills" role="group" aria-label="ポジション・陣形を選ぶ">
+            {ROLE_OPTIONS.filter((r) => r.value !== 'auto').map((r) => (
+              <button
+                key={r.value}
+                type="button"
+                className={`gear-pill type-role-pill ${role === r.value ? 'is-active' : ''}`}
+                aria-pressed={role === r.value}
+                onClick={() => handleRoleChange(role === r.value ? 'auto' : r.value)}
+              >
+                {r.label}
+              </button>
+            ))}
+          </div>
+        </div>
         {last && (
           <a className="btn btn-ghost btn-block" href={href('type', 't', last)}>
             前回の結果：{plainName(last)}
@@ -138,12 +171,25 @@ function Diagnosis() {
 }
 
 /** 診断の結果：見せ場は名前だけ。下に内訳・相性・ひとこと */
-function Result({ r, onRetry }: { r: TypeResult; onRetry: () => void }) {
+function Result({
+  r,
+  role,
+  onRoleChange,
+  onRetry,
+}: {
+  r: TypeResult
+  role: PositionFilter
+  onRoleChange: (next: PositionFilter) => void
+  onRetry: () => void
+}) {
   const t = TYPES[r.key]
+  const roleLabel = role !== 'auto' ? roleLabelOf(role) : null
   return (
     <main className="screen-body type-result">
       <section className="type-hero">
-        <p className="eyebrow">あなたのタイプ</p>
+        <p className="eyebrow">
+          あなたのタイプ{roleLabel ? `（${roleLabel}）` : ''}
+        </p>
         <h1 className="type-name type-reveal">
           <TypeName k={r.key} />
         </h1>
@@ -174,7 +220,7 @@ function Result({ r, onRetry }: { r: TypeResult; onRetry: () => void }) {
 
       <PairCompatSection myKey={r.key} />
 
-      <GearRecommendationSection typeKey={r.key} />
+      <GearRecommendationSection typeKey={r.key} role={role} onRoleChange={onRoleChange} />
 
       <ShareType k={r.key} result={r} />
       <button type="button" className="btn btn-quiet" onClick={onRetry}>
@@ -250,7 +296,7 @@ function TypeView({ k }: { k: string }) {
         <p className="type-aruaru">{t.aruaru}</p>
       </section>
       <Details k={k} main={a} />
-      <GearRecommendationSection typeKey={k} />
+      <GearRecommendationSection typeKey={k} persistRole={false} />
       <a className="btn btn-accent btn-block" href={href('type')}>
         自分のタイプを診断する
       </a>
