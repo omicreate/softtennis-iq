@@ -46,7 +46,13 @@ export function Quiz({ section, id }: { section: QuizSection; id?: string }) {
       {section === 'today' && <Today progress={progress} today={today} onAnswer={answer} />}
       {section === 'archive' &&
         (picked ? (
-          <QuestionCard key={picked.id} q={picked} label={`No.${picked.no}・${picked.category}`} onAnswer={(c) => answer(picked, c, false)} />
+          <QuestionCard
+            key={picked.id}
+            q={picked}
+            label={`No.${picked.no}・${picked.category}`}
+            onAnswer={(c) => answer(picked, c, false)}
+            footer={(correct) => <ShareQuestion q={picked} correct={correct} />}
+          />
         ) : (
           <Archive progress={progress} />
         ))}
@@ -207,22 +213,29 @@ function QuestionCard({
   )
 }
 
+async function shareTextAndUrl(title: string, text: string, url: string, copiedLabel: string): Promise<string> {
+  if (navigator.share) {
+    try {
+      await navigator.share({ title, text, url })
+      return ''
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'AbortError') return ''
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(`${text}\n${url}`)
+    return copiedLabel
+  } catch {
+    return `${text}\n${url}`
+  }
+}
+
 function ShareToday({ dateLabel, correct, streak }: { dateLabel: string; correct: boolean; streak: number }) {
   const [msg, setMsg] = useState('')
   const share = async () => {
     const url = `${location.origin}${location.pathname}?src=quiz_share#/quiz`
     const text = `ソフトテニスIQ 今日の1問（${dateLabel}）\n${correct ? '⭕ 正解' : '❌ 不正解'}${streak > 1 ? `　🔥連続${streak}日` : ''}\nキミは解ける？`
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: 'ソフトテニスIQ 局面クイズ', text, url })
-        return
-      }
-      await navigator.clipboard.writeText(`${text}\n${url}`)
-      setMsg('結果をコピーしました')
-    } catch (e) {
-      if (e instanceof DOMException && e.name === 'AbortError') return
-      setMsg(`${text}\n${url}`)
-    }
+    setMsg(await shareTextAndUrl('ソフトテニスIQ 局面クイズ', text, url, '結果をコピーしました'))
   }
   return (
     <div className="quiz-share">
@@ -235,46 +248,88 @@ function ShareToday({ dateLabel, correct, streak }: { dateLabel: string; correct
         <Share2 size={18} aria-hidden="true" />
         結果を友達に送る
       </button>
-      {msg && (
-        <p className="support-msg" role="status">
-          {msg}
-        </p>
-      )}
+      <p className="support-msg" role="status" hidden={!msg}>
+        {msg}
+      </p>
       <p className="hint">次の問題は、明日また出ます。</p>
+    </div>
+  )
+}
+
+function ShareQuestion({ q, correct }: { q: QuizQuestion; correct: boolean }) {
+  const [msg, setMsg] = useState('')
+  const share = async () => {
+    const url = `${location.origin}${location.pathname}?src=quiz_share#/quiz/archive/${q.id}`
+    const text = `ソフトテニスIQ 局面クイズ（No.${q.no}・${q.category}）\n「${q.question}」\n${correct ? '⭕ 正解！' : 'むずかしかった…'} キミは解ける？`
+    setMsg(
+      await shareTextAndUrl(
+        'ソフトテニスIQ 局面クイズ',
+        text,
+        url,
+        '問題のリンクをコピーしました（LINE等にそのまま貼れます）',
+      ),
+    )
+  }
+  return (
+    <div className="quiz-share">
+      <button type="button" className="btn btn-accent btn-block" onClick={share}>
+        <Share2 size={18} aria-hidden="true" />
+        この1問をペア・仲間に送る
+      </button>
+      <p className="support-msg" role="status" hidden={!msg}>
+        {msg}
+      </p>
     </div>
   )
 }
 
 function Archive({ progress }: { progress: QuizProgress }) {
   const [cat, setCat] = useState('')
+  const [unsolvedOnly, setUnsolvedOnly] = useState(false)
   const cats = categories(questions)
-  const list = [...questions].reverse().filter((q) => !cat || q.category === cat)
+  const catMatched = [...questions].reverse().filter((q) => !cat || q.category === cat)
+  const unsolvedCount = catMatched.filter((q) => !progress.solved[q.id]).length
+  const list = unsolvedOnly ? catMatched.filter((q) => !progress.solved[q.id]) : catMatched
   return (
     <main className="screen-body stack">
       <h1 className="section-title">過去の問題（{questions.length}問）</h1>
-      <div className="quiz-chips" role="group" aria-label="カテゴリで絞り込む">
+      <div className="quiz-chips" role="group" aria-label="絞り込み">
         {['', ...cats].map((c) => (
           <button key={c || 'all'} type="button" className="quiz-chip" aria-pressed={cat === c} onClick={() => setCat(c)}>
             {c || 'すべて'}
           </button>
         ))}
+        <button
+          type="button"
+          className="quiz-chip"
+          aria-pressed={unsolvedOnly}
+          onClick={() => setUnsolvedOnly((v) => !v)}
+        >
+          未挑戦のみ（{unsolvedCount}）
+        </button>
       </div>
-      <ul className="retry-list">
-        {list.map((q) => {
-          const s = progress.solved[q.id]
-          return (
-            <li key={q.id}>
-              <a className="retry quiz-item" href={href('quiz', 'archive', q.id)}>
-                <span className="retry-cat">
-                  No.{q.no}・{q.category}・{q.level}
-                </span>
-                <span className="retry-q">{q.question}</span>
-                {s && <span className={`quiz-mark ${s.correct ? 'ok' : 'ng'}`}>{s.correct ? '正解' : 'まちがい'}</span>}
-              </a>
-            </li>
-          )
-        })}
-      </ul>
+      {list.length === 0 ? (
+        <p className="empty" role="status">
+          この条件で未挑戦の問題はありません。
+        </p>
+      ) : (
+        <ul className="retry-list">
+          {list.map((q) => {
+            const s = progress.solved[q.id]
+            return (
+              <li key={q.id}>
+                <a className="retry quiz-item" href={href('quiz', 'archive', q.id)}>
+                  <span className="retry-cat">
+                    No.{q.no}・{q.category}・{q.level}
+                  </span>
+                  <span className="retry-q">{q.question}</span>
+                  {s && <span className={`quiz-mark ${s.correct ? 'ok' : 'ng'}`}>{s.correct ? '正解' : 'まちがい'}</span>}
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+      )}
     </main>
   )
 }

@@ -83,6 +83,12 @@
 .quiz-share .btn {
   width: 100%;
 }
+.quiz-share .support-msg {
+  width: 100%;
+  word-break: break-all;
+  white-space: pre-line;
+  font-size: var(--fs-xs);
+}
 
 .quiz-chips {
   display: flex;

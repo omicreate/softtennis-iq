@@ -192,8 +192,12 @@ test('局面クイズ：今日の1問を解くと正解の動きと理由が出�
   await expect(page.locator('.stat-row b').first()).toHaveText('1')
   await page.getByRole('link', { name: '過去の問題' }).click()
   await expect(page.locator('.quiz-mark')).toHaveCount(1)
+  await page.getByRole('button', { name: /未挑戦のみ/ }).click()
+  await expect(page.locator('.quiz-mark')).toHaveCount(0)
   await page.locator('.quiz-item').last().click()
   await expect(page.locator('.prompt')).toBeVisible()
+  await page.locator('.choice').first().click()
+  await expect(page.getByRole('button', { name: 'この1問をペア・仲間に送る' })).toBeVisible()
   await expectNoHorizontalScroll(page)
 })
 
