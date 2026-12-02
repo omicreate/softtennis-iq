@@ -841,3 +841,29 @@
     transform: none;
   }
 }
+
+/* ペア招待バナー＆招待導線 */
+.type-invite-card {
+  display: grid;
+  gap: 4px;
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-md, 10px);
+  background: color-mix(in srgb, var(--ball) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--ball) 45%, var(--line));
+}
+.type-invite-title {
+  font-size: var(--fs-md);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.type-invite-catch {
+  font-size: var(--fs-xs);
+  color: var(--mute);
+  line-height: 1.5;
+}
+.type-pair-invite {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s1);
+}

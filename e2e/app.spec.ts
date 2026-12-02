@@ -234,12 +234,36 @@ test('タイプ診断：12問に答えると結果が出て、相性のペアと
   await page.locator('.type-match').first().click()
   await expect(page).toHaveURL(/#\/type\/t\/[a-z]+-[a-z]+$/)
   await expect(page.locator('.type-name')).toBeVisible()
-  // 共有リンク（?src= 付き）でタイプ紹介が開く
+  // 共有リンク（?src= 付き）でタイプ紹介が開き、診断済みなら自分との相性も自動表示される
   await page.goto('./?src=type_share#/type/t/yomi-mae')
   await expect(page.locator('.type-name')).toHaveText('ポーチの狩人')
-  await expect(page.getByRole('link', { name: '自分のタイプを診断する' })).toBeVisible()
+  await expect(page.locator('.type-pair-card')).toBeVisible()
+  await expect(page.getByRole('link', { name: '自分のタイプを診断し直す' })).toBeVisible()
   // 知らないタイプは診断のはじめに戻る
   await page.goto('./#/type/t/xxx')
+  await expect(page.getByRole('button', { name: '診断をはじめる' })).toBeVisible()
+  await expectNoHorizontalScroll(page)
+
+  // ペア招待リンク：診断済みなら即相性カード表示、同タイプ見出し＆不正キーは通常診断へフォールバック
+  await page.goto(`./#/type/pair/${last}`)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('と相性チェック')
+  await expect(page.getByRole('heading', { name: '同じタイプ同士の相性' })).toBeVisible()
+  await page.goto('./#/type/pair/yomi-mae')
+  await expect(page.locator('.type-invite-card')).toContainText('ポーチの狩人')
+  await expect(page.locator('.type-pair-card')).toBeVisible()
+  await expectNoHorizontalScroll(page)
+  await page.goto('./#/type/pair/invalid-key')
+  await expect(page.getByRole('button', { name: '診断をはじめる' })).toBeVisible()
+
+  // ペア招待リンク（未診断ユーザー）：12問回答後に招待ペアとの相性結果が自動表示され、←で通常診断へリセットされる
+  await page.evaluate(() => localStorage.removeItem('stiq-type-v1'))
+  await page.goto('./#/type/pair/yomi-mae')
+  await expect(page.locator('.type-invite-card')).toContainText('ポーチの狩人')
+  await page.getByRole('button', { name: '1分で診断して2人の相性を見る' }).click()
+  for (let i = 0; i < 12; i++) await page.locator('.choices .choice').nth(i % 4).click()
+  await expect(page.getByRole('heading', { name: '招待ペアとの相性結果' })).toBeVisible()
+  await expect(page.locator('.type-pair-card')).toBeVisible()
+  await page.getByRole('link', { name: '診断へ戻る' }).click()
   await expect(page.getByRole('button', { name: '診断をはじめる' })).toBeVisible()
   await expectNoHorizontalScroll(page)
 

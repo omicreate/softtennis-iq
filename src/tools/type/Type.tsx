@@ -35,32 +35,39 @@ function TypeName({ k }: { k: string }) {
   )
 }
 
-export function Type({ view }: { view?: string }) {
+export function Type({ view, partner }: { view?: string; partner?: string }) {
   const isCatalog = view === 'all'
   const shown = !isCatalog && isTypeKey(view) ? view : undefined
+  const invitedBy = !isCatalog && !shown && isTypeKey(partner) ? partner : undefined
   return (
     <div className="screen drill type">
       <header className="appbar">
         <a
           className="icon-btn"
-          href={shown || isCatalog ? href('type') : href()}
-          aria-label={shown || isCatalog ? '診断へ戻る' : 'ホームへ戻る'}
+          href={shown || isCatalog || invitedBy ? href('type') : href()}
+          aria-label={shown || isCatalog || invitedBy ? '診断へ戻る' : 'ホームへ戻る'}
         >
           <ChevronLeft size={24} />
         </a>
         <div className="appbar-title">
           <span className="brandmark" aria-hidden="true" />
-          {isCatalog ? '全30タイプ図鑑' : 'タイプ診断'}
+          {isCatalog ? '全30タイプ図鑑' : invitedBy ? 'ペア相性チェック' : 'タイプ診断'}
         </div>
       </header>
       <PrivacyNotice inline />
-      {isCatalog ? <TypeCatalog /> : shown ? <TypeView k={shown} /> : <Diagnosis />}
+      {isCatalog ? (
+        <TypeCatalog />
+      ) : shown ? (
+        <TypeView k={shown} />
+      ) : (
+        <Diagnosis key={invitedBy ?? 'solo'} invitedBy={invitedBy} />
+      )}
     </div>
   )
 }
 
 /** 診断の本体：はじめ → 12問 → 結果 */
-function Diagnosis() {
+function Diagnosis({ invitedBy }: { invitedBy?: string }) {
   const [picks, setPicks] = useState<number[] | null>(null)
   const [result, setResult] = useState<TypeResult | null>(null)
   const [role, setRole] = useState<PositionFilter>(() => loadRole())
@@ -95,41 +102,82 @@ function Diagnosis() {
         role={role}
         onRoleChange={handleRoleChange}
         onRetry={() => (setResult(null), start())}
+        initialPartnerKey={invitedBy}
       />
     )
   }
 
   if (picks === null) {
+    const isInstantPair = Boolean(invitedBy && last)
     return (
       <main className="screen-body type-intro">
-        <p className="eyebrow">SOFT TENNIS TYPE</p>
-        <h1 className="type-title">
-          <span className="nb">あなたの</span>
-          <span className="nb">プレースタイルは、</span>
-          <span className="nb">30タイプの</span>
-          <span className="nb">どれ？</span>
-        </h1>
-        <p className="type-lead">12問・1分。攻め・ねばり・読み・前へ・ペア力・こだわりの6つから、あなたのタイプと相性のいいペアが分かります。</p>
-        <button type="button" className="btn btn-accent btn-block" onClick={start}>
-          診断をはじめる
-        </button>
-        <div className="type-role-picker">
-          <p className="type-role-label">あなたのポジション・陣形（任意・あとから変更可）</p>
-          <div className="gear-pills" role="group" aria-label="ポジション・陣形を選ぶ">
-            {ROLE_OPTIONS.filter((r) => r.value !== 'auto').map((r) => (
-              <button
-                key={r.value}
-                type="button"
-                className={`gear-pill type-role-pill ${role === r.value ? 'is-active' : ''}`}
-                aria-pressed={role === r.value}
-                onClick={() => handleRoleChange(role === r.value ? 'auto' : r.value)}
-              >
-                {r.label}
-              </button>
-            ))}
-          </div>
-        </div>
-        {last && (
+        {invitedBy && (
+          <section className="type-invite-card" aria-label="相性チェック対象タイプ">
+            <p className="eyebrow">PAIR CHECK</p>
+            {isInstantPair ? (
+              <h1 className="type-invite-title">
+                <span className="nb">「{plainName(invitedBy)}」</span>
+                <span className="nb">と相性チェック</span>
+              </h1>
+            ) : (
+              <p className="type-invite-title">
+                <span className="nb">「{plainName(invitedBy)}」</span>
+                <span className="nb">と相性チェック</span>
+              </p>
+            )}
+            <p className="type-invite-catch">{TYPES[invitedBy].catch}</p>
+          </section>
+        )}
+        {invitedBy && last ? (
+          <>
+            <PairCompatSection
+              myKey={last}
+              initialPartnerKey={invitedBy}
+              heading={
+                last === invitedBy ? '同じタイプ同士の相性' : `あなた（${plainName(last)}）との相性`
+              }
+              hideInvite
+            />
+            <button type="button" className="btn btn-ghost btn-block" onClick={start}>
+              もう一度診断して相性を比べ直す
+            </button>
+          </>
+        ) : (
+          <>
+            <p className="eyebrow">SOFT TENNIS TYPE</p>
+            <h1 className="type-title">
+              <span className="nb">あなたの</span>
+              <span className="nb">プレースタイルは、</span>
+              <span className="nb">30タイプの</span>
+              <span className="nb">どれ？</span>
+            </h1>
+            <p className="type-lead">
+              {invitedBy
+                ? '12問・1分で診断すると、2人のコンビ相性とペア相性カードがすぐに出ます。'
+                : '12問・1分。攻め・ねばり・読み・前へ・ペア力・こだわりの6つから、あなたのタイプと相性のいいペアが分かります。'}
+            </p>
+            <button type="button" className="btn btn-accent btn-block" onClick={start}>
+              {invitedBy ? '1分で診断して2人の相性を見る' : '診断をはじめる'}
+            </button>
+            <div className="type-role-picker">
+              <p className="type-role-label">あなたのポジション・陣形（任意・あとから変更可）</p>
+              <div className="gear-pills" role="group" aria-label="ポジション・陣形を選ぶ">
+                {ROLE_OPTIONS.filter((r) => r.value !== 'auto').map((r) => (
+                  <button
+                    key={r.value}
+                    type="button"
+                    className={`gear-pill type-role-pill ${role === r.value ? 'is-active' : ''}`}
+                    aria-pressed={role === r.value}
+                    onClick={() => handleRoleChange(role === r.value ? 'auto' : r.value)}
+                  >
+                    {r.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
+        {last && !invitedBy && (
           <a className="btn btn-ghost btn-block" href={href('type', 't', last)}>
             前回の結果：{plainName(last)}
           </a>
@@ -185,11 +233,13 @@ function Result({
   role,
   onRoleChange,
   onRetry,
+  initialPartnerKey,
 }: {
   r: TypeResult
   role: PositionFilter
   onRoleChange: (next: PositionFilter) => void
   onRetry: () => void
+  initialPartnerKey?: string
 }) {
   const t = TYPES[r.key]
   const roleLabel = role !== 'auto' ? roleLabelOf(role) : null
@@ -205,6 +255,14 @@ function Result({
         <p className="type-catch">{t.catch}</p>
         <p className="type-aruaru">{t.aruaru}</p>
       </section>
+
+      {initialPartnerKey && (
+        <PairCompatSection
+          myKey={r.key}
+          initialPartnerKey={initialPartnerKey}
+          heading="招待ペアとの相性結果"
+        />
+      )}
 
       <section className="type-block">
         <h2>6つの項目</h2>
@@ -227,7 +285,7 @@ function Result({
 
       <Details k={r.key} main={r.main} />
 
-      <PairCompatSection myKey={r.key} />
+      {!initialPartnerKey && <PairCompatSection myKey={r.key} />}
 
       <GearRecommendationSection typeKey={r.key} role={role} onRoleChange={onRoleChange} />
 
@@ -296,6 +354,7 @@ function Details({ k, main }: { k: string; main: Axis }) {
 function TypeView({ k }: { k: string }) {
   const t = TYPES[k]
   const [a, b] = k.split('-') as [Axis, Axis]
+  const last = loadLast()
   return (
     <main className="screen-body type-result">
       <section className="type-hero">
@@ -308,10 +367,18 @@ function TypeView({ k }: { k: string }) {
         <p className="type-catch">{t.catch}</p>
         <p className="type-aruaru">{t.aruaru}</p>
       </section>
+      {last && (
+        <PairCompatSection
+          myKey={last}
+          initialPartnerKey={k}
+          heading={last === k ? '同じタイプ同士の相性' : `あなた（${plainName(last)}）との相性`}
+          hideInvite
+        />
+      )}
       <Details k={k} main={a} />
       <GearRecommendationSection typeKey={k} persistRole={false} />
-      <a className="btn btn-accent btn-block" href={href('type')}>
-        自分のタイプを診断する
+      <a className="btn btn-accent btn-block" href={last ? href('type') : href('type', 'pair', k)}>
+        {last ? '自分のタイプを診断し直す' : '1分で診断してこのタイプと相性を見る'}
       </a>
       <a className="btn btn-ghost btn-block" href={href('type', 'all')}>
         <BookOpen size={17} aria-hidden="true" />
@@ -406,12 +473,56 @@ function TypeCatalog() {
   )
 }
 
-function PairCompatSection({ myKey }: { myKey: string }) {
+function PairCompatSection({
+  myKey,
+  initialPartnerKey,
+  heading = '実際のペアと相性チェック',
+  hideInvite = false,
+}: {
+  myKey: string
+  initialPartnerKey?: string
+  heading?: string
+  hideInvite?: boolean
+}) {
   const entries = allTypeEntries()
-  const [partnerKey, setPartnerKey] = useState('')
+  const [partnerKey, setPartnerKey] = useState(initialPartnerKey ?? '')
   const [pairImgMsg, setPairImgMsg] = useState('')
+  const [inviteMsg, setInviteMsg] = useState('')
   const [savingPair, setSavingPair] = useState(false)
   const analysis = partnerKey ? analyzePair(myKey, partnerKey) : null
+
+  useEffect(() => {
+    if (initialPartnerKey !== undefined) {
+      setPartnerKey(initialPartnerKey)
+      setPairImgMsg('')
+    }
+  }, [initialPartnerKey])
+
+  const shareInvite = async () => {
+    countEvent('softtennis-type', 'share')
+    const url = `${location.origin}${location.pathname}?src=type_pair#/type/pair/${myKey}`
+    const text = `ソフトテニス ペア相性チェック！\n私は「${plainName(myKey)}」タイプでした。\n1分で診断すると2人の相性とコンビカードが出るよ！`
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'ソフトテニスIQ ペア相性チェック', text, url })
+        setInviteMsg('ペア招待リンクを共有しました')
+        return
+      } catch (e) {
+        if (e instanceof DOMException && e.name === 'AbortError') return
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(`${text}\n${url}`)
+      setInviteMsg('ペア招待リンクをコピーしました（LINE等にそのまま貼れます）')
+    } catch {
+      setInviteMsg(url)
+    }
+  }
+
+  const activeHeading =
+    partnerKey && initialPartnerKey && partnerKey === initialPartnerKey
+      ? heading
+      : '実際のペアと相性チェック'
 
   const savePairCard = async () => {
     if (!partnerKey || savingPair) return
@@ -454,7 +565,7 @@ function PairCompatSection({ myKey }: { myKey: string }) {
     <section className="type-block type-pair-check">
       <h2>
         <Users size={14} aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 6 }} />
-        実際のペアと相性チェック
+        {activeHeading}
       </h2>
       <p className="type-note">ペアの診断結果を選ぶと、2人のコンビの強みと意識したい1点が分かります。</p>
       <label className="type-pair-label">
@@ -496,6 +607,23 @@ function PairCompatSection({ myKey }: { myKey: string }) {
           {pairImgMsg && (
             <p className="support-msg" role="status">
               {pairImgMsg}
+            </p>
+          )}
+        </div>
+      )}
+      {!hideInvite && (
+        <div className="type-pair-invite">
+          <button
+            type="button"
+            className="btn btn-ghost btn-block"
+            onClick={shareInvite}
+          >
+            <Share2 size={16} aria-hidden="true" />
+            ペアに招待リンクを送る
+          </button>
+          {inviteMsg && (
+            <p className="support-msg" role="status">
+              {inviteMsg}
             </p>
           )}
         </div>
