@@ -754,3 +754,90 @@
 .gear-formation-tip b {
   color: var(--ball);
 }
+
+/* 全30タイプ図鑑 */
+.type-catalog {
+  display: grid;
+  gap: var(--s4);
+  padding-bottom: var(--s6);
+}
+.type-catalog-head {
+  display: grid;
+  gap: var(--s2);
+  padding-top: var(--s2);
+}
+.type-catalog-head h1 {
+  font-size: var(--fs-2xl);
+  font-weight: 900;
+}
+.type-catalog-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s2);
+}
+.type-catalog-card {
+  display: grid;
+  gap: 5px;
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-md, 10px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.16s, background-color 0.16s, transform 0.16s;
+}
+.type-catalog-card:hover {
+  background: var(--surface-2);
+  border-color: color-mix(in srgb, var(--ball) 45%, var(--line));
+  transform: translateY(-1px);
+}
+.type-catalog-card.is-mine {
+  border-color: var(--ball);
+  background: color-mix(in srgb, var(--ball) 10%, var(--surface));
+}
+.type-catalog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+.type-catalog-axes {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--ball);
+}
+.type-catalog-mine {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--bg);
+  background: var(--ball);
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+}
+.type-catalog-name {
+  font-size: var(--fs-md);
+  font-weight: 900;
+  line-height: 1.3;
+}
+.type-catalog-catch {
+  font-size: var(--fs-xs);
+  color: var(--mute);
+  line-height: 1.5;
+}
+.type-catalog-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--mute);
+  margin-top: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .type-catalog-card {
+    transition: none;
+    transform: none;
+  }
+}

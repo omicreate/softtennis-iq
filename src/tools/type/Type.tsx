@@ -1,4 +1,4 @@
-import { ChevronLeft, Download, RotateCcw, Share2, Users } from 'lucide-react'
+import { BookOpen, ChevronLeft, ChevronRight, Download, RotateCcw, Share2, Users } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { PrivacyNotice } from '../../shell/PrivacyNotice'
 import { href } from '../../shell/route'
@@ -36,20 +36,25 @@ function TypeName({ k }: { k: string }) {
 }
 
 export function Type({ view }: { view?: string }) {
-  const shown = isTypeKey(view) ? view : undefined
+  const isCatalog = view === 'all'
+  const shown = !isCatalog && isTypeKey(view) ? view : undefined
   return (
     <div className="screen drill type">
       <header className="appbar">
-        <a className="icon-btn" href={shown ? href('type') : href()} aria-label={shown ? '診断へ戻る' : 'ホームへ戻る'}>
+        <a
+          className="icon-btn"
+          href={shown || isCatalog ? href('type') : href()}
+          aria-label={shown || isCatalog ? '診断へ戻る' : 'ホームへ戻る'}
+        >
           <ChevronLeft size={24} />
         </a>
         <div className="appbar-title">
           <span className="brandmark" aria-hidden="true" />
-          タイプ診断
+          {isCatalog ? '全30タイプ図鑑' : 'タイプ診断'}
         </div>
       </header>
       <PrivacyNotice inline />
-      {shown ? <TypeView k={shown} /> : <Diagnosis />}
+      {isCatalog ? <TypeCatalog /> : shown ? <TypeView k={shown} /> : <Diagnosis />}
     </div>
   )
 }
@@ -129,6 +134,10 @@ function Diagnosis() {
             前回の結果：{plainName(last)}
           </a>
         )}
+        <a className="btn btn-ghost btn-block" href={href('type', 'all')}>
+          <BookOpen size={17} aria-hidden="true" />
+          全30タイプ図鑑を見る
+        </a>
         <p className="type-note">遊びの診断です。実力や性格を測るものではありません。答えと結果はどこにも送りません（数えるのは回数だけ）。</p>
       </main>
     )
@@ -223,6 +232,10 @@ function Result({
       <GearRecommendationSection typeKey={r.key} role={role} onRoleChange={onRoleChange} />
 
       <ShareType k={r.key} result={r} />
+      <a className="btn btn-ghost btn-block" href={href('type', 'all')}>
+        <BookOpen size={17} aria-hidden="true" />
+        他の29タイプも見る（30タイプ図鑑）
+      </a>
       <button type="button" className="btn btn-quiet" onClick={onRetry}>
         <RotateCcw size={16} aria-hidden="true" />
         もう一度診断する
@@ -300,7 +313,95 @@ function TypeView({ k }: { k: string }) {
       <a className="btn btn-accent btn-block" href={href('type')}>
         自分のタイプを診断する
       </a>
+      <a className="btn btn-ghost btn-block" href={href('type', 'all')}>
+        <BookOpen size={17} aria-hidden="true" />
+        全30タイプ図鑑を見る
+      </a>
       <p className="type-note">遊びの診断です。実力や性格を測るものではありません。</p>
+    </main>
+  )
+}
+
+/** 全30タイプ図鑑（主軸フィルタ＋自分の診断タイプ強調＋詳細遷移） */
+function TypeCatalog() {
+  const [axisFilter, setAxisFilter] = useState<'all' | Axis>('all')
+  const myTypeKey = loadLast()
+  const entries = allTypeEntries()
+  const visible =
+    axisFilter === 'all'
+      ? entries
+      : entries.filter((e) => e.key.startsWith(`${axisFilter}-`))
+
+  return (
+    <main className="screen-body type-catalog">
+      <section className="type-catalog-head">
+        <p className="eyebrow">30 PLAYSTYLE TYPES</p>
+        <h1>全30タイプ図鑑</h1>
+        <p className="type-note">
+          1位×2位の組み合わせで決まる全30タイプ。タップすると相性のいいペア・用具ガイドが見られます。
+        </p>
+      </section>
+
+      <div className="gear-pills" role="group" aria-label="1位の項目で絞り込む">
+        <button
+          type="button"
+          className={`gear-pill type-role-pill ${axisFilter === 'all' ? 'is-active' : ''}`}
+          aria-pressed={axisFilter === 'all'}
+          onClick={() => setAxisFilter('all')}
+        >
+          すべて ({entries.length})
+        </button>
+        {AXES.map((ax) => {
+          const count = entries.filter((e) => e.key.startsWith(`${ax}-`)).length
+          return (
+            <button
+              key={ax}
+              type="button"
+              className={`gear-pill type-role-pill ${axisFilter === ax ? 'is-active' : ''}`}
+              aria-pressed={axisFilter === ax}
+              onClick={() => setAxisFilter(ax)}
+            >
+              {AXIS_INFO[ax].name} ({count})
+            </button>
+          )
+        })}
+      </div>
+
+      <ul className="type-catalog-grid" role="list">
+        {visible.map((entry) => {
+          const [a, b] = entry.key.split('-') as [Axis, Axis]
+          const isMine = entry.key === myTypeKey
+          return (
+            <li key={entry.key}>
+              <a
+                className={`type-catalog-card ${isMine ? 'is-mine' : ''}`}
+                href={href('type', 't', entry.key)}
+              >
+                <div className="type-catalog-top">
+                  <span className="type-catalog-axes">
+                    {AXIS_INFO[a].name} × {AXIS_INFO[b].name}
+                  </span>
+                  {isMine && (
+                    <span className="type-catalog-mine">
+                      あなた<span className="sr-only">の診断タイプ</span>
+                    </span>
+                  )}
+                </div>
+                <b className="type-catalog-name">{entry.name}</b>
+                <p className="type-catalog-catch">{entry.catch}</p>
+                <span className="type-catalog-more" aria-hidden="true">
+                  詳細・用具を見る
+                  <ChevronRight size={15} />
+                </span>
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+
+      <a className="btn btn-accent btn-block" href={href('type')}>
+        約1分で自分のタイプを診断する
+      </a>
     </main>
   )
 }

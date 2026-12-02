@@ -93,7 +93,7 @@ function Page({ route }: { route: string[] }) {
   }
 
   if (tool === 'type') {
-    return <Type view={section === 't' ? sub : undefined} />
+    return <Type view={section === 't' ? sub : section === 'all' ? 'all' : undefined} />
   }
 
   if (tool === 'drill') {

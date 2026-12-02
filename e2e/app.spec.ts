@@ -242,6 +242,15 @@ test('タイプ診断：12問に答えると結果が出て、相性のペアと
   await page.goto('./#/type/t/xxx')
   await expect(page.getByRole('button', { name: '診断をはじめる' })).toBeVisible()
   await expectNoHorizontalScroll(page)
+
+  // 全30タイプ図鑑：30件表示・主軸フィルタ・詳細遷移
+  await page.goto('./#/type/all')
+  await expect(page.locator('.type-catalog-card')).toHaveCount(30)
+  await page.getByRole('button', { name: '攻め (5)' }).click()
+  await expect(page.locator('.type-catalog-card')).toHaveCount(5)
+  await page.locator('.type-catalog-card').first().click()
+  await expect(page).toHaveURL(/#\/type\/t\/kou-/)
+  await expectNoHorizontalScroll(page)
 })
 
 test('タイプ診断：計測のお知らせは画面の中に出て、ボタンに重ならない', async ({ page }) => {
