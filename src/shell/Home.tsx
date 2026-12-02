@@ -1,4 +1,4 @@
-import { ArrowUpRight, ChevronRight, Sparkles } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, ChevronRight, ShieldCheck, Sparkles, Users } from 'lucide-react'
 import { DRILL_QUESTION_COUNT } from '../tools/drill/meta'
 import { loadProgress } from '../tools/drill/storage'
 import { TYPES } from '../tools/type/data'
@@ -192,6 +192,29 @@ export function Home() {
             <br />
             コートの外でも。
           </h1>
+          <p className="home-hero-lead">
+            タイプ診断・陣形・戦術クイズ・ルール・試合分析を1つに。
+          </p>
+          <ul className="home-trust-pills" role="list" aria-label="アプリの特長">
+            <li>
+              <CheckCircle2 size={14} aria-hidden="true" />
+              完全無料
+            </li>
+            <li>
+              <CheckCircle2 size={14} aria-hidden="true" />
+              登録不要
+            </li>
+            <li>
+              <CheckCircle2 size={14} aria-hidden="true" />
+              オフラインOK
+            </li>
+          </ul>
+          {!lastTypeKey && (
+            <a className="btn btn-accent home-hero-cta" href={href('type')}>
+              <Sparkles size={17} aria-hidden="true" />
+              まずは約1分でタイプ診断をはじめる
+            </a>
+          )}
         </section>
 
         {lastTypeKey && lastType && (
@@ -237,6 +260,38 @@ export function Home() {
             )
           })}
         </ul>
+
+        <section className="home-lp" aria-labelledby="home-lp-title">
+          <h2 id="home-lp-title" className="eyebrow">
+            ソフトテニスIQでできること
+          </h2>
+          <div className="home-lp-cases">
+            <div className="home-lp-card">
+              <span className="home-lp-kicker">
+                <Sparkles size={14} aria-hidden="true" />
+                選手1人で
+              </span>
+              <h3>通学中・家で1日3分の戦術トレ</h3>
+              <p>タイプ診断と用具確認から、局面クイズ・ルールドリルまでスマホ1台で完結。</p>
+            </div>
+            <div className="home-lp-card">
+              <span className="home-lp-kicker">
+                <Users size={14} aria-hidden="true" />
+                ペアで作戦会議
+              </span>
+              <h3>画像共有で3本目の狙いを揃える</h3>
+              <p>ペア相性カードや陣形ラボの作戦図をLINEで送り合い、試合前の意思統一に活用。</p>
+            </div>
+            <div className="home-lp-card">
+              <span className="home-lp-kicker">
+                <ShieldCheck size={14} aria-hidden="true" />
+                安心の設計
+              </span>
+              <h3>競技規則準拠・メーカー中立</h3>
+              <p>スコアや記録は端末内のみ保存（利用回数のみ匿名計測）。すべてのメーカーを公平に扱い、部活配布も安心。</p>
+            </div>
+          </div>
+        </section>
 
         <section className="stakeholders" aria-labelledby="stakeholders-title">
           <h2 id="stakeholders-title" className="eyebrow">

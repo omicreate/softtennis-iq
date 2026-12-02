@@ -14,13 +14,82 @@
 .home-hero {
   padding-top: var(--s4);
   display: grid;
-  gap: var(--s2);
+  gap: var(--s3);
   animation: stiq-rise 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .home-hero h1 {
   font-size: var(--fs-2xl);
   font-weight: 900;
   letter-spacing: -0.01em;
+}
+.home-hero-lead {
+  font-size: var(--fs-sm);
+  color: var(--mute);
+  line-height: 1.6;
+}
+.home-trust-pills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.home-trust-pills li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 4px 10px;
+}
+.home-trust-pills svg {
+  color: var(--ball);
+}
+.home-hero-cta {
+  width: 100%;
+  min-height: 48px;
+}
+
+/* ハイブリッドLP：利用シーン＆信頼セクション */
+.home-lp {
+  display: grid;
+  gap: var(--s3);
+}
+.home-lp-cases {
+  display: grid;
+  gap: var(--s2);
+}
+.home-lp-card {
+  padding: var(--s4);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 6px;
+}
+.home-lp-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--ball);
+}
+.home-lp-card h3 {
+  font-size: var(--fs-md);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.home-lp-card p {
+  font-size: var(--fs-xs);
+  color: var(--mute);
+  line-height: 1.6;
 }
 
 /* パーソナル診断ハブ（診断済みユーザー向けエコシステム導線） */
