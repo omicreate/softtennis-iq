@@ -136,6 +136,15 @@
   font-size: var(--fs-xs);
   padding: 0 var(--s3);
 }
+.my-type-invite {
+  grid-column: 1 / -1;
+}
+.my-type-msg {
+  font-size: var(--fs-xs);
+  color: var(--ball);
+  word-break: break-all;
+  line-height: 1.45;
+}
 
 .tool-list {
   list-style: none;

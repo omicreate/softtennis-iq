@@ -1,4 +1,5 @@
-import { ArrowUpRight, CheckCircle2, ChevronRight, ShieldCheck, Sparkles, Users } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, ChevronRight, Share2, ShieldCheck, Sparkles, Users } from 'lucide-react'
+import { useState } from 'react'
 import { DRILL_QUESTION_COUNT } from '../tools/drill/meta'
 import { loadProgress } from '../tools/drill/storage'
 import { TYPES } from '../tools/type/data'
@@ -7,6 +8,7 @@ import { loadLast } from '../tools/type/storage'
 import { href } from './route'
 import { Support } from './Support'
 import { tools, type ToolId } from './tools'
+import { countEvent } from './track'
 import './home.css'
 
 /** 各ツールのカードに載せるカスタムSVGビジュアル（統一されたナイター・ハイテク戦術デザイン） */
@@ -175,6 +177,29 @@ export const ASOBI_URL = 'https://omicreate.github.io/softtennis-asobi/?src=st_i
 export function Home() {
   const lastTypeKey = loadLast()
   const lastType = lastTypeKey ? TYPES[lastTypeKey] : null
+  const [inviteMsg, setInviteMsg] = useState('')
+
+  const sharePairInvite = async () => {
+    if (!lastTypeKey) return
+    countEvent('softtennis-type', 'share')
+    const url = `${location.origin}${location.pathname}?src=home_pair#/type/pair/${lastTypeKey}`
+    const text = `ソフトテニス ペア相性チェック！\n私は「${plainName(lastTypeKey)}」タイプでした。\n1分で診断すると2人の相性とコンビカードが出るよ！`
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'ソフトテニスIQ ペア相性チェック', text, url })
+        setInviteMsg('ペア招待リンクを共有しました')
+        return
+      } catch (e) {
+        if (e instanceof DOMException && e.name === 'AbortError') return
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(`${text}\n${url}`)
+      setInviteMsg('ペア招待リンクをコピーしました（LINE等にそのまま貼れます）')
+    } catch {
+      setInviteMsg(url)
+    }
+  }
 
   return (
     <div className="screen home">
@@ -234,7 +259,18 @@ export function Home() {
               <a className="btn btn-ghost my-type-btn" href={href('jinkei')}>
                 陣形ラボで試す
               </a>
+              <button
+                type="button"
+                className="btn btn-ghost my-type-btn my-type-invite"
+                onClick={sharePairInvite}
+              >
+                <Share2 size={15} aria-hidden="true" />
+                ペアに相性招待リンクを送る
+              </button>
             </div>
+            <p className="my-type-msg" role="status" hidden={!inviteMsg}>
+              {inviteMsg}
+            </p>
           </section>
         )}
 
