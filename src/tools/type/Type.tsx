@@ -83,11 +83,36 @@ function Diagnosis({ invitedBy }: { invitedBy?: string }) {
   }, [])
 
   useEffect(() => {
-    if (result) {
-      saveLast(result.key)
-      countEvent('softtennis-type', 'finish')
+    if (!invitedBy || !loadLast()) return
+    let disposed = false
+    let cancel: (() => void) | undefined
+    void import('./confetti')
+      .then((m) => {
+        if (!disposed) cancel = m.burstConfetti('pair')
+      })
+      .catch(() => {})
+    return () => {
+      disposed = true
+      cancel?.()
     }
-  }, [result])
+  }, [invitedBy])
+
+  useEffect(() => {
+    if (!result) return
+    saveLast(result.key)
+    countEvent('softtennis-type', 'finish')
+    let disposed = false
+    let cancel: (() => void) | undefined
+    void import('./confetti')
+      .then((m) => {
+        if (!disposed) cancel = m.burstConfetti(invitedBy ? 'pair' : 'normal')
+      })
+      .catch(() => {})
+    return () => {
+      disposed = true
+      cancel?.()
+    }
+  }, [result, invitedBy])
 
   // はじめた回数は、やり直しも含めて毎回数える（開いた回数は同じタブで1回なので、完了と比べられるように）
   const start = () => {
