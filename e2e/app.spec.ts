@@ -469,4 +469,137 @@ test('エコシステム連携 Wave 1〜2：ホーム診断バナー・クイズ
   await expectNoHorizontalScroll(page)
 })
 
+const MOCK_VOICE_CURRENT = {
+  wk: '2026-12-14',
+  question: {
+    id: 'indoor_surface',
+    title: '冬のコート、一番多いのは？',
+    options: [
+      { id: 'gym_wood', label: '体育館（木の床）' },
+      { id: 'indoor_omni', label: '室内オムニ' },
+      { id: 'indoor_hard', label: '室内ハード' },
+      { id: 'outdoor', label: '屋外のまま' },
+      { id: 'other', label: 'その他' },
+    ],
+  },
+  followups: {
+    region: {
+      title: '住んでいる地方は？',
+      options: [
+        { id: 'hokkaido', label: '北海道' },
+        { id: 'tohoku', label: '東北' },
+        { id: 'kanto', label: '関東' },
+        { id: 'chubu', label: '中部' },
+        { id: 'kinki', label: '近畿' },
+        { id: 'chugoku', label: '中国' },
+        { id: 'shikoku', label: '四国' },
+        { id: 'kyushu_okinawa', label: '九州・沖縄' },
+        { id: 'overseas', label: '海外' },
+      ],
+    },
+    free_worry: {
+      title: 'いま一番困っている場面を一言で（任意・40字まで）',
+      maxLen: 40,
+    },
+  },
+}
+
+test('今週の1問アンケート：サーバー取得→1タップで送り、地方も追加でき、回答済みなら再表示されない', async ({ page }) => {
+  const posted: Array<Record<string, unknown>> = []
+  await page.route('https://stiq-voice.omicreate-stiq.workers.dev/**', async (route) => {
+    const cors = {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
+    }
+    if (route.request().method() === 'OPTIONS') {
+      await route.fulfill({ status: 204, headers: cors })
+      return
+    }
+    if (route.request().method() === 'GET') {
+      await route.fulfill({
+        status: 200,
+        headers: { ...cors, 'Content-Type': 'application/json' },
+        body: JSON.stringify(MOCK_VOICE_CURRENT),
+      })
+      return
+    }
+    const raw = route.request().postData()
+    if (raw) posted.push(JSON.parse(raw) as Record<string, unknown>)
+    await route.fulfill({ status: 204, headers: cors })
+  })
+
+  await page.goto('./#/type')
+  await page.getByRole('button', { name: '診断をはじめる' }).click()
+  for (let i = 0; i < 12; i++) {
+    await page.locator('.choices .choice').nth(i % 4).click()
+  }
+  await expect(page.locator('.voice-card')).toBeVisible()
+  await expect(page.locator('.voice-question')).toContainText('冬のコート')
+  await expectNoHorizontalScroll(page)
+
+  await page.locator('.voice-chip', { hasText: '体育館（木の床）' }).click()
+  await expect(page.locator('.voice-thanks')).toHaveText('ありがとう！')
+  expect(posted).toHaveLength(1)
+  expect(posted[0].wk).toBe('2026-12-14')
+  expect(posted[0].q).toBe('indoor_surface')
+  expect(posted[0].a).toEqual(['gym_wood'])
+
+  await page.locator('.voice-chip', { hasText: '関東' }).click()
+  await expect(page.locator('.voice-card')).toContainText('地方もありがとう！')
+  expect(posted).toHaveLength(2)
+  expect(posted[1].wk).toBe('2026-12-14')
+  expect(posted[1].q).toBe('region')
+  expect(posted[1].a).toEqual(['kanto'])
+
+  await page.getByRole('button', { name: 'もう一度診断する' }).click()
+  for (let i = 0; i < 12; i++) {
+    await page.locator('.choices .choice').nth(i % 4).click()
+  }
+  await expect(page.locator('.type-name')).toBeVisible()
+  await expect(page.locator('.voice-card')).toHaveCount(0)
+})
+
+test('今週の1問アンケート：×ボタンで非表示になり何も送らない', async ({ page }) => {
+  const posted: Array<Record<string, unknown>> = []
+  await page.route('https://stiq-voice.omicreate-stiq.workers.dev/**', async (route) => {
+    const cors = { 'Access-Control-Allow-Origin': '*' }
+    if (route.request().method() === 'GET') {
+      await route.fulfill({
+        status: 200,
+        headers: { ...cors, 'Content-Type': 'application/json' },
+        body: JSON.stringify(MOCK_VOICE_CURRENT),
+      })
+      return
+    }
+    const raw = route.request().postData()
+    if (raw) posted.push(JSON.parse(raw) as Record<string, unknown>)
+    await route.fulfill({ status: 204, headers: cors })
+  })
+
+  await page.goto('./#/type')
+  await page.getByRole('button', { name: '診断をはじめる' }).click()
+  for (let i = 0; i < 12; i++) {
+    await page.locator('.choices .choice').nth(i % 4).click()
+  }
+  await expect(page.locator('.voice-card')).toBeVisible()
+  await page.getByRole('button', { name: '今週は答えない' }).click()
+  await expect(page.locator('.voice-card')).toHaveCount(0)
+  expect(posted).toHaveLength(0)
+})
+
+test('今週の1問アンケート：取得エラー(500)時はカードを出さず結果画面は正常表示', async ({ page }) => {
+  await page.route('https://stiq-voice.omicreate-stiq.workers.dev/**', async (route) => {
+    await route.fulfill({ status: 500, headers: { 'Access-Control-Allow-Origin': '*' } })
+  })
+
+  await page.goto('./#/type')
+  await page.getByRole('button', { name: '診断をはじめる' }).click()
+  for (let i = 0; i < 12; i++) {
+    await page.locator('.choices .choice').nth(i % 4).click()
+  }
+  await expect(page.locator('.type-name')).toBeVisible()
+  await expect(page.locator('.voice-card')).toHaveCount(0)
+})
+
 

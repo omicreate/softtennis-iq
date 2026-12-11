@@ -32,7 +32,7 @@ export function PrivacyNotice({ hidden, inline }: { hidden?: boolean; inline?: b
   return (
     <aside className={`privacy-notice${inline ? ' is-inline' : ''}`} aria-label="計測のお知らせ">
       <p>
-        このアプリは、リンクから開いた回数と、診断を使った回数だけを数えています。
+        このアプリは、リンクから開いた回数と、診断を使った回数（任意アンケートで送ったときは名前なしの答え）だけを数えています。
         <a href={href('privacy')} onClick={close}>
           詳しく・送らない
         </a>

@@ -10,6 +10,7 @@ import type { Axis } from './data'
 import { ROLE_OPTIONS, roleLabelOf } from './roles'
 import type { PositionFilter } from './roles'
 import { GearRecommendationSection } from './GearRecommendationSection'
+import { VoiceCard } from './VoiceCard'
 import { ECOSYSTEM_MISSIONS } from './insights'
 import { isTypeKey, matchOf, plainName, scoreOf } from './logic'
 import type { TypeResult } from './logic'
@@ -315,6 +316,7 @@ function Result({
       <GearRecommendationSection typeKey={r.key} role={role} onRoleChange={onRoleChange} />
 
       <ShareType k={r.key} result={r} />
+      <VoiceCard />
       <a className="btn btn-ghost btn-block" href={href('type', 'all')}>
         <BookOpen size={17} aria-hidden="true" />
         他の29タイプも見る（30タイプ図鑑）

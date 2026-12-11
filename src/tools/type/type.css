@@ -867,3 +867,144 @@
   gap: var(--s2);
   margin-top: var(--s1);
 }
+
+
+/* 今週の1問アンケート */
+.voice-card {
+  display: grid;
+  gap: var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md, 10px);
+  padding: var(--s3) var(--s4);
+  background: var(--surface);
+}
+.voice-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+.voice-head h2 {
+  margin: 0;
+}
+.voice-close-btn {
+  min-width: 36px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mute);
+  cursor: pointer;
+}
+.voice-close-btn:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.voice-sub {
+  font-size: var(--fs-xs);
+  color: var(--mute);
+  line-height: 1.5;
+}
+.voice-question {
+  font-size: var(--fs-md);
+  font-weight: 800;
+  color: var(--ink);
+  margin-top: var(--s1);
+}
+.voice-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.voice-chip {
+  min-height: 44px;
+  padding: 0 var(--s3);
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.voice-chip:hover:not(:disabled) {
+  border-color: var(--ball);
+}
+.voice-chip:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.voice-followup {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s1);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--line);
+}
+.voice-followup-label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--ink);
+}
+.voice-link-btn {
+  justify-self: start;
+  padding: 6px 0;
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--ball);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.voice-hint {
+  font-size: var(--fs-xs);
+  color: var(--mute);
+}
+.voice-text-wrap {
+  display: grid;
+  gap: 6px;
+  margin-top: var(--s1);
+}
+.voice-textarea {
+  width: 100%;
+  min-height: 68px;
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r-sm, 8px);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  resize: vertical;
+}
+.voice-text-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  font-size: var(--fs-xs);
+  color: var(--mute);
+}
+.voice-error {
+  font-size: var(--fs-xs);
+  color: #dc2626;
+  font-weight: 700;
+}
+.voice-actions {
+  display: flex;
+  gap: var(--s2);
+}
+.voice-actions .btn {
+  min-height: 44px;
+  flex: 1 1 120px;
+}
+.voice-thanks {
+  font-size: var(--fs-md);
+  font-weight: 900;
+  color: var(--ink);
+}
